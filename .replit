@@ -9,28 +9,6 @@ args = ["pnpm", "store", "prune"]
 env = { "CI" = "true" }
 
 [workflows]
-runButton = "Project"
-
-[[workflows.workflow]]
-name = "Project"
-mode = "parallel"
-author = "agent"
-
-[[workflows.workflow.tasks]]
-task = "workflow.run"
-args = "HTML Project"
-
-[[workflows.workflow]]
-name = "HTML Project"
-author = "agent"
-
-[workflows.workflow.metadata]
-outputType = "webview"
-
-[[workflows.workflow.tasks]]
-task = "shell.exec"
-args = "PORT=25739 BASE_PATH=/ pnpm --filter @workspace/html-project run dev"
-waitForPort = 25739
 
 [agent]
 stack = "PNPM_WORKSPACE"
