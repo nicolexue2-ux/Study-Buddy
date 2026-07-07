@@ -10,6 +10,7 @@
 <!-- Side Bar --> 
     <aside class="sidebar">
       <h2>Study Buddy! 📖</h2>
+      
       <nav class="navigation">
         <ul class="nav-list">
           <li class="nav-item active">Dashboard</li>
@@ -20,12 +21,20 @@
           <li class="nav-item">Settings</li>
         </ul>
       </nav>
+      
+      <div class="profile-section">
+        <div class="profile-icon">👤</div>
+        <div class="profile-info">
+          <h3>Nicole</h3>
+          <p>Student</p>
+        </div>
+      </div>
     </aside>
 <!-- Main Content -->
     <main class="main-content">
 <!-- Welcome -->
       <header class="header">
-        <h1>Good Afternoon!</h1>
+        <h1>Good Afternoon! ☀️</h1>
         <p>Lets get some studying done!</p>
       </header>
 <!-- Dashboard-->
@@ -56,21 +65,34 @@
 
         </div>
       </section>
+
+      <section class="progress-section">
+        <h2>Today's progress</h2>
+        <div class="progress-container">
+          <div class="progress-fill"></div>
+        </div>
+          <p>0 / 4 Hours</p>
+      </section>
       
 <!-- Timer--> 
-      <section class="timer">
-        <h2>Study Timer</h2>
-        <h1>50:00</h1>
-        <button class="start-button">Start</button>
-        <button class="pause-button">Pause</button>
-        <button class="reset-button">Reset</button>
+      <section class="timer-section">
+        <h2>⏱️ Study Timer</h2>
+        <h1 class="timer-display">50:00</h1>
+        <div class="timer-buttons">
+          <button class="start-button">Start</button>
+          <button class="secondary-button">Reset</button>
+          <button class="secondary-button">Pause</button>
+        </div>
       </section>
 
 <!-- Study Sessions --> 
       <section> 
         <h2>Study Sessions</h2>
+        <p>Recent Sessions.</p>
+        <p>Math - 45 min</p>
+        <p>English - 30 min</p>
+        <p>Chemistry - 60 min</p>
         <button> Add Session</button>
-        <p>No Study Session yet.</p>
       </section>
 
 <!-- Calendar --> 
