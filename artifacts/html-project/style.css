@@ -149,7 +149,7 @@ body {
 .start-button:hover {
   background-color: #6546E8
 }
-.secondary-button {
+.pause-button {
   background-color: white;
   color: #7C5CFF;
   border: 2px solid #7C5CFF;
@@ -157,6 +157,17 @@ body {
   border-radius: 10px;
   cursor: pointer;
 }
-.secondary-button:hover {
+.pause-button:hover {
+  background-color: #ECE8FF;
+}
+.reset-button {
+  background-color: white; 
+  color: #7C5CFF;
+  border: 2px solid #7C5CFF;
+  padding: 12px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.reset-button:hover {
   background-color: #ECE8FF;
 }
