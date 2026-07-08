@@ -51,7 +51,8 @@ const sessionList = document.querySelector("#session-list");
 const formMessage = document.querySelector("#form-message")
 const sessionCount = document.querySelector("#session-count");
 const totalTimeDisplay = document.querySelector("#total-time");
-const progressFill = 
+const progressFill = document.querySelector(".progress-fill");
+let totalMinutes = 0;
 let totalStudyTime = 0;
 let totalSessions = 0;
 let sessions = [] 
@@ -94,12 +95,24 @@ saveSessionButton.addEventListener("click", function () {
     date: date, 
     notes: notes
   };
+  totalMinutes += Number(duration);
+  let progress = (totalMinutes / 240) * 100;
+  if (progress> 100) {
+    progress = 100;
+  }
+  progressFill.style.width = progress + "%";
+  
   sessions.push(newSession);
   localStorage.setItem("sessions", JSON.stringify(sessions));
   const deleteButton = sessionCard.querySelector(".delete-button");
   deleteButton.addEventListener("click", function () {
     sessionCard.remove();
     totalSessions--;
+    totalMinutes -= duration;
+    let progress = (totalMinutes / 240) * 100;
+    if (progress < 0) {
+      progress = 0;
+    }
     sessionCount.textContent = `${totalSessions} Sessions`;
     totalStudyTime -= duration;
     totalTimeDisplay.textContent = 
