@@ -53,6 +53,11 @@ const sessionCount = document.querySelector("#session-count");
 const totalTimeDisplay = document.querySelector("#total-time");
 let totalStudyTime = 0;
 let totalSessions = 0;
+let sessions = [] 
+const savedSessions = localStorage.getItem("sessions");
+if (savedSessions) {
+  sessions = JSON.parse(savedSessions);
+}
 
 addSessionButton.addEventListener("click", function () {
   sessionForm.style.display ="block";
@@ -82,6 +87,14 @@ saveSessionButton.addEventListener("click", function () {
     <p>📝Notes: ${notes}</p>
     <button class="delete-button">Delete</button>
     `;
+  const newSession = {
+    subject: subject,
+    duration: duration, 
+    date: date, 
+    notes: notes
+  };
+  sessions.push(newSession);
+  localStorage.setItem("sessions", JSON.stringify(sessions));
   const deleteButton = sessionCard.querySelector(".delete-button");
   deleteButton.addEventListener("click", function () {
     sessionCard.remove();
@@ -105,4 +118,11 @@ saveSessionButton.addEventListener("click", function () {
   document.querySelector("#date").value = '';
   document.querySelector("#notes").value = "";
 });
- 
+function displaySessions() {
+  sessionList.innerHTML = "";
+
+  sessions.forEach(function(session) {
+    //create session card here
+  });
+}
+displaySessions();
