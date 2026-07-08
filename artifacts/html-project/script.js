@@ -51,6 +51,7 @@ const sessionList = document.querySelector("#session-list");
 const formMessage = document.querySelector("#form-message")
 const sessionCount = document.querySelector("#session-count");
 const totalTimeDisplay = document.querySelector("#total-time");
+const progressFill = 
 let totalStudyTime = 0;
 let totalSessions = 0;
 let sessions = [] 
