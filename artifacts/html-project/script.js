@@ -1,21 +1,108 @@
+/* timer */ 
 const timerDisplay = document.querySelector(".timer-display");
 const startButton = document.querySelector(".start-button");
-const pauseButton = document.querySelector(".pause-button");
-const resetButton = document.querySelector(".reset-button");
-let timeLeft = 50 * 60;
+const pauseButton = document.querySelector("#pause-button");
+const resetButton = document.querySelector("#reset-button");
+const completeMessage = document.querySelector(".complete-message")
+let timeLeft = 50 * 60; // 50 minutes in seconds
 let timer;
 startButton.addEventListener("click", function () {
+  if (timer) {
+    return;
+  }
   timer = setInterval(function() {
     if (timeLeft > 0) {
       timeLeft--;
       updateTimer();
+    } else {
+      clearInterval(timer);
+      timer = null; 
+      completeMessage.textContent = 
+        "🎉 Good Job! You completed your study session!";
     }
   }, 1000);
+});
+
+pauseButton.addEventListener("click", function () {
+  clearInterval(timer);
+  timer = null;
+});
+
+resetButton.addEventListener("click", function () {
+  clearInterval(timer);
+  timer = null;
+  timeLeft = 50 * 60;
+  updateTimer();
 });
 function updateTimer() {
   const minutes = Math.floor(timeLeft / 60);
   const seconds = timeLeft % 60;
-  timerDisplay.textContent =
+  timerDisplay.textContent = 
     `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
 }
 updateTimer();
+
+/* Study Sessions */
+const addSessionButton = document.querySelector("#add-session-button");
+const sessionForm = document.querySelector("#session-form");
+const saveSessionButton = document.querySelector("#save-session");
+const cancelSessionButton = document.querySelector("#cancel-session");
+const sessionList = document.querySelector("#session-list");
+const formMessage = document.querySelector("#form-message")
+const sessionCount = document.querySelector("#session-count");
+const totalTimeDisplay = document.querySelector("#total-time");
+let totalStudyTime = 0;
+let totalSessions = 0;
+
+addSessionButton.addEventListener("click", function () {
+  sessionForm.style.display ="block";
+});
+cancelSessionButton.addEventListener("click", function () {
+  sessionForm.style.display = "none";
+});
+saveSessionButton.addEventListener("click", function () {
+  const subject = document.querySelector("#subject").value;
+  const duration = Number(document.querySelector("#duration").value);
+  const date = document.querySelector("#date").value;
+  const notes = document.querySelector("#notes").value; 
+
+    if (subject === "" || duration === "" || date === "") {
+      formMessage.textContent = "Please fill out all fields.";
+      return;
+    }
+    formMessage.textContent = "";
+  
+  const sessionCard = document.createElement("div");
+  sessionCard.classList.add("session-card"); 
+
+  sessionCard.innerHTML = `
+    <h3>📚${subject}</h3>
+    <p>⏱️Duration: ${duration}</p>
+    <p>📅Date: ${date}</p>
+    <p>📝Notes: ${notes}</p>
+    <button class="delete-button">Delete</button>
+    `;
+  const deleteButton = sessionCard.querySelector(".delete-button");
+  deleteButton.addEventListener("click", function () {
+    sessionCard.remove();
+    totalSessions--;
+    sessionCount.textContent = `${totalSessions} Sessions`;
+    totalStudyTime -= duration;
+    totalTimeDisplay.textContent = 
+      `${totalStudyTime / 60} Hours`;
+  });
+  
+  sessionList.appendChild(sessionCard);
+  totalSessions++;
+  sessionCount.textContent = `${totalSessions} Sessions`;
+  totalStudyTime += duration;
+  totalTimeDisplay.textContent =
+    `${totalStudyTime / 60} Hours`;
+  sessionForm.style.display = "none";
+
+  document.querySelector("#subject").value = "";
+  document.querySelector("#duration").value = "";
+  document.querySelector("#date").value = '';
+  document.querySelector("#notes").value = "";
+});
+ 

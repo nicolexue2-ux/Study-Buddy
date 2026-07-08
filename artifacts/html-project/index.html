@@ -55,12 +55,12 @@
 
         <div class= "card study time-card">
           <h3>Total Study Time 📚</h3>
-          <p>0 Hours</p>
+          <p id="total-time">0 Hours</p>
         </div>
 
         <div class="card session-card">
           <h3>Today's Session 📝</h3>
-          <p>0 Sessions</p>
+          <p id="session-count">0 Sessions</p>
         </div>
 
         </div>
@@ -80,19 +80,35 @@
         <h1 class="timer-display">50:00</h1>
         <div class="timer-buttons">
           <button class="start-button">Start</button>
-          <button class="reset-button">Reset</button>
-          <button class="pause-button">Pause</button>
+          <button class="secondary-button" id="reset-button">Reset</button>
+          <button class="secondary-button" id="pause-button">Pause</button>
         </div>
       </section>
+      <p class="complete-message"></p>
 
 <!-- Study Sessions --> 
-      <section> 
+      <section class="card study-section">
         <h2>Study Sessions</h2>
-        <p>Recent Sessions.</p>
-        <p>Math - 45 min</p>
-        <p>English - 30 min</p>
-        <p>Chemistry - 60 min</p>
-        <button> Add Session</button>
+        <button class="add-session-button" id="add-session-button">
+          Add Session
+        </button>
+        <div class="session-form" id="session-form">
+          <p id="form-message"></p>
+          <input id="subject" type="text" placeholder="Subject">
+          <input id="duration" type="number" placeholder="Duration (minutes)">
+          <label for="date">Date</label>
+          <input id="date" type="date">
+          <textarea id="notes" placeholder="Notes"></textarea>
+          <button class="start-button" id="save-session">
+            Save Session
+          </button>
+          <button class="secondary-button" id="cancel-session">
+            Cancel
+          </button>
+        </div>
+        <div id="session-list">
+          <p>No Study Session yet.</p>
+        </div> 
       </section>
 
 <!-- Calendar --> 

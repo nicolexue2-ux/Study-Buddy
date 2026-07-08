@@ -149,7 +149,7 @@ body {
 .start-button:hover {
   background-color: #6546E8
 }
-.pause-button {
+.secondary-button {
   background-color: white;
   color: #7C5CFF;
   border: 2px solid #7C5CFF;
@@ -157,17 +157,93 @@ body {
   border-radius: 10px;
   cursor: pointer;
 }
-.pause-button:hover {
+.secondary-button:hover {
   background-color: #ECE8FF;
 }
-.reset-button {
-  background-color: white; 
+.complete-messaage {
   color: #7C5CFF;
-  border: 2px solid #7C5CFF;
-  padding: 12px 20px;
+  font-size: 20px;
+  font-weight: bold;
+  margin-top: 20px;
+}
+
+/* study session */
+.study-section {
+  background-color: white;
+  padding: 25px;
+  border-radius: 15px;
+  margin-top: 30px;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.08);
+}
+.study-section input {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-size: 16px;
+}
+.add-session-button {
+  width: 100%; 
+  padding: 12px;
+  margin-top: 10px;
+  background-color: #7C5CFF;
+  color: white;
+  border: none;
   border-radius: 10px;
   cursor: pointer;
 }
-.reset-button:hover {
-  background-color: #ECE8FF;
+.add-session-button:hover {
+  background-color: #6546E8
+}
+.session-list {
+  list-style: none;
+  margin-top: 20px;
+}
+.session-list li {
+  background-color: #F5F6FA;
+  padding: 12px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+}
+.session-form {
+  display:none;
+  margin-top: 20px;
+}
+.session-form input,
+.session-form textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-size: 15px;
+}
+.session-form textarea {
+  height: 80px;
+  resize: none;
+}
+.session-card {
+  background-color: #F5F6FA;
+  padding: 15px;
+  border-radius: 10px;
+  margin-top: 15px;
+}
+.session-form label {
+  display: block;
+  marginbottom: 5px;
+  font-size: 15px;
+  font-weight: bold;
+}
+.delete-button {
+  background-color: #FF6B6B;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 8px;
+  curosor: pointer;
+  margin-top: 10px;
+}
+.delete-button:hover {
+  background-color: #E05252;
 }
