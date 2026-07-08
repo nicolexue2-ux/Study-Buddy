@@ -52,7 +52,9 @@ const formMessage = document.querySelector("#form-message")
 const sessionCount = document.querySelector("#session-count");
 const totalTimeDisplay = document.querySelector("#total-time");
 const progressFill = document.querySelector(".progress-fill");
+const progressText = document.querySelector("#progress-text");
 let totalMinutes = 0;
+progressFill.style.width = "0%";
 let totalStudyTime = 0;
 let totalSessions = 0;
 let sessions = [] 
@@ -101,6 +103,8 @@ saveSessionButton.addEventListener("click", function () {
     progress = 100;
   }
   progressFill.style.width = progress + "%";
+  const hours = (totalMinutes / 60).toFixed(1);
+  progressText.textContent = `${hours} / 4 Hours`;
   
   sessions.push(newSession);
   localStorage.setItem("sessions", JSON.stringify(sessions));
