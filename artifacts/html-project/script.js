@@ -52,6 +52,8 @@ const formMessage = document.querySelector("#form-message")
 const sessionCount = document.querySelector("#session-count");
 const totalTimeDisplay = document.querySelector("#total-time");
 let editingSessionId = null;
+let editingCard = null;
+let editingOldDuration = 0;
 const progressFill = document.querySelector(".progress-fill");
 const progressText = document.querySelector("#progress-text");
 let totalMinutes = 0;
@@ -74,17 +76,16 @@ saveSessionButton.addEventListener("click", function () {
   const subject = document.querySelector("#subject").value;
   const duration = Number(document.querySelector("#duration").value);
   const date = document.querySelector("#date").value;
-  const notes = document.querySelector("#notes").value; 
+  const notes = document.querySelector("#notes").value;
 
-    if (subject === "" || duration === "" || date === "") {
-      formMessage.textContent = "Please fill out all fields.";
-      return;
-    }
-    formMessage.textContent = "";
-  
+  if (subject === "" || duration === "" || date === "") {
+    formMessage.textContent = "Please fill out all fields.";
+    return;
+  }
+  formMessage.textContent = "";
+
   const sessionCard = document.createElement("div");
-  sessionCard.classList.add("session-card"); 
-
+  sessionCard.classList.add("session-card");
   sessionCard.innerHTML = `
     <h3>📚${subject}</h3>
     <p>⏱️Duration: ${duration}</p>
@@ -93,70 +94,79 @@ saveSessionButton.addEventListener("click", function () {
     <button class="edit-button">Edit</button>
     <button class="delete-button">Delete</button>
     `;
+
   const newSession = {
-    id: Date.now(),
+    id: editingSessionId !== null ? editingSessionId : Date.now(),
     subject: subject,
-    duration: duration, 
-    date: date, 
+    duration: duration,
+    date: date,
     notes: notes
   };
-  totalMinutes += Number(duration);
-  let progress = (totalMinutes / 240) * 100;
-  if (progress> 100) {
-    progress = 100;
-  }
-  progressFill.style.width = progress + "%";
-  const hours = (totalMinutes / 60).toFixed(1);
-  progressText.textContent = `${hours} / 4 Hours`;
-  
-  if (editingSessionId === null) {
-    sessions.push(newSession);
-  } else {
-    sessions = sessions.map(function(session) {
-      if (session.id === editingSessionId) {
-        return newSession;
-      }
-      return session;
-    });
-    editingSessionId = null;
-  }
-  localStorage.setItem("sessions", JSON.stringify(sessions));
+
   const editButton = sessionCard.querySelector(".edit-button");
   editButton.addEventListener("click", function () {
     editingSessionId = newSession.id;
-    
+    editingCard = sessionCard;
+    editingOldDuration = duration;
     document.querySelector("#subject").value = subject;
     document.querySelector("#duration").value = duration;
     document.querySelector("#date").value = date;
     document.querySelector("#notes").value = notes;
     sessionForm.style.display = "block";
   });
+
   const deleteButton = sessionCard.querySelector(".delete-button");
   deleteButton.addEventListener("click", function () {
     sessionCard.remove();
     totalSessions--;
     totalMinutes -= duration;
-    let progress = (totalMinutes / 240) * 100;
-    if (progress < 0) {
-      progress = 0;
-    }
-    sessionCount.textContent = `${totalSessions} Sessions`;
     totalStudyTime -= duration;
-    totalTimeDisplay.textContent = 
-      `${totalStudyTime / 60} Hours`;
+    let progress = (totalMinutes / 240) * 100;
+    if (progress < 0) progress = 0;
+    progressFill.style.width = progress + "%";
+    const hrs = (totalMinutes / 60).toFixed(1);
+    progressText.textContent = `${hrs} / 4 Hours`;
+    sessionCount.textContent = `${totalSessions} Sessions`;
+    totalTimeDisplay.textContent = `${totalStudyTime / 60} Hours`;
+    sessions = sessions.filter(function(s) { return s.id !== newSession.id; });
+    localStorage.setItem("sessions", JSON.stringify(sessions));
   });
-  
-  sessionList.appendChild(sessionCard);
-  totalSessions++;
-  sessionCount.textContent = `${totalSessions} Sessions`;
-  totalStudyTime += duration;
-  totalTimeDisplay.textContent =
-    `${totalStudyTime / 60} Hours`;
-  sessionForm.style.display = "none";
 
+  if (editingSessionId === null) {
+    sessions.push(newSession);
+    sessionList.appendChild(sessionCard);
+    totalSessions++;
+    totalStudyTime += duration;
+    totalMinutes += duration;
+  } else {
+    totalMinutes = totalMinutes - editingOldDuration + duration;
+    totalStudyTime = totalStudyTime - editingOldDuration + duration;
+    sessions = sessions.map(function(session) {
+      if (session.id === editingSessionId) {
+        return newSession;
+      }
+      return session;
+    });
+    editingCard.replaceWith(sessionCard);
+    editingSessionId = null;
+    editingCard = null;
+    editingOldDuration = 0;
+  }
+
+  let progress = (totalMinutes / 240) * 100;
+  if (progress > 100) progress = 100;
+  if (progress < 0) progress = 0;
+  progressFill.style.width = progress + "%";
+  const hours = (totalMinutes / 60).toFixed(1);
+  progressText.textContent = `${hours} / 4 Hours`;
+  sessionCount.textContent = `${totalSessions} Sessions`;
+  totalTimeDisplay.textContent = `${totalStudyTime / 60} Hours`;
+  localStorage.setItem("sessions", JSON.stringify(sessions));
+
+  sessionForm.style.display = "none";
   document.querySelector("#subject").value = "";
   document.querySelector("#duration").value = "";
-  document.querySelector("#date").value = '';
+  document.querySelector("#date").value = "";
   document.querySelector("#notes").value = "";
 });
 function displaySessions() {
