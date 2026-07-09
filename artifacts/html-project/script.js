@@ -130,8 +130,14 @@ saveSessionButton.addEventListener("click", function () {
     goalText.textContent = `${hrs} / 4 Hours`;
     sessionCount.textContent = `${totalSessions} Sessions`;
     totalTimeDisplay.textContent = `${totalStudyTime / 60} Hours`;
-    sessions = sessions.filter(function(s) { return s.id !== newSession.id; });
+    sessions = sessions.filter(function(s) { return s.id !== newSession.id;
     localStorage.setItem("sessions", JSON.stringify(sessions));
+    displaySessions();
+    updateDashboard();
+  });
+    localStorage.setItem("sessions", JSON.stringify(sessions));
+    displaySessions();
+    updateDashboard();
     if (sessions.length === 0) {
       sessionList.innerHTML = "<p>No Study Session yet.</p>";
     }
@@ -230,3 +236,15 @@ function displaySessions() {
 
   });
 }
+function updateDashboard() {
+  totalSessions = sessions.length;
+  totalStudyTime = 0;
+  sessions.forEach(function(session){
+    totalStudyTime += Number(session.duration);
+  });
+  sessionCount.textContent = `${totalSessions} Sessions`;
+  totalTimeDisplay.textContent = 
+    `${totalStudyTime / 60} Hours`;
+}
+displaySessions();
+updateDashboard();
