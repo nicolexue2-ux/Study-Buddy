@@ -267,9 +267,10 @@ navItems.forEach(function(item) {
       section.classList.remove("active");
     });
 
-    document
-      .getElementById(page)
-      .classList.add("active");
+    const targetSection = document.getElementById(page);
+    if (targetSection) {
+      targetSection.classList.add("active");
+    }
 
     navItems.forEach(function(nav) {
       nav.classList.remove("active");
