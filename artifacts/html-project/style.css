@@ -55,7 +55,7 @@ body {
   }
 }
 
-.active {
+.nav-item.active {
   background-color: #ECE8FF;
   color: #7C5CFF;
   font-weight: bold;
