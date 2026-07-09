@@ -253,3 +253,30 @@ function updateDashboard() {
 }
 displaySessions();
 updateDashboard();
+
+const navItems = document.querySelectorAll(".nav-item");
+const pages = document.querySelectorAll(".page-section");
+
+navItems.forEach(function(item) {
+
+  item.addEventListener("click", function() {
+
+    const page = item.dataset.page;
+
+    pages.forEach(function(section) {
+      section.classList.remove("active");
+    });
+
+    document
+      .getElementById(page)
+      .classList.add("active");
+
+    navItems.forEach(function(nav) {
+      nav.classList.remove("active");
+    });
+
+    item.classList.add("active");
+
+  });
+
+});

@@ -229,6 +229,9 @@ body {
   border-radius: 10px;
   margin-top: 15px;
 }
+.sessions-card p {
+  margin: 8px 0;
+}
 .session-form label {
   display: block;
   marginbottom: 5px;
@@ -246,4 +249,22 @@ body {
 }
 .delete-button:hover {
   background-color: #E05252;
+}
+.edit-button {
+  background-color: #7C5CFF;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 8px;
+}
+.edit-button:hover {
+  background-color: #6546E8;
+}
+.page-section {
+  display: none;
+}
+.page-section.active {
+  display: block;
 }
