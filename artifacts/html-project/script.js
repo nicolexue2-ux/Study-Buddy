@@ -56,6 +56,7 @@ let editingCard = null;
 let editingOldDuration = 0;
 const progressFill = document.querySelector(".progress-fill");
 const progressText = document.querySelector("#progress-text");
+const goalText = document.querySelector("#goal-text");
 let totalMinutes = 0;
 progressFill.style.width = "0%";
 let totalStudyTime = 0;
@@ -126,13 +127,19 @@ saveSessionButton.addEventListener("click", function () {
     progressFill.style.width = progress + "%";
     const hrs = (totalMinutes / 60).toFixed(1);
     progressText.textContent = `${hrs} / 4 Hours`;
+    goalText.textContent = `${hrs} / 4 Hours`;
     sessionCount.textContent = `${totalSessions} Sessions`;
     totalTimeDisplay.textContent = `${totalStudyTime / 60} Hours`;
     sessions = sessions.filter(function(s) { return s.id !== newSession.id; });
     localStorage.setItem("sessions", JSON.stringify(sessions));
+    if (sessions.length === 0) {
+      sessionList.innerHTML = "<p>No Study Session yet.</p>";
+    }
   });
 
   if (editingSessionId === null) {
+    const placeholder = sessionList.querySelector("p");
+    if (placeholder) placeholder.remove();
     sessions.push(newSession);
     sessionList.appendChild(sessionCard);
     totalSessions++;
@@ -159,6 +166,7 @@ saveSessionButton.addEventListener("click", function () {
   progressFill.style.width = progress + "%";
   const hours = (totalMinutes / 60).toFixed(1);
   progressText.textContent = `${hours} / 4 Hours`;
+  goalText.textContent = `${hours} / 4 Hours`;
   sessionCount.textContent = `${totalSessions} Sessions`;
   totalTimeDisplay.textContent = `${totalStudyTime / 60} Hours`;
   localStorage.setItem("sessions", JSON.stringify(sessions));
@@ -173,7 +181,52 @@ function displaySessions() {
   sessionList.innerHTML = "";
 
   sessions.forEach(function(session) {
-    //create session card here
+
+    const sessionCard = document.createElement("div");
+    sessionCard.classList.add("session-card");
+
+    sessionCard.innerHTML = `
+      <h3>📚 ${session.subject}</h3>
+      <p>⏱️ Duration: ${session.duration} minutes</p>
+      <p>📅 Date: ${session.date}</p>
+      <p>📝 Notes: ${session.notes}</p>
+      <button class="edit-button">Edit</button>
+      <button class="delete-button">Delete</button>
+    `;
+
+    sessionList.appendChild(sessionCard);
+    
+    // EDIT BUTTON
+    const editButton = sessionCard.querySelector(".edit-button");
+
+    editButton.addEventListener("click", function() {
+
+      editingSessionId = session.id;
+
+      document.querySelector("#subject").value = session.subject;
+      document.querySelector("#duration").value = session.duration;
+      document.querySelector("#date").value = session.date;
+      document.querySelector("#notes").value = session.notes;
+
+      sessionForm.style.display = "block";
+    });
+
+
+    // DELETE BUTTON
+    const deleteButton = sessionCard.querySelector(".delete-button");
+
+    deleteButton.addEventListener("click", function() {
+
+      sessions = sessions.filter(function(item) {
+        return item.id !== session.id;
+      });
+
+      localStorage.setItem("sessions", JSON.stringify(sessions));
+
+      displaySessions();
+      updateDashboard();
+
+    });
+
   });
 }
-displaySessions();
