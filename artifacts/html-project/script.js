@@ -36,7 +36,7 @@ resetButton.addEventListener("click", function () {
 });
 function updateTimer() {
   const minutes = Math.floor(timeLeft / 60);
-  const seconds = timeLeft % 60;
+  const seconds = timeLeft %60;
   timerDisplay.textContent = 
     `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
 }
@@ -51,6 +51,7 @@ const sessionList = document.querySelector("#session-list");
 const formMessage = document.querySelector("#form-message")
 const sessionCount = document.querySelector("#session-count");
 const totalTimeDisplay = document.querySelector("#total-time");
+let editingSessionId = null;
 const progressFill = document.querySelector(".progress-fill");
 const progressText = document.querySelector("#progress-text");
 let totalMinutes = 0;
@@ -89,9 +90,11 @@ saveSessionButton.addEventListener("click", function () {
     <p>⏱️Duration: ${duration}</p>
     <p>📅Date: ${date}</p>
     <p>📝Notes: ${notes}</p>
+    <button class="edit-button">Edit</button>
     <button class="delete-button">Delete</button>
     `;
   const newSession = {
+    id: Date.now(),
     subject: subject,
     duration: duration, 
     date: date, 
@@ -106,8 +109,28 @@ saveSessionButton.addEventListener("click", function () {
   const hours = (totalMinutes / 60).toFixed(1);
   progressText.textContent = `${hours} / 4 Hours`;
   
-  sessions.push(newSession);
+  if (editingSessionId === null) {
+    sessions.push(newSession);
+  } else {
+    sessions = sessions.map(function(session) {
+      if (session.id === editingSessionId) {
+        return newSession;
+      }
+      return session;
+    });
+    editingSessionId = null;
+  }
   localStorage.setItem("sessions", JSON.stringify(sessions));
+  const editButton = sessionCard.querySelector(".edit-button");
+  editButton.addEventListener("click", function () {
+    editingSessionId = newSession.id;
+    
+    document.querySelector("#subject").value = subject;
+    document.querySelector("#duration").value = duration;
+    document.querySelector("#date").value = date;
+    document.querySelector("#notes").value = notes;
+    sessionForm.style.display = "block";
+  });
   const deleteButton = sessionCard.querySelector(".delete-button");
   deleteButton.addEventListener("click", function () {
     sessionCard.remove();
