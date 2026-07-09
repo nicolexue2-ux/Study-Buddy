@@ -186,6 +186,11 @@ saveSessionButton.addEventListener("click", function () {
 function displaySessions() {
   sessionList.innerHTML = "";
 
+  if (sessions.length === 0) {
+    sessionList.innerHTML = "<p>No Study Sessions yet.</p>";
+    return;
+  }
+
   sessions.forEach(function(session) {
 
     const sessionCard = document.createElement("div");
