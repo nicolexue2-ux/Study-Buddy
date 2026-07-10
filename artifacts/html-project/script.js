@@ -75,12 +75,17 @@ cancelSessionButton.addEventListener("click", function () {
 });
 saveSessionButton.addEventListener("click", function () {
   const subject = document.querySelector("#subject").value;
-  const duration = Number(document.querySelector("#duration").value);
+  const durationInput = document.querySelector("#duration").value;
+  const duration = Number(durationInput);
   const date = document.querySelector("#date").value;
   const notes = document.querySelector("#notes").value;
 
-  if (subject === "" || duration === "" || date === "") {
+  if (subject === "" || durationInput === "" || date === "") {
     formMessage.textContent = "Please fill out all fields.";
+    return;
+  }
+  if (!(duration > 0)) {
+    formMessage.textContent = "Duration must be a number greater than 0.";
     return;
   }
   formMessage.textContent = "";
@@ -130,11 +135,9 @@ saveSessionButton.addEventListener("click", function () {
     goalText.textContent = `${hrs} / 4 Hours`;
     sessionCount.textContent = `${totalSessions} Sessions`;
     totalTimeDisplay.textContent = `${totalStudyTime / 60} Hours`;
-    sessions = sessions.filter(function(s) { return s.id !== newSession.id;
-    localStorage.setItem("sessions", JSON.stringify(sessions));
-    displaySessions();
-    updateDashboard();
-  });
+    sessions = sessions.filter(function(s) {
+      return s.id !== newSession.id;
+    });
     localStorage.setItem("sessions", JSON.stringify(sessions));
     displaySessions();
     updateDashboard();
@@ -213,6 +216,8 @@ function displaySessions() {
     editButton.addEventListener("click", function() {
 
       editingSessionId = session.id;
+      editingCard = sessionCard;
+      editingOldDuration = Number(session.duration);
 
       document.querySelector("#subject").value = session.subject;
       document.querySelector("#duration").value = session.duration;
@@ -250,6 +255,15 @@ function updateDashboard() {
   sessionCount.textContent = `${totalSessions} Sessions`;
   totalTimeDisplay.textContent = 
     `${totalStudyTime / 60} Hours`;
+
+  totalMinutes = totalStudyTime;
+  let progress = (totalMinutes / 240) * 100;
+  if (progress > 100) progress = 100;
+  if (progress < 0) progress = 0;
+  progressFill.style.width = progress + "%";
+  const hours = (totalMinutes / 60).toFixed(1);
+  progressText.textContent = `${hours} / 4 Hours`;
+  goalText.textContent = `${hours} / 4 Hours`;
 }
 displaySessions();
 updateDashboard();
