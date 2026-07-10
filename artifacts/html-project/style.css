@@ -166,6 +166,24 @@ body {
   font-weight: bold;
   margin-top: 20px;
 }
+.timer-options {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.time-option {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 10px;
+  background-color: #ECE8FF;
+  cursor: pointer;
+  color: #7C5CFF;
+}
+.active-time {
+  background-color: #7C5CFF;
+  color: white;
+}
 
 /* study session */
 .study-section {

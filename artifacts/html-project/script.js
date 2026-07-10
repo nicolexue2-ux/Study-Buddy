@@ -4,8 +4,24 @@ const startButton = document.querySelector(".start-button");
 const pauseButton = document.querySelector("#pause-button");
 const resetButton = document.querySelector("#reset-button");
 const completeMessage = document.querySelector(".complete-message")
-let timeLeft = 50 * 60; // 50 minutes in seconds
+let selectedMinutes = 50;
+let timeLeft = selectedMinutes * 60;
 let timer;
+const timeOptions = document.querySelectorAll(".time-option");
+timeOptions.forEach(function(button) {
+  button.addEventListener("click", function() {
+    const minutes = Number(button.dataset.time);
+    selectedMinutes = minutes;
+    clearInterval(timer);
+    timer = null;
+    timeLeft = selectedMinutes * 60;
+    updateTimer();
+    timeOptions.forEach(function(btn) {
+      btn.classList.remove("active-time");
+    });
+      button.classList.add("active-time");
+  });
+});
 startButton.addEventListener("click", function () {
   if (timer) {
     return;
@@ -31,7 +47,7 @@ pauseButton.addEventListener("click", function () {
 resetButton.addEventListener("click", function () {
   clearInterval(timer);
   timer = null;
-  timeLeft = 50 * 60;
+  timeLeft = selectedMinutes * 60;
   updateTimer();
 });
 function updateTimer() {
