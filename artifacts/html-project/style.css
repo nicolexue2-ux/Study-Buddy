@@ -176,13 +176,17 @@ body {
   padding: 10px 18px;
   border: none;
   border-radius: 10px;
-  background-color: #ECE8FF;
+  background-color: #7C5CFF;
   cursor: pointer;
-  color: #7C5CFF;
+  color: white;
+}
+.time-option:hover {
+  background-color: #6546E8;
 }
 .active-time {
-  background-color: #7C5CFF;
+  background-color: #6546E8;
   color: white;
+  font-weight: bold;
 }
 
 /* study session */
