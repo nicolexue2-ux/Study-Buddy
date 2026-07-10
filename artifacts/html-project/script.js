@@ -73,6 +73,11 @@ let editingOldDuration = 0;
 const progressFill = document.querySelector(".progress-fill");
 const progressText = document.querySelector("#progress-text");
 const goalText = document.querySelector("#goal-text");
+const statsTotalTime = document.querySelector("#stats-total-time");
+const statsTotalSessions = document.querySelector("#stats-total-sessions");
+const statsAverageSessions = document.querySelector("#stats-average-sessions");
+const statsLongestSessions = document.querySelector("#stats-longest-sessions");
+const statsFavoriteSubject = document.querySelector("#stats-favorite-subject");
 let totalMinutes = 0;
 progressFill.style.width = "0%";
 let totalStudyTime = 0;
@@ -195,6 +200,7 @@ saveSessionButton.addEventListener("click", function () {
   sessionCount.textContent = `${totalSessions} Sessions`;
   totalTimeDisplay.textContent = `${totalStudyTime / 60} Hours`;
   localStorage.setItem("sessions", JSON.stringify(sessions));
+  updateStatistics();
 
   sessionForm.style.display = "none";
   document.querySelector("#subject").value = "";
@@ -280,6 +286,7 @@ function updateDashboard() {
   const hours = (totalMinutes / 60).toFixed(1);
   progressText.textContent = `${hours} / 4 Hours`;
   goalText.textContent = `${hours} / 4 Hours`;
+  updateStatistics();
 }
 displaySessions();
 updateDashboard();
@@ -314,10 +321,36 @@ navItems.forEach(function(item) {
 
 /* Statistics */
 function updateStatistics() {
-  let totalMinutes = 0;
-  sessions.forEach(function(sessions) {
-    totallMinutes += sessions.duration;
+  let statsMinutes = 0;
+  let longest = 0;
+  const subjectCounts = {};
+
+  sessions.forEach(function(session) {
+    const duration = Number(session.duration);
+    statsMinutes += duration;
+    if (duration > longest) {
+      longest = duration;
+    }
+    if (session.subject) {
+      subjectCounts[session.subject] = (subjectCounts[session.subject] || 0) + 1;
+    }
   });
-  starsTotalTime.textContent = (totalMinutes / 60).toFixed(1) + "Hours"; 
-  statsTotalSessions.textContent = sessions.length;
+
+  const count = sessions.length;
+  const average = count > 0 ? Math.round(statsMinutes / count) : 0;
+
+  let favorite = "None";
+  let favoriteCount = 0;
+  for (const subject in subjectCounts) {
+    if (subjectCounts[subject] > favoriteCount) {
+      favoriteCount = subjectCounts[subject];
+      favorite = subject;
+    }
+  }
+
+  statsTotalTime.textContent = (statsMinutes / 60).toFixed(1) + " Hours";
+  statsTotalSessions.textContent = count + " Sessions";
+  statsAverageSessions.textContent = average + " Min";
+  statsLongestSessions.textContent = longest + " Min";
+  statsFavoriteSubject.textContent = favorite;
 }
