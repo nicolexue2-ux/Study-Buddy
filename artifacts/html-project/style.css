@@ -294,8 +294,9 @@ body {
 .page-section.active {
   display: block;
 }
+/* Layout only — do NOT add `display: grid` here, or the stats will show on every page.
+   The `display: grid` lives in `.statistics-grid.active` below so it only shows when active. */
 .statistics-grid {
-  display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 20px;
   margin-top: 20px;
