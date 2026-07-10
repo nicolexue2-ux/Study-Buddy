@@ -311,3 +311,13 @@ navItems.forEach(function(item) {
   });
 
 });
+
+/* Statistics */
+function updateStatistics() {
+  let totalMinutes = 0;
+  sessions.forEach(function(sessions) {
+    totallMinutes += sessions.duration;
+  });
+  starsTotalTime.textContent = (totalMinutes / 60).toFixed(1) + "Hours"; 
+  statsTotalSessions.textContent = sessions.length;
+}
