@@ -186,7 +186,11 @@ body {
 .time-option.active-time {
   background-color: #7C5CFF;
   color: white;
-  font-weight: bold;
+  border-color: #7C5CFF;
+}
+.time-option.active-time:hover {
+  background-color: #6546E8;
+  border-color: #6546E8;
 }
 
 /* study session */
