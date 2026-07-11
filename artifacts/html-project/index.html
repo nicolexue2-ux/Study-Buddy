@@ -3,14 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>Study Buddy</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-<!-- Side Bar --> 
+    <!-- Side Bar -->
     <aside class="sidebar">
       <h2>Study Buddy! 📖</h2>
-      
+
       <nav class="navigation">
         <ul class="nav-list">
           <li class="nav-item active" data-page="dashboard">Dashboard</li>
@@ -21,7 +21,7 @@
           <li class="nav-item" data-page="settings">Settings</li>
         </ul>
       </nav>
-      
+
       <div class="profile-section">
         <div class="profile-icon">👤</div>
         <div class="profile-info">
@@ -30,39 +30,39 @@
         </div>
       </div>
     </aside>
-<!-- Main Content -->
+
+    <!-- Main Content -->
     <main class="main-content">
-<!-- Welcome -->
+      <!-- Welcome -->
       <header class="header">
         <h1>Good Afternoon! ☀️</h1>
         <p>Lets get some studying done!</p>
       </header>
-<!-- Dashboard-->
+
+      <!-- Dashboard -->
       <section id="dashboard" class="dashboard page-section active">
         <h2>Dashboard</h2>
 
-        <div class="dashboard-grid"> 
-          
-        <div class="card goal-card">
-          <h3>Today's Goal 🎯</h3>
-          <p id="goal-text">0 / 4 Hours</p>
-        </div>
+        <div class="dashboard-grid">
+          <div class="card goal-card">
+            <h3>Today's Goal 🎯</h3>
+            <p id="goal-text">0 / 4 Hours</p>
+          </div>
 
-        <div class="card streak-card">
-          <h3>Current Streak 🔥</h3>
-          <p>0 Days</p>
-        </div>
+          <div class="card streak-card">
+            <h3>Current Streak 🔥</h3>
+            <p>0 Days</p>
+          </div>
 
-        <div class= "card study time-card">
-          <h3>Total Study Time 📚</h3>
-          <p id="total-time">0 Hours</p>
-        </div>
+          <div class="card study-time-card">
+            <h3>Total Study Time 📚</h3>
+            <p id="total-time">0 Hours</p>
+          </div>
 
-        <div class="card">
-          <h3>Today's Session 📝</h3>
-          <p id="session-count">0 Sessions</p>
-        </div>
-
+          <div class="card">
+            <h3>Today's Session 📝</h3>
+            <p id="session-count">0 Sessions</p>
+          </div>
         </div>
 
         <div class="progress-section">
@@ -73,8 +73,8 @@
           <p id="progress-text">0 / 4 Hours</p>
         </div>
       </section>
-      
-<!-- Timer--> 
+
+      <!-- Timer -->
       <section id="timer" class="timer-section page-section">
         <h2>⏱️ Study Timer</h2>
         <div class="timer-options">
@@ -88,10 +88,10 @@
           <button class="secondary-button" id="reset-button">Reset</button>
           <button class="secondary-button" id="pause-button">Pause</button>
         </div>
+        <p class="complete-message"></p>
       </section>
-      <p class="complete-message"></p>
 
-<!-- Study Sessions --> 
+      <!-- Study Sessions -->
       <section id="sessions" class="card study-section page-section">
         <h2>Study Sessions</h2>
         <button class="add-session-button" id="add-session-button">
@@ -99,40 +99,84 @@
         </button>
         <div class="session-form" id="session-form">
           <p id="form-message"></p>
-          <input id="subject" type="text" placeholder="Subject">
-          <input id="duration" type="number" placeholder="Duration (minutes)">
+          <input id="subject" type="text" placeholder="Subject" />
+          <input id="duration" type="number" placeholder="Duration (minutes)" />
           <label for="date">Date</label>
-          <input id="date" type="date">
+          <input id="date" type="date" />
           <textarea id="notes" placeholder="Notes"></textarea>
-          <button class="start-button" id="save-session">
-            Save Session
-          </button>
-          <button class="secondary-button" id="cancel-session">
-            Cancel
-          </button>
+          <button class="start-button" id="save-session">Save Session</button>
+          <button class="secondary-button" id="cancel-session">Cancel</button>
         </div>
         <div id="session-list">
           <p>No Study Session yet.</p>
-        </div> 
+        </div>
       </section>
 
-<!-- Calendar --> 
-      <section id="calendar" class="page-section">
+      <!-- Calendar -->
+      <section id="calendar" class="calendar-section page-section">
         <h2>Calendar</h2>
-        <p>Calendar goes here.</p>
+        <div class="calendar-header">
+          <button class="month-button">&larr;</button>
+          <h3>July 2026</h3>
+          <button class="month-button">&rarr;</button>
+        </div>
+
+        <div class="weekdays">
+          <div>Sun</div>
+          <div>Mon</div>
+          <div>Tue</div>
+          <div>Wed</div>
+          <div>Thu</div>
+          <div>Fri</div>
+          <div>Sat</div>
+        </div>
+
+        <div class="calendar-grid">
+          <div class="calendar-day">1</div>
+          <div class="calendar-day">2</div>
+          <div class="calendar-day">3</div>
+          <div class="calendar-day">4</div>
+          <div class="calendar-day">5</div>
+          <div class="calendar-day">6</div>
+          <div class="calendar-day">7</div>
+          <div class="calendar-day">8</div>
+          <div class="calendar-day">9</div>
+          <div class="calendar-day">10</div>
+          <div class="calendar-day">11</div>
+          <div class="calendar-day">12</div>
+          <div class="calendar-day">13</div>
+          <div class="calendar-day">14</div>
+          <div class="calendar-day">15</div>
+          <div class="calendar-day">16</div>
+          <div class="calendar-day">17</div>
+          <div class="calendar-day">18</div>
+          <div class="calendar-day">19</div>
+          <div class="calendar-day">20</div>
+          <div class="calendar-day">21</div>
+          <div class="calendar-day">22</div>
+          <div class="calendar-day">23</div>
+          <div class="calendar-day">24</div>
+          <div class="calendar-day">25</div>
+          <div class="calendar-day">26</div>
+          <div class="calendar-day">27</div>
+          <div class="calendar-day">28</div>
+          <div class="calendar-day">29</div>
+          <div class="calendar-day">30</div>
+          <div class="calendar-day">31</div>
+        </div>
       </section>
 
-<!-- Statistics --> 
-      <section id="statistics" class="statistics-grid page-section"> 
+      <!-- Statistics -->
+      <section id="statistics" class="statistics-grid page-section">
         <h2>Statistics</h2>
         <div class="stat-card">
-          <h3>📚 Total Study TIme</h3>
+          <h3>📚 Total Study Time</h3>
           <p id="stats-total-time">0 Hours</p>
         </div>
 
         <div class="stat-card">
           <h3>📝 Total Sessions</h3>
-           <p id="stats-total-sessions">0 Sessions</p>
+          <p id="stats-total-sessions">0 Sessions</p>
         </div>
 
         <div class="stat-card">
@@ -151,7 +195,7 @@
         </div>
       </section>
     </main>
+
     <script src="script.js"></script>
   </body>
 </html>
- 
