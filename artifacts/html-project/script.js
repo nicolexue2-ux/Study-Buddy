@@ -354,3 +354,27 @@ function updateStatistics() {
   statsLongestSessions.textContent = longest + " Min";
   statsFavoriteSubject.textContent = favorite;
 }
+
+/* Calendar */
+const monthYearDisplay = document.querySelector(".calendar-header h3");
+const prevMonthButton = document.querySelector(".month-button:first-child");
+const nextMonthButton = document.querySelector(".month-button:last-child");
+const calendarGrid = document.querySelector(".calendar-grid");
+let currentDate = new Date();
+let currentMonth = currentDate.getMonth();
+let currentYear = currentDate.getFullYear();
+const monthNames = [
+  "January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December"
+];
+
+/* Highlight today's date in the calendar */
+const calendarDayCells = document.querySelectorAll(".calendar-day");
+const todayNow = new Date();
+if (todayNow.getMonth() === 6 && todayNow.getFullYear() === 2026) {
+  calendarDayCells.forEach(function(day) {
+    if (Number(day.textContent) === todayNow.getDate()) {
+      day.classList.add("today");
+    }
+  });
+}

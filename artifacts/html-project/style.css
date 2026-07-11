@@ -351,6 +351,11 @@ body {
 .calendar-day:hover {
   background-color: #ECE8FF;
 }
+.calendar-day.today {
+  background-color: #7C5CFF;
+  color: white;
+  font-weight: bold;
+}
 .calendar-header {
   display: flex;
   align-items: center;
