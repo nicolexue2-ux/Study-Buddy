@@ -378,3 +378,53 @@ if (todayNow.getMonth() === 6 && todayNow.getFullYear() === 2026) {
     }
   });
 }
+
+/* Show study sessions for a clicked calendar day */
+const calendarSessions = document.querySelector("#calendar-sessions");
+calendarDayCells.forEach(function(day) {
+  day.addEventListener("click", function() {
+    calendarDayCells.forEach(function(d) {
+      d.classList.remove("selected");
+    });
+    day.classList.add("selected");
+
+    const dayNumber = String(day.textContent).padStart(2, "0");
+    const selectedDate = `2026-07-${dayNumber}`;
+
+    const daySessions = sessions.filter(function(session) {
+      return session.date === selectedDate;
+    });
+
+    calendarSessions.innerHTML = "";
+
+    if (daySessions.length === 0) {
+      const emptyMessage = document.createElement("p");
+      emptyMessage.textContent = "No study sessions on this day.";
+      calendarSessions.appendChild(emptyMessage);
+      return;
+    }
+
+    const heading = document.createElement("h3");
+    heading.textContent = `Study Sessions on July ${Number(dayNumber)}, 2026`;
+    calendarSessions.appendChild(heading);
+
+    daySessions.forEach(function(session) {
+      const card = document.createElement("div");
+      card.classList.add("session-card");
+
+      const subject = document.createElement("h3");
+      subject.textContent = `📚 ${session.subject}`;
+
+      const duration = document.createElement("p");
+      duration.textContent = `⏱️ Duration: ${session.duration} minutes`;
+
+      const notes = document.createElement("p");
+      notes.textContent = `📝 Notes: ${session.notes}`;
+
+      card.appendChild(subject);
+      card.appendChild(duration);
+      card.appendChild(notes);
+      calendarSessions.appendChild(card);
+    });
+  });
+});

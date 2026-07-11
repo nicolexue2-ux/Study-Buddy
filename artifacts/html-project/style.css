@@ -356,6 +356,19 @@ body {
   color: white;
   font-weight: bold;
 }
+.calendar-day.selected {
+  outline: 3px solid #6546E8;
+}
+.calendar-sessions {
+  margin-top: 20px;
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+.calendar-sessions h3 {
+  margin-top: 0;
+}
 .calendar-header {
   display: flex;
   align-items: center;
