@@ -1,4 +1,4 @@
-/* timer */ 
+/* timer */
 const timerDisplay = document.querySelector(".timer-display");
 const startButton = document.querySelector(".start-button");
 const pauseButton = document.querySelector("#pause-button");
@@ -59,6 +59,7 @@ function updateTimer() {
 updateTimer();
 
 /* Study Sessions */
+const subjectFilter = document.querySelector("#subject-filter")
 const searchInput = document.querySelector("#search-input");
 const addSessionButton = document.querySelector("#add-session-button");
 const sessionForm = document.querySelector("#session-form");
@@ -209,9 +210,8 @@ saveSessionButton.addEventListener("click", function () {
   document.querySelector("#date").value = "";
   document.querySelector("#notes").value = "";
 });
-function displaySessions(searchText = "") {
+function displaySessions(searchText = "", selectedSubject = "all") {
   sessionList.innerHTML = "";
-
   if (sessions.length === 0) {
     sessionList.innerHTML = "<p>No Study Sessions yet.</p>";
     return;
@@ -223,9 +223,14 @@ function displaySessions(searchText = "") {
       session.notes.toLowerCase().includes(searchText);
     if (!matches) {
       return;
+ 
     }
-
-    const sessionCard = document.createElement("div");
+    const subjectMatches =
+      selectedSubject === "all" ||
+      session.subject.toLowerCase() === selectedSubject;
+    if (!subjectMatches) {
+        return;
+      }    const sessionCard = document.createElement("div");
     sessionCard.classList.add("session-card");
 
     sessionCard.innerHTML = `
@@ -275,6 +280,10 @@ function displaySessions(searchText = "") {
 
   });
 }
+subjectFilter.addEventListener("change", function() {
+  const searchText = searchInput.value.toLowerCase();
+  displaySessions(searchText, subjectFilter.value);
+});
 function updateDashboard() {
   totalSessions = sessions.length;
   totalStudyTime = 0;
@@ -328,7 +337,7 @@ navItems.forEach(function(item) {
 
 searchInput.addEventListener("input", function() {
   const searchText = searchInput.value.toLowerCase();
-  displaySessions(searchText);
+  displaySessions(searchText, subjectFilter.value);
 });
 sessions.forEach(function(sessions) {
 });
