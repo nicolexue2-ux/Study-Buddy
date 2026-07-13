@@ -59,6 +59,7 @@ function updateTimer() {
 updateTimer();
 
 /* Study Sessions */
+const sortSessions = document.querySelector("#sort-sessions");
 const subjectFilter = document.querySelector("#subject-filter")
 const searchInput = document.querySelector("#search-input");
 const addSessionButton = document.querySelector("#add-session-button");
@@ -210,21 +211,42 @@ saveSessionButton.addEventListener("click", function () {
   document.querySelector("#date").value = "";
   document.querySelector("#notes").value = "";
 });
-function displaySessions(searchText = "", selectedSubject = "all") {
+function displaySessions(searchText = "", selectedSubject = "all", sortOption = "newest") {
   sessionList.innerHTML = "";
+  let sortedSessions = [...sessions];
+  if (sortOption === "newest") {
+    sortedSessions.sort(function(a, b) {
+      return new Date(b.date) - new Date(a.date);
+    });
+  }
+  if (sortOption === "oldest") {
+    sortedSessions.sort(function(a, b) {
+    return new Date(a.date) - new Date(b.date);
+    });
+  }
+  if (sortOption === "longest") {
+    sortedSessions.sort(function(a, b) {
+      return b.duration - a.duration;
+    });
+  }
+  if (sortOption === "shortest") {
+    sortedSessions.sort(function(a, b) {
+      return a.duration - b.duration;
+    });
+  }
   if (sessions.length === 0) {
     sessionList.innerHTML = "<p>No Study Sessions yet.</p>";
     return;
   }
 
-  sessions.forEach(function(session) {
+  sortedSessions.forEach(function(session) {
     const matches =
       session.subject.toLowerCase().includes(searchText) ||
       session.notes.toLowerCase().includes(searchText);
     if (!matches) {
       return;
- 
     }
+
     const subjectMatches =
       selectedSubject === "all" ||
       session.subject.toLowerCase() === selectedSubject;
@@ -282,7 +304,19 @@ function displaySessions(searchText = "", selectedSubject = "all") {
 }
 subjectFilter.addEventListener("change", function() {
   const searchText = searchInput.value.toLowerCase();
-  displaySessions(searchText, subjectFilter.value);
+  displaySessions(
+    searchText, 
+    subjectFilter.value, 
+    sortSessions.value
+  );
+});
+sortSessions.addEventListener("change", function() {
+  const searchText = searchInput.value.toLowerCase();
+  displaySessions(
+    searchText, 
+    subjectFilter.value, 
+    sortSessions.value
+  );
 });
 function updateDashboard() {
   totalSessions = sessions.length;
@@ -337,7 +371,11 @@ navItems.forEach(function(item) {
 
 searchInput.addEventListener("input", function() {
   const searchText = searchInput.value.toLowerCase();
-  displaySessions(searchText, subjectFilter.value);
+  displaySessions(
+    searchText, 
+    subjectFilter.value, 
+    sortSessions.value
+  );
 });
 sessions.forEach(function(sessions) {
 });
