@@ -59,6 +59,7 @@ function updateTimer() {
 updateTimer();
 
 /* Study Sessions */
+const searchInput = document.querySelector("#search-input");
 const addSessionButton = document.querySelector("#add-session-button");
 const sessionForm = document.querySelector("#session-form");
 const saveSessionButton = document.querySelector("#save-session");
@@ -208,7 +209,7 @@ saveSessionButton.addEventListener("click", function () {
   document.querySelector("#date").value = "";
   document.querySelector("#notes").value = "";
 });
-function displaySessions() {
+function displaySessions(searchText = "") {
   sessionList.innerHTML = "";
 
   if (sessions.length === 0) {
@@ -217,6 +218,12 @@ function displaySessions() {
   }
 
   sessions.forEach(function(session) {
+    const matches =
+      session.subject.toLowerCase().includes(searchText) ||
+      session.notes.toLowerCase().includes(searchText);
+    if (!matches) {
+      return;
+    }
 
     const sessionCard = document.createElement("div");
     sessionCard.classList.add("session-card");
@@ -319,6 +326,12 @@ navItems.forEach(function(item) {
 
 });
 
+searchInput.addEventListener("input", function() {
+  const searchText = searchInput.value.toLowerCase();
+  displaySessions(searchText);
+});
+sessions.forEach(function(sessions) {
+});
 /* Statistics */
 function updateStatistics() {
   let statsMinutes = 0;
