@@ -169,6 +169,38 @@ body {
   justify-content: center;
   gap: 15px;
 }
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.45);
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+.modal-overlay.open {
+  display: flex;
+}
+.modal-box {
+  background-color: white;
+  border-radius: 15px;
+  padding: 30px 40px;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+.modal-box h3 {
+  margin: 0 0 10px;
+  font-size: 22px;
+}
+.modal-box p {
+  margin: 0 0 20px;
+  color: #555;
+}
+.modal-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
 .start-button {
   background-color: #7C5CFF;
   color: white;

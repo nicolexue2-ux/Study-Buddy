@@ -54,16 +54,24 @@ startButton.addEventListener("click", function () {
       timer = null; 
       completeMessage.textContent = 
         "🎉 Good Job! You completed your study session!";
-      const saveSession = confirm(
-        "Session Complete! Would you like to save this session?"
-      );
-      if (saveSession) {
-        document.querySelector('.nav-item[data-page="sessions"]').click();
-        sessionForm.style.display = "block";
-        document.querySelector("#duration").value = selectedMinutes;
-      }
+      sessionCompleteModal.classList.add("open");
     }
   }, 1000);
+});
+
+const sessionCompleteModal = document.querySelector("#session-complete-modal");
+const modalYesButton = document.querySelector("#modal-yes");
+const modalNoButton = document.querySelector("#modal-no");
+
+modalYesButton.addEventListener("click", function () {
+  sessionCompleteModal.classList.remove("open");
+  document.querySelector('.nav-item[data-page="sessions"]').click();
+  sessionForm.style.display = "block";
+  document.querySelector("#duration").value = selectedMinutes;
+});
+
+modalNoButton.addEventListener("click", function () {
+  sessionCompleteModal.classList.remove("open");
 });
 
 pauseButton.addEventListener("click", function () {
