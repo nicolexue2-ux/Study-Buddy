@@ -127,16 +127,29 @@ body {
 /* Timer */
 .timer-section {
   background-color: white;
-  padding: 20px;
+  padding: 40px 30px;
   border-radius: 15px;
   margin-top: 20px;
   box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+.timer-section h2 {
+  margin-top: 0;
 }
 .timer-display {
-  font-size: 50px;
-  margin: 25px 0;
+  width: 220px;
+  height: 220px;
+  margin: 30px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  font-weight: bold;
   color: #7C5CFF;
-  text-align: center
+  background-color: #F4F1FF;
+  border: 6px solid #ECE8FF;
+  border-radius: 50%;
+  box-shadow: 0 4px 16px rgba(124, 92, 255, 0.12);
 }
 .timer-buttons {
   display: flex;
@@ -146,11 +159,13 @@ body {
 .start-button {
   background-color: #7C5CFF;
   color: white;
-  width: 100px;
+  width: 120px;
   padding: 12px 20px;
   border: none;
-  border-radius: 10px;
+  border-radius: 999px;
+  font-size: 16px;
   cursor: pointer;
+  transition: 0.2s;
 }
 .start-button:hover {
   background-color: #6546E8
@@ -159,9 +174,11 @@ body {
   background-color: white;
   color: #7C5CFF;
   border: 2px solid #7C5CFF;
-  padding: 12px 20px;
-  border-radius: 10px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  font-size: 16px;
   cursor: pointer;
+  transition: 0.2s;
 }
 .secondary-button:hover {
   background-color: #ECE8FF;
