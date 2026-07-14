@@ -228,6 +228,27 @@ body {
 .add-session-button:hover {
   background-color: #6546E8
 }
+#subject-filter {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  background-color: #7C5CFF;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+#sort-sessions {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  background-color: #7C5CFF;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
 .session-list {
   list-style: none;
   margin-top: 20px;
