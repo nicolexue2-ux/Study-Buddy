@@ -213,6 +213,7 @@ saveSessionButton.addEventListener("click", function () {
 });
 function displaySessions(searchText = "", selectedSubject = "all", sortOption = "newest") {
   sessionList.innerHTML = "";
+  highlightStudyDays();
   let sortedSessions = [...sessions];
   if (sortOption === "newest") {
     sortedSessions.sort(function(a, b) {
@@ -438,6 +439,23 @@ if (todayNow.getMonth() === 6 && todayNow.getFullYear() === 2026) {
     }
   });
 }
+
+/* Highlight days that have study sessions */
+function highlightStudyDays() {
+  document.querySelectorAll(".calendar-day").forEach(function(day) {
+    const dayNumber = String(day.textContent).padStart(2, "0");
+    const dayDate = `2026-07-${dayNumber}`;
+    const hasSession = sessions.some(function(session) {
+      return session.date === dayDate;
+    });
+    if (hasSession) {
+      day.classList.add("has-session");
+    } else {
+      day.classList.remove("has-session");
+    }
+  });
+}
+highlightStudyDays();
 
 /* Show study sessions for a clicked calendar day */
 const calendarSessions = document.querySelector("#calendar-sessions");

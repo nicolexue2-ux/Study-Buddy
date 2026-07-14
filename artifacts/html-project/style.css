@@ -381,6 +381,10 @@ body {
   text-align: center;
   margin-bottom: 10px;
   font-weight: bold;
+  color: #9AA0B4;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 .calendar-grid {
   display: grid;
@@ -398,11 +402,36 @@ body {
 }
 .calendar-day:hover {
   background-color: #ECE8FF;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(124, 92, 255, 0.18);
+}
+.calendar-day {
+  position: relative;
+  font-weight: 500;
+}
+.calendar-day.has-session {
+  background-color: #ECE8FF;
+  color: #6546E8;
+  font-weight: bold;
+}
+.calendar-day.has-session::after {
+  content: "";
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #7C5CFF;
 }
 .calendar-day.today {
   background-color: #7C5CFF;
   color: white;
   font-weight: bold;
+}
+.calendar-day.today.has-session::after {
+  background-color: white;
 }
 .calendar-day.selected {
   outline: 3px solid #6546E8;
