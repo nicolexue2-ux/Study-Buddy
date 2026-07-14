@@ -235,7 +235,7 @@ function displaySessions(searchText = "", selectedSubject = "all", sortOption = 
     });
   }
   if (sessions.length === 0) {
-    sessionList.innerHTML = "<p>No Study Sessions yet.</p>";
+    sessionList.innerHTML = "<p>📚 No Study Sessions yet.<br>Click Add sessions to log your first study sessions</p>";
     return;
   }
 

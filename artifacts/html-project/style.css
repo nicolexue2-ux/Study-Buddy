@@ -215,10 +215,18 @@ body {
   border-radius: 10px;
   font-size: 16px;
 }
+.session-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+.session-header h2 {
+  margin: 0;
+}
 .add-session-button {
-  width: 220px; 
-  padding: 14px;
-  margin-top: 10px;
+  width: auto; 
+  padding: 14px 20px;
   background-color: #7C5CFF;
   color: white;
   border: none;
@@ -232,12 +240,14 @@ body {
 .session-list {
   list-style: none;
   margin-top: 20px;
+  gap: 15px;
 }
 .session-list li {
   background-color: #F5F6FA;
   padding: 12px;
   margin-bottom: 10px;
   border-radius: 10px;
+  gap: 15px;
 }
 .session-form {
   display:none;
