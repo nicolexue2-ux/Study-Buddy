@@ -176,6 +176,22 @@ body {
   display: flex;
   justify-content: center;
   gap: 10px;
+  flex-wrap: wrap;
+}
+.custom-time {
+  display: flex;
+  gap: 8px;
+}
+#custom-minutes {
+  width: 130px;
+  padding: 10px 12px;
+  border: 2px solid #ddd;
+  border-radius: 10px;
+  font-size: 15px;
+}
+#custom-minutes:focus {
+  outline: none;
+  border-color: #7C5CFF;
 }
 
 .time-option {

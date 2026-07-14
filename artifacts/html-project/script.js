@@ -7,7 +7,7 @@ const completeMessage = document.querySelector(".complete-message")
 let selectedMinutes = 50;
 let timeLeft = selectedMinutes * 60;
 let timer;
-const timeOptions = document.querySelectorAll(".time-option");
+const timeOptions = document.querySelectorAll(".time-option[data-time]");
 timeOptions.forEach(function(button) {
   button.addEventListener("click", function() {
     const minutes = Number(button.dataset.time);
@@ -21,6 +21,25 @@ timeOptions.forEach(function(button) {
     });
       button.classList.add("active-time");
   });
+});
+const customMinutesInput = document.querySelector("#custom-minutes");
+const setCustomTimeButton = document.querySelector("#set-custom-time");
+setCustomTimeButton.addEventListener("click", function() {
+  const minutes = Number(customMinutesInput.value);
+  if (!minutes || minutes < 1 || minutes > 600) {
+    completeMessage.textContent = "⚠️ Please enter a time between 1 and 600 minutes.";
+    return;
+  }
+  completeMessage.textContent = "";
+  selectedMinutes = minutes;
+  clearInterval(timer);
+  timer = null;
+  timeLeft = selectedMinutes * 60;
+  updateTimer();
+  timeOptions.forEach(function(btn) {
+    btn.classList.remove("active-time");
+  });
+  setCustomTimeButton.classList.add("active-time");
 });
 startButton.addEventListener("click", function () {
   if (timer) {
