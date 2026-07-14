@@ -225,8 +225,8 @@ body {
   margin: 0;
 }
 .add-session-button {
-  width: auto; 
-  padding: 14px 20px;
+  width: 150px; 
+  padding: 14px;
   background-color: #7C5CFF;
   color: white;
   border: none;
