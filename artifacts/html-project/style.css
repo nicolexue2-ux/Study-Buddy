@@ -150,6 +150,10 @@ body {
   border: 6px solid #ECE8FF;
   border-radius: 50%;
   box-shadow: 0 4px 16px rgba(124, 92, 255, 0.12);
+  transition: border-color 0.3s;
+}
+.timer-display.running {
+  border-color: #2E2A3B;
 }
 .timer-buttons {
   display: flex;

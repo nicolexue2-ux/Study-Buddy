@@ -34,6 +34,7 @@ setCustomTimeButton.addEventListener("click", function() {
   selectedMinutes = minutes;
   clearInterval(timer);
   timer = null;
+  timerDisplay.classList.remove("running");
   timeLeft = selectedMinutes * 60;
   updateTimer();
   timeOptions.forEach(function(btn) {
@@ -45,6 +46,7 @@ startButton.addEventListener("click", function () {
   if (timer) {
     return;
   }
+  timerDisplay.classList.add("running");
   timer = setInterval(function() {
     if (timeLeft > 0) {
       timeLeft--;
@@ -52,6 +54,7 @@ startButton.addEventListener("click", function () {
     } else {
       clearInterval(timer);
       timer = null; 
+      timerDisplay.classList.remove("running");
       completeMessage.textContent = 
         "🎉 Good Job! You completed your study session!";
     }
@@ -61,11 +64,13 @@ startButton.addEventListener("click", function () {
 pauseButton.addEventListener("click", function () {
   clearInterval(timer);
   timer = null;
+  timerDisplay.classList.remove("running");
 });
 
 resetButton.addEventListener("click", function () {
   clearInterval(timer);
   timer = null;
+  timerDisplay.classList.remove("running");
   timeLeft = selectedMinutes * 60;
   updateTimer();
 });
