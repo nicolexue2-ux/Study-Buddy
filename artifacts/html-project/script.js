@@ -34,7 +34,6 @@ setCustomTimeButton.addEventListener("click", function() {
   selectedMinutes = minutes;
   clearInterval(timer);
   timer = null;
-  timerDisplay.classList.remove("running");
   timeLeft = selectedMinutes * 60;
   updateTimer();
   timeOptions.forEach(function(btn) {
@@ -46,7 +45,6 @@ startButton.addEventListener("click", function () {
   if (timer) {
     return;
   }
-  timerDisplay.classList.add("running");
   timer = setInterval(function() {
     if (timeLeft > 0) {
       timeLeft--;
@@ -54,7 +52,6 @@ startButton.addEventListener("click", function () {
     } else {
       clearInterval(timer);
       timer = null; 
-      timerDisplay.classList.remove("running");
       completeMessage.textContent = 
         "🎉 Good Job! You completed your study session!";
     }
@@ -64,21 +61,23 @@ startButton.addEventListener("click", function () {
 pauseButton.addEventListener("click", function () {
   clearInterval(timer);
   timer = null;
-  timerDisplay.classList.remove("running");
 });
 
 resetButton.addEventListener("click", function () {
   clearInterval(timer);
   timer = null;
-  timerDisplay.classList.remove("running");
   timeLeft = selectedMinutes * 60;
   updateTimer();
 });
+const timerText = document.querySelector("#timer-text");
 function updateTimer() {
   const minutes = Math.floor(timeLeft / 60);
   const seconds = timeLeft %60;
-  timerDisplay.textContent = 
+  timerText.textContent = 
     `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+  const totalSeconds = selectedMinutes * 60;
+  const progress = ((totalSeconds - timeLeft) / totalSeconds) * 100;
+  timerDisplay.style.setProperty("--progress", progress);
 }
 updateTimer();
 
