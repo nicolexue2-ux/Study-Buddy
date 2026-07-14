@@ -54,6 +54,14 @@ startButton.addEventListener("click", function () {
       timer = null; 
       completeMessage.textContent = 
         "🎉 Good Job! You completed your study session!";
+      const saveSession = confirm(
+        "Session Complete! Would you like to save this session?"
+      );
+      if (saveSession) {
+        document.querySelector('.nav-item[data-page="sessions"]').click();
+        sessionForm.style.display = "block";
+        document.querySelector("#duration").value = selectedMinutes;
+      }
     }
   }, 1000);
 });
