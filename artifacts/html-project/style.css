@@ -128,9 +128,62 @@ body {
   display: none;
 }
 .goal-card {
-  background: white;
+  background: linear-gradient(135deg, #7C5CFF, #6546E8);
+  color: white;
   padding: 20px;
   border-radius: 15px;
+}
+.goal-card h3 {
+  margin-top: 0;
+}
+#goal-display {
+  font-size: 24px;
+  font-weight: bold;
+  margin: 10px 0 4px;
+}
+#goal-progress {
+  margin: 0 0 15px;
+  color: #ECE8FF;
+  font-size: 14px;
+}
+#set-goal-btn {
+  background-color: white;
+  color: #7C5CFF;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-weight: bold;
+  cursor: pointer;
+}
+#set-goal-btn:hover {
+  background-color: #ECE8FF;
+}
+#goal-form {
+  margin-top: 12px;
+  display: flex;
+  gap: 8px;
+}
+#goal-form.hidden {
+  display: none;
+}
+#goal-input {
+  width: 90px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 20px;
+  font-size: 14px;
+}
+#save-goal-btn {
+  background-color: #2E2A3B;
+  color: white;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-weight: bold;
+  cursor: pointer;
+}
+#save-goal-btn:hover {
+  background-color: #1F1C2A;
 }
 
 /* Timer */
