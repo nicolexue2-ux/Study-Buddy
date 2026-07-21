@@ -124,6 +124,15 @@ body {
   gap: 20px;
 }
 
+.hidden {
+  display: none;
+}
+.goal-card {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+}
+
 /* Timer */
 .timer-section {
   background-color: white;

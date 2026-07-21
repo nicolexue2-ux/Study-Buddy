@@ -1,3 +1,25 @@
+/* Dashboard */
+const setGoalBtn = document.querySelector("#set-goal-btn");
+const goalForm = document.querySelector("#goal-form");
+const goalInput = document.querySelector("#goal-input");
+const saveGoalBtn = document.querySelector("#save-goal-btn");
+const goalDisplay = document.querySelector("#goal-display");
+
+setGoalBtn.addEventListener("click", () => {
+  goalForm.classList.remove("hidden");
+});
+
+saveGoalBtn.addEventListener("click", () => {
+  const goal = goalInput.value
+  localStorage.setItem("studyGoal", goal);
+  goalDisplay.textContent = `Goal: ${goal} Hours`;
+  goalForm.classList.add("hidden");
+});
+
+const savedGoal = localStorage.getItem("studyGoal");
+if (savedGoal) {
+  goalDisplay.textContent = `Goal: ${savedGoal} Hours`;
+}
 /* timer */
 const timerDisplay = document.querySelector(".timer-display");
 const startButton = document.querySelector(".start-button");
@@ -114,7 +136,7 @@ let editingCard = null;
 let editingOldDuration = 0;
 const progressFill = document.querySelector(".progress-fill");
 const progressText = document.querySelector("#progress-text");
-const goalText = document.querySelector("#goal-text");
+const goalText = document.querySelector("#goal-progress");
 const statsTotalTime = document.querySelector("#stats-total-time");
 const statsTotalSessions = document.querySelector("#stats-total-sessions");
 const statsAverageSessions = document.querySelector("#stats-average-sessions");
