@@ -223,12 +223,6 @@ saveSessionButton.addEventListener("click", function () {
     totalSessions--;
     totalMinutes -= duration;
     totalStudyTime -= duration;
-    let progress = (totalMinutes / (goalHours * 60)) * 100;
-    if (progress < 0) progress = 0;
-    progressFill.style.width = progress + "%";
-    const hrs = (totalMinutes / 60).toFixed(1);
-    progressText.textContent = `${hrs} / ${goalHours} Hours`;
-    goalText.textContent = `${hrs} / ${goalHours} Hours`;
     sessionCount.textContent = `${totalSessions} Sessions`;
     totalTimeDisplay.textContent = `${totalStudyTime / 60} Hours`;
     sessions = sessions.filter(function(s) {
@@ -265,13 +259,7 @@ saveSessionButton.addEventListener("click", function () {
     editingOldDuration = 0;
   }
 
-  let progress = (totalMinutes / (goalHours * 60)) * 100;
-  if (progress > 100) progress = 100;
-  if (progress < 0) progress = 0;
-  progressFill.style.width = progress + "%";
-  const hours = (totalMinutes / 60).toFixed(1);
-  progressText.textContent = `${hours} / ${goalHours} Hours`;
-  goalText.textContent = `${hours} / ${goalHours} Hours`;
+  updateProgressBar();
   sessionCount.textContent = `${totalSessions} Sessions`;
   totalTimeDisplay.textContent = `${totalStudyTime / 60} Hours`;
   localStorage.setItem("sessions", JSON.stringify(sessions));
@@ -402,14 +390,33 @@ function updateDashboard() {
     `${totalStudyTime / 60} Hours`;
 
   totalMinutes = totalStudyTime;
-  let progress = (totalMinutes / (goalHours * 60)) * 100;
+  updateProgressBar();
+  updateStatistics();
+}
+
+function getTodayString() {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+function updateProgressBar() {
+  const today = getTodayString();
+  let todayMinutes = 0;
+  sessions.forEach(function(session) {
+    if (session.date === today) {
+      todayMinutes += Number(session.duration);
+    }
+  });
+  let progress = (todayMinutes / (goalHours * 60)) * 100;
   if (progress > 100) progress = 100;
   if (progress < 0) progress = 0;
   progressFill.style.width = progress + "%";
-  const hours = (totalMinutes / 60).toFixed(1);
+  const hours = (todayMinutes / 60).toFixed(1);
   progressText.textContent = `${hours} / ${goalHours} Hours`;
   goalText.textContent = `${hours} / ${goalHours} Hours`;
-  updateStatistics();
 }
 displaySessions();
 updateDashboard();
