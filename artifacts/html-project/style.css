@@ -185,6 +185,11 @@ body {
 #save-goal-btn:hover {
   background-color: #1F1C2A;
 }
+#goal-message {
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: #FFE08A;
+}
 
 /* Timer */
 .timer-section {

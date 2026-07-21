@@ -4,16 +4,20 @@ const goalForm = document.querySelector("#goal-form");
 const goalInput = document.querySelector("#goal-input");
 const saveGoalBtn = document.querySelector("#save-goal-btn");
 const goalDisplay = document.querySelector("#goal-display");
+const goalMessage = document.querySelector("#goal-message");
 
 setGoalBtn.addEventListener("click", () => {
   goalForm.classList.remove("hidden");
+  goalMessage.textContent = "";
 });
 
 saveGoalBtn.addEventListener("click", () => {
   const goal = Number(goalInput.value);
   if (!goal || goal <= 0) {
+    goalMessage.textContent = "⚠️ Please enter a number of hours greater than 0.";
     return;
   }
+  goalMessage.textContent = "";
   localStorage.setItem("studyGoal", goal);
   goalHours = goal;
   goalDisplay.textContent = `Goal: ${goal} Hours`;
