@@ -220,9 +220,7 @@ textarea:focus {
 }
 
 #goal-progress {
-  margin: 0 0 15px;
-  color: #ECE8FF;
-  font-size: 14px;
+  display: none; /* progress text now shown under the bar via #progress-text */
 }
 #set-goal-btn {
   background-color: white;
@@ -273,33 +271,14 @@ textarea:focus {
   color: #FFE08A;
 }
 
-/* Progress bar */
-.progress-section {
-  background: linear-gradient(135deg, #7C5CFF, #6546E8);
-  color: white;
-  padding: 22px;
-  border-radius: 16px;
-  margin-top: 20px;
-  box-shadow: 0 6px 18px rgba(124, 92, 255, 0.25);
-  transition: transform 0.2s, box-shadow 0.2s;
-}
-.progress-section:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 24px rgba(124, 92, 255, 0.32);
-}
-.progress-section h2 {
-  font-size: 15px;
-  font-weight: 600;
-  opacity: 0.9;
-  margin-bottom: 5px;
-}
+/* Progress bar (inside the goal card) */
 .progress-container {
   width: 100%;
   height: 14px;
   background-color: rgba(255, 255, 255, 0.25);
   border-radius: 999px;
   overflow: hidden;
-  margin: 15px 0 10px;
+  margin: 14px 0 8px;
 }
 .progress-fill {
   width: 0%;
@@ -312,6 +291,13 @@ textarea:focus {
   color: #ECE8FF;
   font-size: 14px;
   font-weight: 600;
+  margin-bottom: 14px;
+}
+#progress-text.hidden {
+  display: none;
+}
+#set-goal-btn {
+  margin-top: 6px;
 }
 
 /* Timer */
