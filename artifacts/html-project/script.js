@@ -31,6 +31,26 @@ let goalHours = Number(savedGoal) || 4;
 if (savedGoal) {
   goalDisplay.textContent = `Goal: ${savedGoal} Hours`;
 }
+
+/* Delete confirmation modal */
+const deleteConfirmModal = document.querySelector("#delete-confirm-modal");
+const deleteYesBtn = document.querySelector("#delete-yes");
+const deleteNoBtn = document.querySelector("#delete-no");
+let pendingDelete = null;
+
+function askDeleteSession(onYes) {
+  pendingDelete = onYes;
+  deleteConfirmModal.classList.add("open");
+}
+deleteYesBtn.addEventListener("click", function() {
+  deleteConfirmModal.classList.remove("open");
+  if (pendingDelete) pendingDelete();
+  pendingDelete = null;
+});
+deleteNoBtn.addEventListener("click", function() {
+  deleteConfirmModal.classList.remove("open");
+  pendingDelete = null;
+});
 /* timer */
 const timerDisplay = document.querySelector(".timer-display");
 const startButton = document.querySelector(".start-button");
@@ -219,9 +239,7 @@ saveSessionButton.addEventListener("click", function () {
 
   const deleteButton = sessionCard.querySelector(".delete-button");
   deleteButton.addEventListener("click", function () {
-    if (!confirm("Delete this study sessions?")) {
-      return;
-    }
+    askDeleteSession(function () {
     sessionCard.remove();
     totalSessions--;
     totalMinutes -= duration;
@@ -237,6 +255,7 @@ saveSessionButton.addEventListener("click", function () {
     if (sessions.length === 0) {
       sessionList.innerHTML = "<p>No Study Session yet.</p>";
     }
+    });
   });
 
   if (editingSessionId === null) {
@@ -352,19 +371,16 @@ function displaySessions(searchText = "", selectedSubject = "all", sortOption = 
     const deleteButton = sessionCard.querySelector(".delete-button");
 
     deleteButton.addEventListener("click", function() {
-      if (!confirm("Delete this study session?")) {
-        return;
-      }
+      askDeleteSession(function() {
+        sessions = sessions.filter(function(item) {
+          return item.id !== session.id;
+        });
 
-      sessions = sessions.filter(function(item) {
-        return item.id !== session.id;
+        localStorage.setItem("sessions", JSON.stringify(sessions));
+
+        displaySessions();
+        updateDashboard();
       });
-
-      localStorage.setItem("sessions", JSON.stringify(sessions));
-
-      displaySessions();
-      updateDashboard();
-
     });
 
   });
