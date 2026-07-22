@@ -157,6 +157,14 @@ textarea:focus {
 }
 
 /* Dashboard */
+.dashboard.active {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.dashboard > h2 {
+  margin-bottom: 0;
+}
 .dashboard-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -205,7 +213,7 @@ textarea:focus {
 
 /* Motivation quote card */
 .quote-card {
-  margin-bottom: 20px;
+  margin-bottom: 0;
   border-left: 5px solid #7C5CFF;
 }
 .quote-card h3 {
