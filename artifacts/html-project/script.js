@@ -416,7 +416,12 @@ function updateProgressBar() {
   progressFill.style.width = progress + "%";
   const hours = (todayMinutes / 60).toFixed(1);
   progressText.textContent = `${hours} / ${goalHours} Hours`;
-  goalText.textContent = `${hours} / ${goalHours} Hours`;
+  if (localStorage.getItem("studyGoal")) {
+    goalText.classList.remove("hidden");
+    goalText.textContent = `${hours} / ${goalHours} Hours`;
+  } else {
+    goalText.classList.add("hidden");
+  }
 }
 displaySessions();
 updateDashboard();
