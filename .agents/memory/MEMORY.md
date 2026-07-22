@@ -1,0 +1,1 @@
+- [Study Buddy testing hazards](study-buddy-testing-hazards.md) — check real `date` before date-sensitive tests; user's live edits can break tests mid-run.

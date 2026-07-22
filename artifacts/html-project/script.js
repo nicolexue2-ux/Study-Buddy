@@ -219,6 +219,9 @@ saveSessionButton.addEventListener("click", function () {
 
   const deleteButton = sessionCard.querySelector(".delete-button");
   deleteButton.addEventListener("click", function () {
+    if (!confirm("Delete this study sessions?")) {
+      return;
+    }
     sessionCard.remove();
     totalSessions--;
     totalMinutes -= duration;
@@ -349,6 +352,9 @@ function displaySessions(searchText = "", selectedSubject = "all", sortOption = 
     const deleteButton = sessionCard.querySelector(".delete-button");
 
     deleteButton.addEventListener("click", function() {
+      if (!confirm("Delete this study session?")) {
+        return;
+      }
 
       sessions = sessions.filter(function(item) {
         return item.id !== session.id;
@@ -415,12 +421,14 @@ function updateProgressBar() {
   if (progress < 0) progress = 0;
   progressFill.style.width = progress + "%";
   const hours = (todayMinutes / 60).toFixed(1);
-  progressText.textContent = `${hours} / ${goalHours} Hours`;
   if (localStorage.getItem("studyGoal")) {
     goalText.classList.remove("hidden");
+    progressText.classList.remove("hidden");
     goalText.textContent = `${hours} / ${goalHours} Hours`;
+    progressText.textContent = `${hours} / ${goalHours} Hours`;
   } else {
     goalText.classList.add("hidden");
+    progressText.classList.add("hidden");
   }
 }
 displaySessions();
