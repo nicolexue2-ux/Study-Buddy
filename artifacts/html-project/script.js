@@ -524,6 +524,35 @@ function updateStatistics() {
   statsFavoriteSubject.textContent = favorite;
 }
 
+/* dashboard quotes */
+const quotes = [
+  "Believe you can and you're halfway there.",
+  "The only way to do great work is to love what you do.",
+  "Success is not final, failure is not fatal: It is the courage to continue that counts.",
+  "Your limitation—it's only your imagination.",
+  "Push yourself, because no one else is going to do it for you.",
+  "Great things never come from comfort zones.",
+  "Dream it. Wish it. Do it.",
+  "Success doesn’t just find you. You have to go out and get it.",
+  "The harder you work for something, the greater you’ll feel when you achieve it.",
+  "Don’t stop when you’re tired. Stop when you’re done.",
+  "Wake up with determination. Go to bed with satisfaction.", 
+  "Do something today that your future self will thank you for.", 
+  "Success is the sum of small efforts, repeated day in and day out.",
+  "Don't watch the clock; do what it does. Keep going.",
+  "Small progress is still progress.",
+  "You don’t have to be great to start, but you have to start to be great.",
+  "study now so your future self will thank you later.",
+  "Consistency beats motivation.",
+  "The expert in anything was once a beginner.",
+  "One focused hour today is better than none.",
+  "Dream big. Start small. Stay consistent."
+];
+
+const quoteDisplay = document.querySelector("#daily-quote");
+const randomIndex = Math.floor(Math.random() * quotes.length);
+quoteDisplay.textContent = quotes[randomIndex];
+
 /* Calendar */
 const monthYearDisplay = document.querySelector(".calendar-header h3");
 const prevMonthButton = document.querySelector(".month-button:first-child");
