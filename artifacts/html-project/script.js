@@ -25,7 +25,30 @@ saveGoalBtn.addEventListener("click", () => {
   goalInput.value = "";
   updateDashboard();
 });
+function updateRecentSessions() {
+  const recentSessionsList = 
+    document.querySelector("#recent-sessions-list");
+  if (!recentSessionsList) return;
+  recentSessionsList.innerHTML = "";
 
+  if (sessions.length === 0) {
+    recentSessionsList.innerHTML = `
+      <p>No Study Sessions yet.</p>
+      <p>Click "Add Sessions" to log your first study sessions.</p>`;
+    return;
+  }
+
+  const recentSessions = sessions.slice(-3).reverse();
+  recentSessions.forEach(function(session) {
+    const card = document.createElement("div");
+    card.classList.add("recent-sessions");
+    card.innerHTML = `
+    <strong>📚 ${session.subject}</strong><br>
+    ⏱️ ${session.duration} minutes
+    `;
+    recentSessionsList.appendChild(card);
+  });
+}
 const savedGoal = localStorage.getItem("studyGoal");
 let goalHours = Number(savedGoal) || 4;
 if (savedGoal) {
@@ -414,6 +437,7 @@ function updateDashboard() {
   totalMinutes = totalStudyTime;
   updateProgressBar();
   updateStatistics();
+  updateRecentSessions();
 }
 
 function getTodayString() {
