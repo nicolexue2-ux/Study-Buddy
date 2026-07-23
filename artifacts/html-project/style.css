@@ -462,7 +462,7 @@ textarea:focus {
   justify-content: center;
   font-size: 48px;
   font-weight: bold;
-  color: #7C5CFF;
+  color: #4A31B8;
   background: conic-gradient(
     #2E2A3B calc(var(--progress, 0) * 1%),
     #ECE8FF 0
