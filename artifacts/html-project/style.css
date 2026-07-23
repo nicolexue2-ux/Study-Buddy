@@ -196,6 +196,42 @@ textarea:focus {
   letter-spacing: -0.5px;
 }
 
+/* Recent sessions card */
+.recent-sessions-card #recent-sessions-list p {
+  margin: 6px 0;
+  font-size: 13px;
+  opacity: 0.9;
+}
+.recent-session-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  padding: 8px 12px;
+  margin: 8px 0;
+  font-size: 13px;
+}
+.recent-session-item span {
+  opacity: 0.85;
+  font-size: 12px;
+}
+#view-all-button {
+  margin-top: 8px;
+  background: white;
+  color: #6546E8;
+  border: none;
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+#view-all-button:hover {
+  background: #ECE8FF;
+}
+
 /* Goal card = full-width hero */
 .goal-card {
   grid-column: 1 / -1;

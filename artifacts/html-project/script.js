@@ -38,15 +38,26 @@ function updateRecentSessions() {
     return;
   }
 
-  const recentSessions = sessions.slice(-3).reverse();
+  const recentSessions = sessions
+    .slice()
+    .sort(function(a, b) {
+      return new Date(b.date) - new Date(a.date);
+    })
+    .slice(0, 3);
   recentSessions.forEach(function(session) {
     const card = document.createElement("div");
-    card.classList.add("recent-sessions");
+    card.classList.add("recent-session-item");
     card.innerHTML = `
-    <strong>📚 ${session.subject}</strong><br>
-    ⏱️ ${session.duration} minutes
+    <strong>📚 ${session.subject}</strong>
+    <span>⏱️ ${session.duration} min · 📅 ${session.date}</span>
     `;
     recentSessionsList.appendChild(card);
+  });
+}
+const viewAllButton = document.querySelector("#view-all-button");
+if (viewAllButton) {
+  viewAllButton.addEventListener("click", function() {
+    document.querySelector('.nav-item[data-page="sessions"]').click();
   });
 }
 const savedGoal = localStorage.getItem("studyGoal");
