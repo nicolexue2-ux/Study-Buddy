@@ -99,7 +99,10 @@
       <!-- Timer -->
       <section id="timer" class="timer-section page-section">
         <h2>⏱️ Study Timer</h2>
-        <span class="mode-pill" id="timer-mode">📚 Study Mode</span>
+        <div class="mode-tabs">
+          <button class="mode-tab active" id="study-button">📚 Study</button>
+          <button class="mode-tab" id="break-button">☕️ Break</button>
+        </div>
         <h1 class="timer-display"><span id="timer-text">50:00</span></h1>
         <div class="timer-buttons">
           <button class="start-button">▶ Start</button>
@@ -108,6 +111,7 @@
         </div>
         <p class="complete-message"></p>
         <div class="timer-divider"></div>
+        <div class="length-options study-lengths">
         <p class="presets-label">Session Length</p>
         <div class="timer-options">
           <button class="time-option" data-time="25">25 min</button>
@@ -123,6 +127,8 @@
             <button class="time-option" id="set-custom-time">Set</button>
           </div>
         </div>
+        </div>
+        <div class="length-options break-lengths">
         <p class="presets-label">Break Length</p>
         <div class="timer-options">
           <button class="time-option" data-break="5">5 min</button>
@@ -138,9 +144,6 @@
             <button class="time-option" id="set-custom-break">Set</button>
           </div>
         </div>
-        <div class="break-row">
-          <button class="secondary-button" id="study-button">📚 Study Mode</button>
-          <button class="secondary-button" id="break-button">☕️ Start Break</button>
         </div>
       </section>
 

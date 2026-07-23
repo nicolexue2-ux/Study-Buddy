@@ -92,8 +92,23 @@ const startButton = document.querySelector(".start-button");
 const pauseButton = document.querySelector("#pause-button");
 const resetButton = document.querySelector("#reset-button");
 const breakButton = document.querySelector("#break-button");
-const timerMode = document.querySelector("#timer-mode");
 const completeMessage = document.querySelector(".complete-message")
+const timerSection = document.querySelector(".timer-section");
+
+// Switch the whole timer between Study and Break looks
+function setMode(mode) {
+  const studyTab = document.querySelector("#study-button");
+  const breakTab = document.querySelector("#break-button");
+  if (mode === "break") {
+    timerSection.classList.add("break-active");
+    breakTab.classList.add("active");
+    studyTab.classList.remove("active");
+  } else {
+    timerSection.classList.remove("break-active");
+    studyTab.classList.add("active");
+    breakTab.classList.remove("active");
+  }
+}
 let isBreak = false;
 let selectedMinutes = Number(localStorage.getItem("defaultTime")) || 50;
 let timeLeft = selectedMinutes * 60;
@@ -106,7 +121,7 @@ timeOptions.forEach(function(button) {
     clearInterval(timer);
     timer = null;
     isBreak = false;
-    timerMode.textContent = "📚 Study Mode";
+    setMode("study");
     completeMessage.textContent = "";
     timeLeft = selectedMinutes * 60;
     updateTimer();
@@ -129,7 +144,7 @@ setCustomTimeButton.addEventListener("click", function() {
   clearInterval(timer);
   timer = null;
   isBreak = false;
-  timerMode.textContent = "📚 Study Mode";
+  setMode("study");
   timeLeft = selectedMinutes * 60;
   updateTimer();
   timeOptions.forEach(function(btn) {
@@ -148,7 +163,7 @@ studyButton.addEventListener("click", function() {
   isBreak = false;
   selectedMinutes = Number(localStorage.getItem("defaultTime")) || 50;
   timeLeft = selectedMinutes * 60;
-  timerMode.textContent = "📚 Study Mode";
+  setMode("study");
   completeMessage.textContent = "";
   timeOptions.forEach(function(btn) {
     btn.classList.remove("active-time");
@@ -164,7 +179,7 @@ breakButton.addEventListener("click", function() {
   const breakTime = Number(localStorage.getItem("breakTime")) || 10;
   selectedMinutes = breakTime;
   timeLeft = breakTime * 60;
-  timerMode.textContent = "☕️ Break Mode";
+  setMode("break");
   completeMessage.textContent = "";
   timeOptions.forEach(function(btn) {
     btn.classList.remove("active-time");
@@ -240,7 +255,7 @@ startButton.addEventListener("click", function () {
         completeMessage.textContent = 
           "🎉 Break Finished! Ready to study again?";
         isBreak = false;
-        timerMode.textContent = "📚 Study Mode";
+        setMode("study");
         // Switch the timer back to study time, ready to go
         selectedMinutes = Number(localStorage.getItem("defaultTime")) || 50;
         timeLeft = selectedMinutes * 60;
