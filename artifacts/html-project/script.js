@@ -105,6 +105,9 @@ timeOptions.forEach(function(button) {
     selectedMinutes = minutes;
     clearInterval(timer);
     timer = null;
+    isBreak = false;
+    timerMode.textContent = "📚 Study Mode";
+    completeMessage.textContent = "";
     timeLeft = selectedMinutes * 60;
     updateTimer();
     timeOptions.forEach(function(btn) {
@@ -125,6 +128,8 @@ setCustomTimeButton.addEventListener("click", function() {
   selectedMinutes = minutes;
   clearInterval(timer);
   timer = null;
+  isBreak = false;
+  timerMode.textContent = "📚 Study Mode";
   timeLeft = selectedMinutes * 60;
   updateTimer();
   timeOptions.forEach(function(btn) {
@@ -141,6 +146,11 @@ breakButton.addEventListener("click", function() {
   selectedMinutes = breakTime;
   timeLeft = breakTime * 60;
   timerMode.textContent = "☕️ Break Mode";
+  completeMessage.textContent = "";
+  timeOptions.forEach(function(btn) {
+    btn.classList.remove("active-time");
+  });
+  setCustomTimeButton.classList.remove("active-time");
   updateTimer();
 });
 
@@ -161,6 +171,10 @@ startButton.addEventListener("click", function () {
           "🎉 Break Finished! Ready to study again?";
         isBreak = false;
         timerMode.textContent = "📚 Study Mode";
+        // Switch the timer back to study time, ready to go
+        selectedMinutes = Number(localStorage.getItem("defaultTime")) || 50;
+        timeLeft = selectedMinutes * 60;
+        updateTimer();
       } else {
         completeMessage.textContent = "🎉 Session Complete! Take a break.";
         sessionCompleteModal.classList.add("open");
