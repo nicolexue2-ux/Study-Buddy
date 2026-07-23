@@ -123,6 +123,21 @@
             <button class="time-option" id="set-custom-time">Set</button>
           </div>
         </div>
+        <p class="presets-label">Break Length</p>
+        <div class="timer-options">
+          <button class="time-option" data-break="5">5 min</button>
+          <button class="time-option" data-break="10">10 min</button>
+          <button class="time-option" data-break="15">15 min</button>
+          <div class="custom-time">
+            <input
+              type="number"
+              id="custom-break-minutes"
+              min="1"
+              max="120"
+              placeholder="Custom (min)">
+            <button class="time-option" id="set-custom-break">Set</button>
+          </div>
+        </div>
         <div class="break-row">
           <button class="secondary-button" id="study-button">📚 Study Mode</button>
           <button class="secondary-button" id="break-button">☕️ Start Break</button>

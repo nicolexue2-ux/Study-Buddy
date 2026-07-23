@@ -173,6 +173,57 @@ breakButton.addEventListener("click", function() {
   updateTimer();
 });
 
+// BREAK LENGTH OPTIONS
+const breakOptions = document.querySelectorAll(".time-option[data-break]");
+const customBreakInput = document.querySelector("#custom-break-minutes");
+const setCustomBreakButton = document.querySelector("#set-custom-break");
+
+function setBreakLength(minutes) {
+  localStorage.setItem("breakTime", minutes);
+  // If we're already on a break, update the timer right away
+  if (isBreak) {
+    clearInterval(timer);
+    timer = null;
+    selectedMinutes = minutes;
+    timeLeft = minutes * 60;
+    updateTimer();
+  }
+}
+
+breakOptions.forEach(function(button) {
+  button.addEventListener("click", function() {
+    setBreakLength(Number(button.dataset.break));
+    breakOptions.forEach(function(btn) {
+      btn.classList.remove("active-time");
+    });
+    setCustomBreakButton.classList.remove("active-time");
+    button.classList.add("active-time");
+  });
+});
+
+setCustomBreakButton.addEventListener("click", function() {
+  const minutes = Number(customBreakInput.value);
+  if (!minutes || minutes < 1 || minutes > 120) {
+    completeMessage.textContent = "⚠️ Please enter a break time between 1 and 120 minutes.";
+    return;
+  }
+  completeMessage.textContent = "";
+  setBreakLength(minutes);
+  breakOptions.forEach(function(btn) {
+    btn.classList.remove("active-time");
+  });
+  setCustomBreakButton.classList.add("active-time");
+  customBreakInput.value = "";
+});
+
+// Highlight the saved break length when the page loads
+const savedBreak = Number(localStorage.getItem("breakTime")) || 10;
+breakOptions.forEach(function(button) {
+  if (Number(button.dataset.break) === savedBreak) {
+    button.classList.add("active-time");
+  }
+});
+
 startButton.addEventListener("click", function () {
   if (timer) {
     return;
