@@ -140,6 +140,23 @@ setCustomTimeButton.addEventListener("click", function() {
   customMinutesInput.value = "";
 });
 
+// Switch back to Study Mode (in case Break was clicked by accident)
+const studyButton = document.querySelector("#study-button");
+studyButton.addEventListener("click", function() {
+  clearInterval(timer);
+  timer = null;
+  isBreak = false;
+  selectedMinutes = Number(localStorage.getItem("defaultTime")) || 50;
+  timeLeft = selectedMinutes * 60;
+  timerMode.textContent = "📚 Study Mode";
+  completeMessage.textContent = "";
+  timeOptions.forEach(function(btn) {
+    btn.classList.remove("active-time");
+  });
+  setCustomTimeButton.classList.remove("active-time");
+  updateTimer();
+});
+
 breakButton.addEventListener("click", function() {
   clearInterval(timer);
   timer = null;
