@@ -136,6 +136,8 @@ setCustomTimeButton.addEventListener("click", function() {
     btn.classList.remove("active-time");
   });
   setCustomTimeButton.classList.add("active-time");
+  // Clear the box so it's ready for the next time
+  customMinutesInput.value = "";
 });
 
 breakButton.addEventListener("click", function() {
