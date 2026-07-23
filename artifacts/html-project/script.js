@@ -85,13 +85,14 @@ deleteNoBtn.addEventListener("click", function() {
   deleteConfirmModal.classList.remove("open");
   pendingDelete = null;
 });
+
 /* timer */
 const timerDisplay = document.querySelector(".timer-display");
 const startButton = document.querySelector(".start-button");
 const pauseButton = document.querySelector("#pause-button");
 const resetButton = document.querySelector("#reset-button");
 const completeMessage = document.querySelector(".complete-message")
-let selectedMinutes = 50;
+let selectedMinutes = Number(localStorage.getItem("defaultTime")) || 50;
 let timeLeft = selectedMinutes * 60;
 let timer;
 const timeOptions = document.querySelectorAll(".time-option[data-time]");
@@ -183,6 +184,7 @@ function updateTimer() {
   timerDisplay.style.setProperty("--progress", progress);
 }
 updateTimer();
+
 
 /* Study Sessions */
 const sortSessions = document.querySelector("#sort-sessions");
@@ -695,4 +697,78 @@ darkModeToggle.addEventListener("change", () => {
     document.body.classList.remove("dark-mode");
     localStorage.setItem("darkMode", "disabled");
   }
+});
+// PROFILE SETTINGS 
+const usernameInput = document.getElementById("username");
+const roleInput = document.getElementById("role");
+const bioInput = document.getElementById("bio");
+const saveProfileButton = document.getElementById("save-profile");
+
+// Load Saved profile
+if (localStorage.getItem("username")) {
+  usernameInput.value = localStorage.getItem("username");
+}
+if (localStorage.getItem("role")) {
+  roleInput.value = localStorage.getItem("role");
+}
+if (localStorage.getItem("bio")) {
+   bioInput.value = localStorage.getItem("bio");
+}
+
+// Save Profile
+saveProfileButton.addEventListener("click", () => {
+  localStorage.setItem("username", usernameInput.value);
+  localStorage.setItem("role", roleInput.value);
+  localStorage.setItem("bio", bioInput.value);
+  alert("Profile saved!");
+});
+
+// UPDATE SIDEBAR PROFILE
+const sidebarName = document.getElementById("sidebar-name");
+const sidebarRole = document.getElementById("sidebar-role");
+const sidebarBio = document.getElementById("sidebar-bio");
+
+if (localStorage.getItem("username")) {
+  sidebarName.textContent = localStorage.getItem("username");
+}
+if (localStorage.getItem("role")) {
+  sidebarRole.textContent = localStorage.getItem("role");
+}
+if (localStorage.getItem("bio")) {
+  sidebarBio.textContent = localStorage.getItem("bio");
+}
+ saveProfileButton.addEventListener("click", () => {
+    sidebarName.textContent = usernameInput.value;
+    sidebarRole.textContent = roleInput.value;
+    sidebarBio.textContent = bioInput.value;
+ });
+
+// TIMER SETTINGS
+
+const defaultTimeInput = document.querySelector("#default-time");
+const breakTimeInput = document.querySelector("#break-time");
+const saveTimerSettings = document.querySelector("#save-timer-settings");
+
+if (localStorage.getItem("defaultTime")) {
+    defaultTimeInput.value = localStorage.getItem("defaultTime");
+}
+if (localStorage.getItem("breakTime")) {
+    breakTimeInput.value = localStorage.getItem("breakTime");
+}
+
+saveTimerSettings.addEventListener("click", function() {
+    const newDefault = Number(defaultTimeInput.value);
+    if (!newDefault || newDefault < 1 || newDefault > 600) {
+        alert("⚠️ Default study time must be between 1 and 600 minutes.");
+        return;
+    }
+    localStorage.setItem("defaultTime", defaultTimeInput.value);
+    localStorage.setItem("breakTime", breakTimeInput.value);
+    // Apply the new default to the timer right away (if it's not running)
+    if (!timer) {
+        selectedMinutes = newDefault;
+        timeLeft = selectedMinutes * 60;
+        updateTimer();
+    }
+    alert("Timer settings saved!");
 });

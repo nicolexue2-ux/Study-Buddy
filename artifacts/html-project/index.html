@@ -25,8 +25,9 @@
       <div class="profile-section">
         <div class="profile-icon">👤</div>
         <div class="profile-info">
-          <h3>Nicole</h3>
-          <p>Student</p>
+          <h3 id="sidebar-name">Nicole</h3>
+          <p id="sidebar-role">Student</p>
+          <p id="sidebar-bio">I love studying!</p>
         </div>
       </div>
     </aside>
@@ -267,10 +268,12 @@
               <input type="text" value="Nicole" id="username">
               <label>Role</label>
               <input type="text" value="Student" id="role">
+              <label>Bio</label>
+              <input type="text" value="I love studying!" id="bio">
             </div>
           </div>
 
-          <button class="start-button">Save Profile</button>
+          <button class="start-button" id="save-profile">Save Profile</button>
         </div>
         
         <div class="settings-card">
@@ -294,6 +297,10 @@
 
           <label>Default Break Time (minutes)</label>
           <input type="number" value="10" id="break-time">
+
+          <button class="start-button" id="save-timer-settings">
+            Save Timer Settings
+            </button>
         </div>
 
         <div class="settings-card">
