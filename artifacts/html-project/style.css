@@ -1136,6 +1136,13 @@ body.dark-mode input::placeholder,
 body.dark-mode textarea::placeholder {
   color: #8F89A8;
 }
+/* Keep inputs dark while typing (focus) in dark mode */
+body.dark-mode .settings-card input:focus,
+body.dark-mode input:focus,
+body.dark-mode textarea:focus {
+  background-color: #2A2440;
+  color: #EDEBF7;
+}
 /* Lavender pill rows & buttons */
 body.dark-mode .setting-row,
 body.dark-mode .time-option,
