@@ -199,6 +199,14 @@ textarea:focus {
 /* Recent sessions card */
 .recent-sessions-card {
   margin-bottom: 0;
+  background: linear-gradient(135deg, #7C5CFF, #6546E8);
+  color: white;
+  box-shadow: 0 6px 18px rgba(124, 92, 255, 0.25);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.recent-sessions-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(124, 92, 255, 0.32);
 }
 .recent-sessions-header {
   display: flex;
@@ -208,13 +216,16 @@ textarea:focus {
 }
 .recent-sessions-header h3 {
   margin: 0;
-  font-size: 15px;
-  color: #2E2A3B;
+  font-size: 14px;
+  font-weight: 600;
+  color: white;
+  opacity: 0.9;
 }
 .recent-sessions-card #recent-sessions-list p {
   margin: 4px 0;
   font-size: 13px;
-  color: #6B7086;
+  color: white;
+  opacity: 0.85;
 }
 #recent-sessions-list {
   display: flex;
@@ -226,19 +237,20 @@ textarea:focus {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  background: #F6F4FF;
-  border: 1px solid #ECE8FF;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 12px;
   padding: 12px 16px;
   font-size: 14px;
-  color: #2E2A3B;
+  color: white;
 }
 .recent-session-item span {
-  color: #6B7086;
+  color: white;
+  opacity: 0.85;
   font-size: 13px;
 }
 #view-all-button {
-  background: #ECE8FF;
+  background: white;
   color: #6546E8;
   border: none;
   border-radius: 999px;
@@ -249,8 +261,7 @@ textarea:focus {
   transition: 0.2s;
 }
 #view-all-button:hover {
-  background: #7C5CFF;
-  color: white;
+  background: #ECE8FF;
 }
 
 /* Goal card = full-width hero */
