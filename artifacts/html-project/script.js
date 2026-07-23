@@ -1,3 +1,25 @@
+// Greeting + Date 
+const greeting = document.querySelector("#greeting");
+const todayDate = document.querySelector("#today-date");
+const currentHour = new Date().getHours();
+if (currentHour < 12) {
+  greeting.textContent = "Good Morning! ☀️";
+}
+else if (currentHour < 18) {
+  greeting.textContent = "Good Afternoon! 🌤️";
+}
+else {
+  greeting.textContent = "Good Evening! 🌙";
+}
+const today = new Date();
+const options = {
+  weekday: "long",
+  month: "long",
+  day: "numeric",
+  year: "numeric"
+};
+todayDate.textContent = today.toLocaleDateString("en-US", options);
+
 /* Dashboard */
 const setGoalBtn = document.querySelector("#set-goal-btn");
 const goalForm = document.querySelector("#goal-form");
