@@ -91,7 +91,10 @@ const timerDisplay = document.querySelector(".timer-display");
 const startButton = document.querySelector(".start-button");
 const pauseButton = document.querySelector("#pause-button");
 const resetButton = document.querySelector("#reset-button");
+const breakButton = document.querySelector("#break-button");
+const timerMode = document.querySelector("#timer-mode");
 const completeMessage = document.querySelector(".complete-message")
+let isBreak = false;
 let selectedMinutes = Number(localStorage.getItem("defaultTime")) || 50;
 let timeLeft = selectedMinutes * 60;
 let timer;
@@ -129,6 +132,18 @@ setCustomTimeButton.addEventListener("click", function() {
   });
   setCustomTimeButton.classList.add("active-time");
 });
+
+breakButton.addEventListener("click", function() {
+  clearInterval(timer);
+  timer = null;
+  isBreak = true;
+  const breakTime = Number(localStorage.getItem("breakTime")) || 10;
+  selectedMinutes = breakTime;
+  timeLeft = breakTime * 60;
+  timerMode.textContent = "☕️ Break Mode";
+  updateTimer();
+});
+
 startButton.addEventListener("click", function () {
   if (timer) {
     return;
@@ -140,9 +155,16 @@ startButton.addEventListener("click", function () {
     } else {
       clearInterval(timer);
       timer = null; 
-      completeMessage.textContent = 
-        "🎉 Good Job! You completed your study session!";
-      sessionCompleteModal.classList.add("open");
+
+      if (isBreak) {
+        completeMessage.textContent = 
+          "🎉 Break Finished! Ready to study again?";
+        isBreak = false;
+        timerMode.textContent = "📚 Study Mode";
+      } else {
+        completeMessage.textContent = "🎉 Session Complete! Take a break.";
+        sessionCompleteModal.classList.add("open");
+      }
     }
   }, 1000);
 });
