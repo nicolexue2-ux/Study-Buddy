@@ -315,11 +315,8 @@ saveSessionButton.addEventListener("click", function () {
     editingOldDuration = 0;
   }
 
-  updateProgressBar();
-  sessionCount.textContent = `${totalSessions} Sessions`;
-  totalTimeDisplay.textContent = `${totalStudyTime / 60} Hours`;
   localStorage.setItem("sessions", JSON.stringify(sessions));
-  updateStatistics();
+  updateDashboard();
 
   sessionForm.style.display = "none";
   document.querySelector("#subject").value = "";
