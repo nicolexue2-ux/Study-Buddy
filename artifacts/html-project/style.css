@@ -42,7 +42,7 @@ textarea:focus {
   font-size: 15px;
   color: #9AA0B4;
 }
-.quote card {
+.quote-card {
   text-align: center;
 }
 .quote-card p {
@@ -875,4 +875,229 @@ textarea:focus {
 }
 .calendar-sessions h3 {
   margin-top: 0;
+}
+
+/* Settings */
+.settings-section {
+  max-width: 900px;
+}
+.settings-card {
+  background: white;
+  padding: 25px;
+  border-radius: 16px;
+  margin-top: 20px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.settings-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(124, 92, 255, 0.12);
+}
+.settings-card h3 {
+  margin-bottom: 15px;
+  color: #2E2A3B;
+}
+.settings-card label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #6B7086;
+}
+.settings-card input {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0 15px;
+  border-radius: 10px;
+  border: 1px solid #ECE8FF;
+  background: #F6F4FF;
+  font-size: 14px;
+}
+.settings-card input:focus {
+  outline: 2px solid #7C5CFF;
+  background: white;
+}
+.settings-card .secondary-button,
+.settings-card .danger-button {
+  margin-right: 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s;
+}
+.danger-button:hover {
+  background: #e85555;
+}
+.profile-settings {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+.profile-icon.large {
+  width: 80px;
+  height: 80px;
+  font-size: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.setting-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #F6F4FF;
+  border: 1px solid #ECE8FF;
+  border-radius: 12px;
+  padding: 12px 16px;
+}
+.setting-row p {
+  margin: 0;
+  font-weight: 600;
+  color: #2E2A3B;
+}
+
+/* Toggle */
+.switch {
+  position: relative;
+  width: 50px;
+  height: 25px;
+}
+.switch input {
+  display: none;
+}
+.slider {
+  position: absolute;
+  width: 50px;
+  height: 25px;
+  background: #ccc;
+  border-radius: 20px;
+}
+.slider:before {
+  content: "";
+  position: absolute;
+  width: 19px;
+  height: 19px;
+  background: white;
+  border-radius: 50%;
+  left: 3px;
+  bottom: 3px;
+  transition: 0.3s;
+}
+.switch input:checked + .slider {
+  background: linear-gradient(135deg, #7C5CFF, #6546E8);
+}
+.switch input:checked + .slider:before {
+  transform: translateX(25px);
+}
+.danger-button {
+  background: #ff6b6b;
+  color: white;
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: none;
+}
+
+/* Dark Mode */
+body.dark-mode,
+body.dark-mode .main-content {
+  background-color: #15131F;
+  color: #EDEBF7;
+}
+/* White cards become dark cards */
+body.dark-mode .card,
+body.dark-mode .settings-card,
+body.dark-mode .session-card,
+body.dark-mode .session-form,
+body.dark-mode .modal-box,
+body.dark-mode .quote-card,
+body.dark-mode .timer-section,
+body.dark-mode .calendar-sessions,
+body.dark-mode .calendar-card {
+  background: #201C2E;
+  color: #EDEBF7;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+/* Keep purple gradient cards as-is (goal, stats, recent sessions) */
+body.dark-mode .dashboard-grid .card,
+body.dark-mode .goal-card,
+body.dark-mode .recent-sessions-card,
+body.dark-mode .stat-card {
+  background: linear-gradient(135deg, #7C5CFF, #6546E8);
+  color: white;
+}
+/* Headings & text */
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode label {
+  color: #EDEBF7;
+}
+body.dark-mode p {
+  color: #C9C4DD;
+}
+body.dark-mode .header p {
+  color: #8F89A8;
+}
+/* Keep gradient-card text bright */
+body.dark-mode .dashboard-grid .card p,
+body.dark-mode .goal-card p,
+body.dark-mode .stat-card p,
+body.dark-mode .recent-sessions-card p,
+body.dark-mode .recent-session-item,
+body.dark-mode .recent-session-item span {
+  color: white;
+}
+/* Sidebar */
+body.dark-mode .sidebar {
+  background-color: #1B1826;
+  color: #EDEBF7;
+}
+body.dark-mode .sidebar > h2 {
+  color: #A78BFF;
+}
+body.dark-mode .nav-item {
+  color: #C9C4DD;
+}
+body.dark-mode .nav-item:hover {
+  background: #2A2440;
+  color: white;
+}
+body.dark-mode .nav-item.active {
+  background: linear-gradient(135deg, #7C5CFF, #6546E8);
+  color: white;
+}
+body.dark-mode .profile-info h3 {
+  color: #EDEBF7;
+}
+/* Inputs */
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea {
+  background-color: #2A2440;
+  color: #EDEBF7;
+  border: 1px solid #3D3659;
+}
+body.dark-mode input::placeholder,
+body.dark-mode textarea::placeholder {
+  color: #8F89A8;
+}
+/* Lavender pill rows & buttons */
+body.dark-mode .setting-row,
+body.dark-mode .time-option,
+body.dark-mode .secondary-button {
+  background: #2A2440;
+  border-color: #3D3659;
+  color: #EDEBF7;
+}
+body.dark-mode .setting-row p {
+  color: #EDEBF7;
+}
+body.dark-mode .profile-icon {
+  background: #2A2440;
+}
+/* Calendar */
+body.dark-mode .calendar-day {
+  background: #2A2440;
+  color: #EDEBF7;
+}
+body.dark-mode .weekdays {
+  color: #C9C4DD;
 }

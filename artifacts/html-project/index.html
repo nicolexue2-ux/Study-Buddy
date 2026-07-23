@@ -248,6 +248,71 @@
           <p id="stats-favorite-subject">None</p>
         </div>
       </section>
+
+      <!-- Settings -->
+      <section id="settings" class="settings-section page-section">
+        <h2>⚙️ Settings</h2>
+        <p>Customize your Study Buddy experience</p>
+
+        <div class="settings-card">
+          <h3>👤 Profile</h3>
+
+          <div class="profile-settings">
+            <div class="profile-icon large">
+              👤
+            </div>
+
+            <div>
+              <label>Name</label>
+              <input type="text" value="Nicole" id="username">
+              <label>Role</label>
+              <input type="text" value="Student" id="role">
+            </div>
+          </div>
+
+          <button class="start-button">Save Profile</button>
+        </div>
+        
+        <div class="settings-card">
+          <h3>🎨 Appearance</h3>
+
+          <div class="setting-row">
+            <p>Dark Mode</p>
+            
+            <label class="switch">
+              <input type="checkbox" id="dark-mode-toggle">
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <h3>⏱️ Timer Preferences</h3>
+
+          <label>Default Study Time (minutes)</label>
+          <input type="number" value="50" id="default-time">
+
+          <label>Default Break Time (minutes)</label>
+          <input type="number" value="10" id="break-time">
+        </div>
+
+        <div class="settings-card">
+          <h3>📊 Data</h3>
+          <button class="secondary-button">
+            Export Study Data
+          </button>
+          <button class="danger-button">
+            Reset App
+          </button>
+        </div>
+        
+        <div class="settings-card">
+          <h3>ℹ️ About</h3>
+          <p>Study Buddy v1.0</p>
+          <p>Created by Nicole</p>
+          <p>© 2026 Study Buddy</p>
+        </div>
+      </section>
     </main>
 
     <div class="modal-overlay" id="session-complete-modal">
