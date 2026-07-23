@@ -422,7 +422,8 @@ textarea:focus {
   display: flex;
   gap: 8px;
 }
-#custom-minutes {
+#custom-minutes,
+#custom-break-minutes {
   width: 140px;
   padding: 10px 14px;
   border: 2px solid #ECEBF3;
