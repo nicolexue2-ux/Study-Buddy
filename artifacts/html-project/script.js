@@ -862,6 +862,10 @@ if (localStorage.getItem("bio")) {
     sidebarName.textContent = usernameInput.value;
     sidebarRole.textContent = roleInput.value;
     sidebarBio.textContent = bioInput.value;
+    // Clear the boxes so they're ready for next time
+    usernameInput.value = "";
+    roleInput.value = "";
+    bioInput.value = "";
  });
 
 // TIMER SETTINGS
@@ -885,6 +889,9 @@ saveTimerSettings.addEventListener("click", function() {
     }
     localStorage.setItem("defaultTime", defaultTimeInput.value);
     localStorage.setItem("breakTime", breakTimeInput.value);
+    // Clear the boxes so they're ready for next time
+    defaultTimeInput.value = "";
+    breakTimeInput.value = "";
     // Apply the new default to the timer right away (if it's not running)
     if (!timer) {
         selectedMinutes = newDefault;
