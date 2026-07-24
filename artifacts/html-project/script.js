@@ -88,6 +88,23 @@ if (savedGoal) {
   goalDisplay.textContent = `Goal: ${savedGoal} Hours`;
 }
 
+/* Homework Dashboard Preview */
+const dashboardHomeworkList = document.querySelector("#dashboard-homework-list");
+function updateDashboardHomework() {
+  dashboardHomeworkList.innerHTML = "";
+
+  if (homework.length === 0) {
+     dashboardHomeworkList.innerHTML = "<p>No homework due.</p>";
+     return;
+  }
+  homework.slice(0, 3).forEach(function(task) {
+    const item = document.createElement("p");
+    item.textContent = 
+      `${task.completed ? "✅" : "⏳"} ${task.title}`;
+    dashboardHomeworkList.appendChild(item);
+  });
+}
+
 /* Delete confirmation modal */
 const deleteConfirmModal = document.querySelector("#delete-confirm-modal");
 const deleteYesBtn = document.querySelector("#delete-yes");
@@ -946,6 +963,10 @@ const homeworkList = document.querySelector("#homework-list");
 
 let homework = JSON.parse(localStorage.getItem("homework")) || [];
 
+document.querySelector("#view-homework-button").addEventListener("click", function () {
+  document.querySelector('.nav-item[data-page="homework"]').click();
+}); 
+
 //Display Saved Homework 
 function displayHomework() {
   homeworkList.innerHTML = "";
@@ -995,6 +1016,7 @@ saveHomeworkButton.addEventListener("click", function() {
   );
 
   displayHomework();
+  updateDashboardHomework();
 
   homeworkTitle.value = "";
   homeworkSubject.value = "";
@@ -1012,6 +1034,7 @@ function deleteHomework(index) {
     JSON.stringify(homework)
   );
   displayHomework();
+  updateDashboardHomework();
 }
 
 function completeHomework(index) {
@@ -1022,5 +1045,7 @@ localStorage.setItem(
   JSON.stringify(homework)
 ); 
   displayHomework();
+  updateDashboardHomework();
 }
 displayHomework();
+updateDashboardHomework();

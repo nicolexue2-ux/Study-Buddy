@@ -1195,7 +1195,7 @@ body.dark-mode .presets-label {
 }
 
 /* Homework Page */
-.homework-section {
+.homework-section.active {
   display: flex;
   flex-direction: column;
   gap: 20px;
