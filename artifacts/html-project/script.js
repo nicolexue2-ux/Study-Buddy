@@ -922,3 +922,86 @@ saveTimerSettings.addEventListener("click", function() {
     }
     alert("Timer settings saved!");
 });
+
+/* Homework age */
+const addHomeworkButton = document.querySelector("#add-homework-button");
+const homeworkForm = document.querySelector("#homework-form");
+const cancelHomeworkButton = document.querySelector("#cancel-homework");
+
+addHomeworkButton.addEventListener("click", function () {
+  homeworkForm.style.display = "flex";
+});
+
+cancelHomeworkButton.addEventListener("click", function () {
+  homeworkForm.style.display = "none";
+}); 
+
+// HOMEWORK 
+const homeworkTitle = document.querySelector("#homework-title");
+const homeworkSubject = document.querySelector("#homework-subject");
+const homeworkDate = document.querySelector("#homework-date");
+const homeworkNotes = document.querySelector("#homework-notes");
+const saveHomeworkButton = document.querySelector("#save-homework");
+const homeworkList = document.querySelector("#homework-list");
+
+let homework = JSON.parse(localStorage.getItem("homework")) || [];
+
+//Display Saved Homework 
+function displayHomework() {
+  homeworkList.innerHTML = "";
+
+  if (homework.length === 0) {
+    homeworkList.innerHTML = "<p>No homework yet.</p>";
+    return;
+  }
+
+  homework.forEach(function(task,index) {
+    const homeworkCard = document.createElement("div");
+    homeworkCard.classList.add("homework-item");
+    homeworkCard.innerHTML = `
+    <h3>${task.title}</h3>
+    <p>📚 ${task.subject}</p>
+    <p>📅 Due: ${task.date}</p>
+    <p>📝 ${task.notes}</p>
+    <button onclick="deleteHomework(${index})">
+    🗑️ Delete
+    </button>
+    `;
+    homeworkList.appendChild(homeworkCard);
+  });
+}
+
+// Save Homework
+saveHomeworkButton.addEventListener("click", function() {
+  const newHomework = {
+    title: homeworkTitle.value, 
+    subject: homeworkSubject.value,
+    date: homeworkDate.value,
+    notes: homeworkNotes.value
+  };
+  homework.push(newHomework);
+  localStorage.setItem(
+    "homework",
+    JSON.stringify(homework)
+  );
+
+  displayHomework();
+
+  homeworkTitle.value = "";
+  homeworkSubject.value = "";
+  homeworkDate.value = "";
+  homeworkNotes.value = "";
+
+  document.querySelector("#homework-form").style.display = "none";
+});
+
+// Delete Homework
+function deleteHomework(index) {
+  homework.splice(index, 1);
+  localStorage.setItem(
+    "homework",
+    JSON.stringify(homework)
+  );
+  displayHomework();
+}
+displayHomework();

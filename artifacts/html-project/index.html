@@ -17,6 +17,7 @@
           <li class="nav-item" data-page="timer">Timer</li>
           <li class="nav-item" data-page="sessions">Study Sessions</li>
           <li class="nav-item" data-page="calendar">Calendar</li>
+          <li class="nav-item" data-page="homework">Homework/To Do List</li>
           <li class="nav-item" data-page="statistics">Statistics</li>
           <li class="nav-item" data-page="settings">Settings</li>
         </ul>
@@ -247,6 +248,50 @@
 
         <div id="calendar-sessions" class="calendar-sessions">
           <p>Click a date to see study sessions.</p>
+        </div>
+      </section>
+
+      <!-- Homework --> 
+      <section id="homework" class="homework-section page-section">
+        <h2>📋 Homework & Tasks</h2>
+
+        <div class="card">
+          <div class="homework-header">
+            <h3>Assignments</h3>
+            <button 
+              class="add-homework-button"
+              id="add-homework-button">
+              + Add Homework
+              </button>
+        </div>
+
+          <div 
+            class="homework-form" 
+            id="homework-form">
+
+            <input 
+              type="text"
+              id="homework-title"
+              placeholder="Assignment title">
+            <input 
+              type="text"
+              id="homework-subject"
+              placeholder="Subject">
+            <input
+              type="date"
+              id="homework-date">
+            <textarea 
+              id="homework-notes"
+              placeholder="Notes"></textarea>
+            <button 
+              class="start-button" 
+              id="save-homework">Save Homework</button>
+            <button 
+              class="secondary-button" 
+              id="cancel-homework">Cancel</button>
+          </div>
+
+          <div id="homework-list"></div>
         </div>
       </section>
 
