@@ -959,7 +959,15 @@ function displayHomework() {
     const homeworkCard = document.createElement("div");
     homeworkCard.classList.add("homework-item");
     homeworkCard.innerHTML = `
-    <h3>${task.title}</h3>
+    <div class="homework-top">
+      <input
+      type="checkbox"
+      ${task.completed ? "checked" : ""}
+      onchange="completeHomework(${index})"
+      >
+      <h3>${task.title}</h3>
+    </div>
+    
     <p>📚 ${task.subject}</p>
     <p>📅 Due: ${task.date}</p>
     <p>📝 ${task.notes}</p>
@@ -977,7 +985,8 @@ saveHomeworkButton.addEventListener("click", function() {
     title: homeworkTitle.value, 
     subject: homeworkSubject.value,
     date: homeworkDate.value,
-    notes: homeworkNotes.value
+    notes: homeworkNotes.value,
+    completed: false
   };
   homework.push(newHomework);
   localStorage.setItem(
@@ -1002,6 +1011,16 @@ function deleteHomework(index) {
     "homework",
     JSON.stringify(homework)
   );
+  displayHomework();
+}
+
+function completeHomework(index) {
+  homework[index].completed = !homework[index].completed;
+  
+localStorage.setItem(
+  "homework",
+  JSON.stringify(homework)
+); 
   displayHomework();
 }
 displayHomework();
