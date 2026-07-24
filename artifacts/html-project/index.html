@@ -90,9 +90,10 @@
           <div class="homework-preview-header">
             <h3>📋 Homework Due</h3>
             <button id="view-homework-button">View All</button>
-          </div>
-          <div id="dashboard-homework-list">
-            <p>No homework due today.</p>
+        </div>
+
+        <div id="dashboard-homework-list">
+          <p>No homework due today.</p>
           </div>
         </div>
         
@@ -206,9 +207,9 @@
         <h2>Calendar</h2>
         <div class="card calendar-card">
         <div class="calendar-header">
-          <button class="month-button">&larr;</button>
-          <h3>July 2026</h3>
-          <button class="month-button">&rarr;</button>
+          <button class="month-button" id="previous-month">&larr;</button>
+          <h3 id="month-year"></h3>
+          <button class="month-button" id="next-month">&rarr;</button>
         </div>
 
         <div class="weekdays">
@@ -221,43 +222,11 @@
           <div>Sat</div>
         </div>
 
-        <div class="calendar-grid">
-          <div class="calendar-day">1</div>
-          <div class="calendar-day">2</div>
-          <div class="calendar-day">3</div>
-          <div class="calendar-day">4</div>
-          <div class="calendar-day">5</div>
-          <div class="calendar-day">6</div>
-          <div class="calendar-day">7</div>
-          <div class="calendar-day">8</div>
-          <div class="calendar-day">9</div>
-          <div class="calendar-day">10</div>
-          <div class="calendar-day">11</div>
-          <div class="calendar-day">12</div>
-          <div class="calendar-day">13</div>
-          <div class="calendar-day">14</div>
-          <div class="calendar-day">15</div>
-          <div class="calendar-day">16</div>
-          <div class="calendar-day">17</div>
-          <div class="calendar-day">18</div>
-          <div class="calendar-day">19</div>
-          <div class="calendar-day">20</div>
-          <div class="calendar-day">21</div>
-          <div class="calendar-day">22</div>
-          <div class="calendar-day">23</div>
-          <div class="calendar-day">24</div>
-          <div class="calendar-day">25</div>
-          <div class="calendar-day">26</div>
-          <div class="calendar-day">27</div>
-          <div class="calendar-day">28</div>
-          <div class="calendar-day">29</div>
-          <div class="calendar-day">30</div>
-          <div class="calendar-day">31</div>
-        </div>
-        </div>
+        <div class="calendar-grid" id="calendar-grid"></div>
 
         <div id="calendar-sessions" class="calendar-sessions">
           <p>Click a date to see study sessions.</p>
+        </div>
         </div>
       </section>
 

@@ -456,6 +456,7 @@ saveSessionButton.addEventListener("click", function () {
     localStorage.setItem("sessions", JSON.stringify(sessions));
     displaySessions();
     updateDashboard();
+    renderCalendar();
     if (sessions.length === 0) {
       sessionList.innerHTML = "<p>No Study Session yet.</p>";
     }
@@ -487,6 +488,7 @@ saveSessionButton.addEventListener("click", function () {
 
   localStorage.setItem("sessions", JSON.stringify(sessions));
   updateDashboard();
+  renderCalendar();
 
   sessionForm.style.display = "none";
   document.querySelector("#subject").value = "";
@@ -496,7 +498,6 @@ saveSessionButton.addEventListener("click", function () {
 });
 function displaySessions(searchText = "", selectedSubject = "all", sortOption = "newest") {
   sessionList.innerHTML = "";
-  highlightStudyDays();
   let sortedSessions = [...sessions];
   if (sortOption === "newest") {
     sortedSessions.sort(function(a, b) {
@@ -581,6 +582,7 @@ function displaySessions(searchText = "", selectedSubject = "all", sortOption = 
 
         displaySessions();
         updateDashboard();
+        renderCalendar();
       });
     });
 
@@ -755,96 +757,128 @@ const quoteDisplay = document.querySelector("#daily-quote");
 const randomIndex = Math.floor(Math.random() * quotes.length);
 quoteDisplay.textContent = quotes[randomIndex];
 
-/* Calendar */
-const monthYearDisplay = document.querySelector(".calendar-header h3");
-const prevMonthButton = document.querySelector(".month-button:first-child");
-const nextMonthButton = document.querySelector(".month-button:last-child");
-const calendarGrid = document.querySelector(".calendar-grid");
+// CALENDAR
+const monthYear = document.querySelector("#month-year");
+const calendarGrid = document.querySelector("#calendar-grid");
+const previousMonth = document.querySelector("#previous-month");
+const nextMonth = document.querySelector("#next-month");
+
 let currentDate = new Date();
-let currentMonth = currentDate.getMonth();
-let currentYear = currentDate.getFullYear();
-const monthNames = [
-  "January", "February", "March", "April", "May", "June",
-  "July", "August", "September", "October", "November", "December"
-];
 
-/* Highlight today's date in the calendar */
-const calendarDayCells = document.querySelectorAll(".calendar-day");
-const todayNow = new Date();
-if (todayNow.getMonth() === 6 && todayNow.getFullYear() === 2026) {
-  calendarDayCells.forEach(function(day) {
-    if (Number(day.textContent) === todayNow.getDate()) {
-      day.classList.add("today");
+function renderCalendar() {
+    calendarGrid.innerHTML = "";
+    const year = currentDate.getFullYear();
+    const month = currentDate.getMonth();
+
+    monthYear.textContent =
+        currentDate.toLocaleString("default", {
+            month: "long",
+            year: "numeric"
+        });
+
+    const firstDay = new Date(year, month, 1).getDay();
+    const daysInMonth =
+        new Date(year, month + 1, 0).getDate();
+
+    // Empty spaces
+    for (let i = 0; i < firstDay; i++) {
+        const empty = document.createElement("div");
+        calendarGrid.appendChild(empty);
     }
-  });
+
+    // Days
+    const today = new Date();
+    for (let day = 1; day <= daysInMonth; day++) {
+        const dayBox = document.createElement("div");
+        dayBox.classList.add("calendar-day");
+        dayBox.textContent = day;
+
+        // The full date for this box, like "2026-07-24"
+        const dateString =
+            `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+
+        // Highlight today
+        if (
+            day === today.getDate() &&
+            month === today.getMonth() &&
+            year === today.getFullYear()
+        ) {
+            dayBox.classList.add("today");
+        }
+
+        // Highlight days that have study sessions
+        const hasSession = sessions.some(function(session) {
+            return session.date === dateString;
+        });
+        if (hasSession) {
+            dayBox.classList.add("has-session");
+        }
+
+        // Show sessions when a day is clicked
+        dayBox.addEventListener("click", function() {
+            document.querySelectorAll(".calendar-day").forEach(function(d) {
+                d.classList.remove("selected");
+            });
+            dayBox.classList.add("selected");
+            showSessionsForDate(dateString, day, month, year);
+        });
+
+        calendarGrid.appendChild(dayBox);
+    }
 }
 
-/* Highlight days that have study sessions */
-function highlightStudyDays() {
-  document.querySelectorAll(".calendar-day").forEach(function(day) {
-    const dayNumber = String(day.textContent).padStart(2, "0");
-    const dayDate = `2026-07-${dayNumber}`;
-    const hasSession = sessions.some(function(session) {
-      return session.date === dayDate;
-    });
-    if (hasSession) {
-      day.classList.add("has-session");
-    } else {
-      day.classList.remove("has-session");
-    }
-  });
-}
-highlightStudyDays();
-
-/* Show study sessions for a clicked calendar day */
+// Show study sessions for a clicked calendar day
 const calendarSessions = document.querySelector("#calendar-sessions");
-calendarDayCells.forEach(function(day) {
-  day.addEventListener("click", function() {
-    calendarDayCells.forEach(function(d) {
-      d.classList.remove("selected");
-    });
-    day.classList.add("selected");
-
-    const dayNumber = String(day.textContent).padStart(2, "0");
-    const selectedDate = `2026-07-${dayNumber}`;
-
+function showSessionsForDate(dateString, day, month, year) {
     const daySessions = sessions.filter(function(session) {
-      return session.date === selectedDate;
+        return session.date === dateString;
     });
 
     calendarSessions.innerHTML = "";
 
     if (daySessions.length === 0) {
-      const emptyMessage = document.createElement("p");
-      emptyMessage.textContent = "No study sessions on this day.";
-      calendarSessions.appendChild(emptyMessage);
-      return;
+        const emptyMessage = document.createElement("p");
+        emptyMessage.textContent = "No study sessions on this day.";
+        calendarSessions.appendChild(emptyMessage);
+        return;
     }
 
+    const monthName = new Date(year, month, day).toLocaleString("default", { month: "long" });
     const heading = document.createElement("h3");
-    heading.textContent = `Study Sessions on July ${Number(dayNumber)}, 2026`;
+    heading.textContent = `Study Sessions on ${monthName} ${day}, ${year}`;
     calendarSessions.appendChild(heading);
 
     daySessions.forEach(function(session) {
-      const card = document.createElement("div");
-      card.classList.add("session-card");
+        const card = document.createElement("div");
+        card.classList.add("session-card");
 
-      const subject = document.createElement("h3");
-      subject.textContent = `📚 ${session.subject}`;
+        const subject = document.createElement("h3");
+        subject.textContent = `📚 ${session.subject}`;
 
-      const duration = document.createElement("p");
-      duration.textContent = `⏱️ Duration: ${session.duration} minutes`;
+        const duration = document.createElement("p");
+        duration.textContent = `⏱️ Duration: ${session.duration} minutes`;
 
-      const notes = document.createElement("p");
-      notes.textContent = `📝 Notes: ${session.notes}`;
+        const notes = document.createElement("p");
+        notes.textContent = `📝 Notes: ${session.notes}`;
 
-      card.appendChild(subject);
-      card.appendChild(duration);
-      card.appendChild(notes);
-      calendarSessions.appendChild(card);
+        card.appendChild(subject);
+        card.appendChild(duration);
+        card.appendChild(notes);
+        calendarSessions.appendChild(card);
     });
-  });
+}
+// Calendar navigation arros
+previousMonth.addEventListener("click", function () {
+    currentDate.setMonth(currentDate.getMonth() - 1);
+    renderCalendar();
 });
+
+nextMonth.addEventListener("click", function () {
+    currentDate.setMonth(currentDate.getMonth() + 1);
+    renderCalendar();
+});
+
+renderCalendar();
 
 // DARK MODE
 const darkModeToggle = document.querySelector("#dark-mode-toggle");
