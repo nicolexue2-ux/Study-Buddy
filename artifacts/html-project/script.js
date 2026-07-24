@@ -98,9 +98,17 @@ function updateDashboardHomework() {
      return;
   }
   homework.slice(0, 3).forEach(function(task) {
-    const item = document.createElement("p");
-    item.textContent = 
+    const item = document.createElement("div");
+    item.classList.add("homework-preview-item");
+
+    const title = document.createElement("strong");
+    title.textContent = 
       `${task.completed ? "✅" : "⏳"} ${task.title}`;
+
+    const due = document.createElement("span");
+    due.textContent = `📅 ${task.date}`;
+
+    item.append(title, due);
     dashboardHomeworkList.appendChild(item);
   });
 }
@@ -979,23 +987,51 @@ function displayHomework() {
   homework.forEach(function(task,index) {
     const homeworkCard = document.createElement("div");
     homeworkCard.classList.add("homework-item");
-    homeworkCard.innerHTML = `
-    <div class="homework-top">
-      <input
-      type="checkbox"
-      ${task.completed ? "checked" : ""}
-      onchange="completeHomework(${index})"
-      >
-      <h3>${task.title}</h3>
-    </div>
-    
-    <p>📚 ${task.subject}</p>
-    <p>📅 Due: ${task.date}</p>
-    <p>📝 ${task.notes}</p>
-    <button onclick="deleteHomework(${index})">
-    🗑️ Delete
-    </button>
-    `;
+    if (task.completed) {
+      homeworkCard.classList.add("completed");
+    }
+
+    // Top row: checkbox + title + subject pill
+    const topRow = document.createElement("div");
+    topRow.classList.add("homework-top");
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = task.completed;
+    checkbox.addEventListener("change", function() {
+      completeHomework(index);
+    });
+
+    const title = document.createElement("h3");
+    title.textContent = task.title;
+
+    const subject = document.createElement("span");
+    subject.classList.add("homework-subject");
+    subject.textContent = `📚 ${task.subject}`;
+
+    topRow.append(checkbox, title, subject);
+
+    // Details: due date + notes
+    const details = document.createElement("div");
+    details.classList.add("homework-details");
+
+    const dueDate = document.createElement("p");
+    dueDate.textContent = `📅 Due: ${task.date}`;
+
+    const notes = document.createElement("p");
+    notes.textContent = `📝 ${task.notes}`;
+
+    details.append(dueDate, notes);
+
+    // Delete button
+    const deleteButton = document.createElement("button");
+    deleteButton.classList.add("delete-homework-button");
+    deleteButton.textContent = "🗑️ Delete";
+    deleteButton.addEventListener("click", function() {
+      deleteHomework(index);
+    });
+
+    homeworkCard.append(topRow, details, deleteButton);
     homeworkList.appendChild(homeworkCard);
   });
 }
