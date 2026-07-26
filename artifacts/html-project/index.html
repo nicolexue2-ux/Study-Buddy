@@ -72,7 +72,7 @@
 
           <div class="card streak-card">
             <h3>Current Streak 🔥</h3>
-            <p>0 Days</p>
+            <p id="streak-count">0 Days</p>
           </div>
 
           <div class="card study-time-card">
@@ -268,6 +268,22 @@
             <button 
               class="secondary-button" 
               id="cancel-homework">Cancel</button>
+          </div>
+
+          <input 
+            type="text"
+            id="homework-search"
+            placeholder="🔍 Search by title, subject, or notes...">
+          <div class="filter-bar">
+            <select id="homework-filter">
+              <option value="all">All Homework</option>
+              <option value="todo">To Do</option>
+              <option value="completed">Completed</option>
+            </select>
+            <select id="homework-sort">
+              <option value="soonest">Due Soonest</option>
+              <option value="latest">Due Latest</option>
+            </select>
           </div>
 
           <div id="homework-list"></div>

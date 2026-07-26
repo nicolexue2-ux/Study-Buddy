@@ -27,6 +27,7 @@ const goalInput = document.querySelector("#goal-input");
 const saveGoalBtn = document.querySelector("#save-goal-btn");
 const goalDisplay = document.querySelector("#goal-display");
 const goalMessage = document.querySelector("#goal-message");
+const streakCount = document.querySelector("#streak-count");
 
 setGoalBtn.addEventListener("click", () => {
   goalForm.classList.remove("hidden");
@@ -47,6 +48,18 @@ saveGoalBtn.addEventListener("click", () => {
   goalInput.value = "";
   updateDashboard();
 });
+
+function updateStreak() {
+  if (sessions.length === 0) {
+    streakCount.textContent = "0 Days";
+    return;
+  }
+  const uniqueDates = [...new Set(
+    sessions.map(session => session.date)
+  )];
+  streakCount.textContent = uniqueDates.length + "Days";
+}
+
 function updateRecentSessions() {
   const recentSessionsList = 
     document.querySelector("#recent-sessions-list");
@@ -581,6 +594,7 @@ function displaySessions(searchText = "", selectedSubject = "all", sortOption = 
         localStorage.setItem("sessions", JSON.stringify(sessions));
 
         displaySessions();
+        updateStreak();
         updateDashboard();
         renderCalendar();
       });
@@ -617,6 +631,7 @@ function updateDashboard() {
   totalMinutes = totalStudyTime;
   updateProgressBar();
   updateStatistics();
+  updateStreak();
   updateRecentSessions();
 }
 
@@ -653,6 +668,7 @@ function updateProgressBar() {
 }
 displaySessions();
 updateDashboard();
+updateStreak();
 
 const navItems = document.querySelectorAll(".nav-item");
 const pages = document.querySelectorAll(".page-section");
@@ -1005,12 +1021,26 @@ const homeworkList = document.querySelector("#homework-list");
 
 let homework = JSON.parse(localStorage.getItem("homework")) || [];
 
+// Give any old homework items an id (just like sessions have)
+homework.forEach(function(task, index) {
+  if (!task.id) {
+    task.id = Date.now() + index;
+  }
+});
+localStorage.setItem("homework", JSON.stringify(homework));
+
+let editingHomeworkId = null;
+
+const homeworkSearch = document.querySelector("#homework-search");
+const homeworkFilter = document.querySelector("#homework-filter");
+const homeworkSort = document.querySelector("#homework-sort");
+
 document.querySelector("#view-homework-button").addEventListener("click", function () {
   document.querySelector('.nav-item[data-page="homework"]').click();
 }); 
 
 //Display Saved Homework 
-function displayHomework() {
+function displayHomework(searchText = "", filterOption = "all", sortOption = "soonest") {
   homeworkList.innerHTML = "";
 
   if (homework.length === 0) {
@@ -1018,7 +1048,37 @@ function displayHomework() {
     return;
   }
 
-  homework.forEach(function(task,index) {
+  // Sort by due date
+  let sortedHomework = [...homework];
+  if (sortOption === "soonest") {
+    sortedHomework.sort(function(a, b) {
+      return new Date(a.date) - new Date(b.date);
+    });
+  }
+  if (sortOption === "latest") {
+    sortedHomework.sort(function(a, b) {
+      return new Date(b.date) - new Date(a.date);
+    });
+  }
+
+  sortedHomework.forEach(function(task) {
+    // Search by title, subject, or notes
+    const matches =
+      task.title.toLowerCase().includes(searchText) ||
+      task.subject.toLowerCase().includes(searchText) ||
+      task.notes.toLowerCase().includes(searchText);
+    if (!matches) {
+      return;
+    }
+
+    // Filter by completed / to do
+    if (filterOption === "todo" && task.completed) {
+      return;
+    }
+    if (filterOption === "completed" && !task.completed) {
+      return;
+    }
+
     const homeworkCard = document.createElement("div");
     homeworkCard.classList.add("homework-item");
     if (task.completed) {
@@ -1033,7 +1093,7 @@ function displayHomework() {
     checkbox.type = "checkbox";
     checkbox.checked = task.completed;
     checkbox.addEventListener("change", function() {
-      completeHomework(index);
+      completeHomework(task.id);
     });
 
     const title = document.createElement("h3");
@@ -1057,35 +1117,66 @@ function displayHomework() {
 
     details.append(dueDate, notes);
 
+    // Edit button
+    const editButton = document.createElement("button");
+    editButton.classList.add("edit-homework-button");
+    editButton.textContent = "✏️ Edit";
+    editButton.addEventListener("click", function() {
+      editingHomeworkId = task.id;
+      homeworkTitle.value = task.title;
+      homeworkSubject.value = task.subject;
+      homeworkDate.value = task.date;
+      homeworkNotes.value = task.notes;
+      homeworkForm.style.display = "flex";
+    });
+
     // Delete button
     const deleteButton = document.createElement("button");
     deleteButton.classList.add("delete-homework-button");
     deleteButton.textContent = "🗑️ Delete";
     deleteButton.addEventListener("click", function() {
-      deleteHomework(index);
+      deleteHomework(task.id);
     });
 
-    homeworkCard.append(topRow, details, deleteButton);
+    const buttonRow = document.createElement("div");
+    buttonRow.classList.add("homework-buttons");
+    buttonRow.append(editButton, deleteButton);
+
+    homeworkCard.append(topRow, details, buttonRow);
     homeworkList.appendChild(homeworkCard);
   });
 }
 
-// Save Homework
+// Save Homework (new or edited)
 saveHomeworkButton.addEventListener("click", function() {
-  const newHomework = {
-    title: homeworkTitle.value, 
-    subject: homeworkSubject.value,
-    date: homeworkDate.value,
-    notes: homeworkNotes.value,
-    completed: false
-  };
-  homework.push(newHomework);
+  if (editingHomeworkId !== null) {
+    // We are editing an existing homework
+    homework.forEach(function(task) {
+      if (task.id === editingHomeworkId) {
+        task.title = homeworkTitle.value;
+        task.subject = homeworkSubject.value;
+        task.date = homeworkDate.value;
+        task.notes = homeworkNotes.value;
+      }
+    });
+    editingHomeworkId = null;
+  } else {
+    const newHomework = {
+      id: Date.now(),
+      title: homeworkTitle.value, 
+      subject: homeworkSubject.value,
+      date: homeworkDate.value,
+      notes: homeworkNotes.value,
+      completed: false
+    };
+    homework.push(newHomework);
+  }
   localStorage.setItem(
     "homework",
     JSON.stringify(homework)
   );
 
-  displayHomework();
+  refreshHomework();
   updateDashboardHomework();
 
   homeworkTitle.value = "";
@@ -1097,25 +1188,44 @@ saveHomeworkButton.addEventListener("click", function() {
 });
 
 // Delete Homework
-function deleteHomework(index) {
-  homework.splice(index, 1);
+function deleteHomework(id) {
+  homework = homework.filter(function(task) {
+    return task.id !== id;
+  });
   localStorage.setItem(
     "homework",
     JSON.stringify(homework)
   );
-  displayHomework();
+  refreshHomework();
   updateDashboardHomework();
 }
 
-function completeHomework(index) {
-  homework[index].completed = !homework[index].completed;
-  
-localStorage.setItem(
-  "homework",
-  JSON.stringify(homework)
-); 
-  displayHomework();
+function completeHomework(id) {
+  homework.forEach(function(task) {
+    if (task.id === id) {
+      task.completed = !task.completed;
+    }
+  });
+  localStorage.setItem(
+    "homework",
+    JSON.stringify(homework)
+  ); 
+  refreshHomework();
   updateDashboardHomework();
 }
-displayHomework();
+
+// Re-display homework using the current search / filter / sort choices
+function refreshHomework() {
+  displayHomework(
+    homeworkSearch.value.toLowerCase(),
+    homeworkFilter.value,
+    homeworkSort.value
+  );
+}
+
+homeworkSearch.addEventListener("input", refreshHomework);
+homeworkFilter.addEventListener("change", refreshHomework);
+homeworkSort.addEventListener("change", refreshHomework);
+
+refreshHomework();
 updateDashboardHomework();
