@@ -976,7 +976,6 @@ textarea:focus {
   color: #6546E8;
 }
 .calendar-day.has-session {
-  background-color: #ECE8FF;
   color: #6546E8;
   font-weight: bold;
 }
