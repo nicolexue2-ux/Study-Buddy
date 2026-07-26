@@ -1,1 +1,2 @@
 - [Study Buddy testing hazards](study-buddy-testing-hazards.md) — check real `date` before date-sensitive tests; user's live edits can break tests mid-run.
+- [Study Buddy design direction](study-buddy-design.md) — user chose "Soft & Airy" pastel style; all new UI must match it and keep script.js selectors intact.
