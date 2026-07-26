@@ -57,7 +57,7 @@ function updateStreak() {
   const uniqueDates = [...new Set(
     sessions.map(session => session.date)
   )];
-  streakCount.textContent = uniqueDates.length + "Days";
+  streakCount.textContent = uniqueDates.length + " Days";
 }
 
 function updateRecentSessions() {
