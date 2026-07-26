@@ -1229,3 +1229,27 @@ homeworkSort.addEventListener("change", refreshHomework);
 
 refreshHomework();
 updateDashboardHomework();
+
+/* Color Theme */
+const colorSwatches = document.querySelectorAll(".color-swatch");
+
+function applyColorTheme(theme) {
+  document.body.classList.remove(
+    "theme-pink", "theme-blue", "theme-mint", "theme-peach"
+  );
+  if (theme !== "purple") {
+    document.body.classList.add("theme-" + theme);
+  }
+  colorSwatches.forEach(function(swatch) {
+    swatch.classList.toggle("active", swatch.dataset.theme === theme);
+  });
+  localStorage.setItem("colorTheme", theme);
+}
+
+colorSwatches.forEach(function(swatch) {
+  swatch.addEventListener("click", function() {
+    applyColorTheme(swatch.dataset.theme);
+  });
+});
+
+applyColorTheme(localStorage.getItem("colorTheme") || "purple");
