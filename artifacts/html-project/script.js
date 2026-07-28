@@ -430,8 +430,8 @@ saveSessionButton.addEventListener("click", function () {
     <p>⏱️Duration: ${duration}</p>
     <p>📅Date: ${date}</p>
     <p>📝Notes: ${notes}</p>
-    <button class="edit-button">Edit</button>
-    <button class="delete-button">Delete</button>
+    <button class="edit-button">✏️ Edit</button>
+    <button class="delete-button">🗑️ Delete</button>
     `;
 
   const newSession = {

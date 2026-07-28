@@ -829,7 +829,7 @@ body.dark-mode .profile-icon {
 .calendar-day.today { background-color: var(--primary-color); color: white; box-shadow: var(--shadow-sm); }
 .calendar-day.today.has-session::after { background-color: white; }
 .calendar-day.selected { outline: 2px solid var(--primary-color); outline-offset: 2px; }
-.calendar-sessions h3 { margin-top: 0; margin-bottom: 16px; }
+.calendar-sessions h3 { margin-top: 0; margin-bottom: 10px; }
 
 /* Settings */
 .settings-section { max-width: 800px; }
