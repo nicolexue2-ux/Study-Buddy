@@ -631,6 +631,7 @@ function updateDashboard() {
   totalMinutes = totalStudyTime;
   updateProgressBar();
   updateStatistics();
+  updateWeeklyChart();
   updateStreak();
   updateRecentSessions();
 }
@@ -708,6 +709,27 @@ searchInput.addEventListener("input", function() {
 });
 sessions.forEach(function(sessions) {
 });
+
+/* Weekly Chart */
+function updateWeeklyChart() {
+    const totals = [0, 0, 0, 0, 0, 0, 0];
+
+    sessions.forEach(function(session) {
+        const date = new Date(session.date);
+        const day = date.getDay();
+        totals[day] += Number(session.duration);
+    });
+
+    const maxMinutes = Math.max(...totals, 1);
+
+    totals.forEach(function(minutes, index) {
+        const bar = document.querySelector("#bar" + index);
+
+        const height = (minutes / maxMinutes) * 160;
+
+        bar.style.height = height + "px";
+    });
+}
 /* Statistics */
 function updateStatistics() {
   let statsMinutes = 0;
