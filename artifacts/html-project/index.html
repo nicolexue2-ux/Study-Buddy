@@ -234,6 +234,12 @@
 
         <div class="calendar-grid" id="calendar-grid"></div>
 
+        <div class="calendar-legend" aria-label="Calendar study legend">
+          <span><i class="legend-dot no-study"></i>No sessions</span>
+          <span><i class="legend-dot one-session"></i>1 session</span>
+          <span><i class="legend-dot several-sessions"></i>2+ sessions</span>
+        </div>
+
         <div id="calendar-sessions" class="calendar-sessions">
           <p>Click a date to see study sessions.</p>
         </div>
@@ -253,6 +259,16 @@
               + Add Homework
               </button>
         </div>
+
+          <div class="homework-progress">
+            <div class="homework-progress-header">
+              <strong>Completion progress</strong>
+              <span id="homework-progress-text">0 of 0 completed</span>
+            </div>
+            <div class="homework-progress-track">
+              <div id="homework-progress-fill"></div>
+            </div>
+          </div>
 
           <div 
             class="homework-form" 

@@ -644,6 +644,13 @@ function getTodayString() {
   return `${year}-${month}-${day}`;
 }
 
+function getLocalDateString(date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
 function updateProgressBar() {
   const today = getTodayString();
   let todayMinutes = 0;
@@ -713,10 +720,24 @@ sessions.forEach(function(sessions) {
 /* Weekly Chart */
 function updateWeeklyChart() {
     const totals = [0, 0, 0, 0, 0, 0, 0];
+    const weekStart = new Date();
+    weekStart.setHours(0, 0, 0, 0);
+    weekStart.setDate(weekStart.getDate() - weekStart.getDay());
+    const weekEnd = new Date(weekStart);
+    weekEnd.setDate(weekStart.getDate() + 6);
+    const weekStartString = getLocalDateString(weekStart);
+    const weekEndString = getLocalDateString(weekEnd);
 
     sessions.forEach(function(session) {
-        const date = new Date(session.date);
-        const day = date.getDay();
+        if (session.date < weekStartString || session.date > weekEndString) {
+          return;
+        }
+        const dateParts = session.date.split("-").map(Number);
+        const day = new Date(
+          dateParts[0],
+          dateParts[1] - 1,
+          dateParts[2]
+        ).getDay();
         totals[day] += Number(session.duration);
     });
 
@@ -848,7 +869,10 @@ function renderCalendar() {
     for (let day = 1; day <= daysInMonth; day++) {
         const dayBox = document.createElement("div");
         dayBox.classList.add("calendar-day");
-        dayBox.textContent = day;
+        const dayNumber = document.createElement("span");
+        dayNumber.classList.add("calendar-day-number");
+        dayNumber.textContent = day;
+        dayBox.appendChild(dayNumber);
 
         // The full date for this box, like "2026-07-24"
         const dateString =
@@ -864,12 +888,19 @@ function renderCalendar() {
         }
 
         // Highlight days that have study sessions
-        const hasSession = sessions.some(function(session) {
+        const sessionCount = sessions.filter(function(session) {
             return session.date === dateString;
-        });
-        if (hasSession) {
+        }).length;
+        if (sessionCount > 0) {
             dayBox.classList.add("has-session");
+            dayBox.classList.add(
+              sessionCount === 1 ? "study-level-one" : "study-level-several"
+            );
         }
+        const countLabel = document.createElement("span");
+        countLabel.classList.add("calendar-session-count");
+        countLabel.textContent = `${sessionCount} ${sessionCount === 1 ? "session" : "sessions"}`;
+        dayBox.appendChild(countLabel);
 
         // Show sessions when a day is clicked
         dayBox.addEventListener("click", function() {
@@ -1059,6 +1090,8 @@ const homeworkDate = document.querySelector("#homework-date");
 const homeworkNotes = document.querySelector("#homework-notes");
 const saveHomeworkButton = document.querySelector("#save-homework");
 const homeworkList = document.querySelector("#homework-list");
+const homeworkProgressText = document.querySelector("#homework-progress-text");
+const homeworkProgressFill = document.querySelector("#homework-progress-fill");
 
 let homework = JSON.parse(localStorage.getItem("homework")) || [];
 
@@ -1083,6 +1116,7 @@ document.querySelector("#view-homework-button").addEventListener("click", functi
 //Display Saved Homework 
 function displayHomework(searchText = "", filterOption = "all", sortOption = "soonest") {
   homeworkList.innerHTML = "";
+  updateHomeworkProgress();
 
   if (homework.length === 0) {
     homeworkList.innerHTML = "<p>No homework yet.</p>";
@@ -1158,6 +1192,12 @@ function displayHomework(searchText = "", filterOption = "all", sortOption = "so
 
     details.append(dueDate, notes);
 
+    const status = getHomeworkStatus(task);
+    const statusBadge = document.createElement("span");
+    statusBadge.classList.add("homework-status-badge", status.className);
+    statusBadge.textContent = status.label;
+    topRow.appendChild(statusBadge);
+
     // Edit button
     const editButton = document.createElement("button");
     editButton.classList.add("edit-homework-button");
@@ -1186,6 +1226,39 @@ function displayHomework(searchText = "", filterOption = "all", sortOption = "so
     homeworkCard.append(topRow, details, buttonRow);
     homeworkList.appendChild(homeworkCard);
   });
+}
+
+function getHomeworkStatus(task) {
+  if (task.completed) {
+    return { label: "Completed", className: "status-completed" };
+  }
+
+  const todayString = getTodayString();
+  const tomorrow = new Date();
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  const tomorrowString = getLocalDateString(tomorrow);
+
+  if (task.date < todayString) {
+    return { label: "Overdue", className: "status-overdue" };
+  }
+  if (task.date === todayString) {
+    return { label: "Due today", className: "status-today" };
+  }
+  if (task.date === tomorrowString) {
+    return { label: "Due tomorrow", className: "status-tomorrow" };
+  }
+  return { label: "Upcoming", className: "status-upcoming" };
+}
+
+function updateHomeworkProgress() {
+  const total = homework.length;
+  const completed = homework.filter(function(task) {
+    return task.completed;
+  }).length;
+  const percentage = total === 0 ? 0 : Math.round((completed / total) * 100);
+  homeworkProgressText.textContent = `${completed} of ${total} completed`;
+  homeworkProgressFill.style.width = `${percentage}%`;
+  homeworkProgressFill.setAttribute("aria-valuenow", String(percentage));
 }
 
 // Save Homework (new or edited)
