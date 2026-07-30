@@ -1341,6 +1341,7 @@ body.dark-mode .stat-icon.bg-emerald {
   }
   .sidebar {
     width: min(290px, 84vw);
+    z-index: 30;
     transform: translateX(-105%);
     transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     box-shadow: 18px 0 40px rgba(30, 41, 59, 0.12);
