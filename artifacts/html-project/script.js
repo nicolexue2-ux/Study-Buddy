@@ -54,10 +54,25 @@ function updateStreak() {
     streakCount.textContent = "0 Days";
     return;
   }
-  const uniqueDates = [...new Set(
-    sessions.map(session => session.date)
-  )];
-  streakCount.textContent = uniqueDates.length + " Days";
+  const studiedDates = new Set(sessions.map(session => session.date));
+  const cursor = new Date();
+  cursor.setHours(0, 0, 0, 0);
+  let streak = 0;
+  while (studiedDates.has(getLocalDateString(cursor))) {
+    streak += 1;
+    cursor.setDate(cursor.getDate() - 1);
+  }
+  streakCount.textContent = streak + " Days";
+}
+
+function emptyStateMarkup(icon, title, message, compact = false) {
+  return `
+    <div class="empty-state${compact ? " compact-empty" : ""}">
+      <div class="empty-illustration" aria-hidden="true">${icon}</div>
+      <strong>${title}</strong>
+      <span>${message}</span>
+    </div>
+  `;
 }
 
 function updateRecentSessions() {
@@ -67,9 +82,11 @@ function updateRecentSessions() {
   recentSessionsList.innerHTML = "";
 
   if (sessions.length === 0) {
-    recentSessionsList.innerHTML = `
-      <p>No Study Sessions yet.</p>
-      <p>Click "Add Sessions" to log your first study sessions.</p>`;
+    recentSessionsList.innerHTML = emptyStateMarkup(
+      "📚",
+      "No study sessions yet",
+      "Log your first focused session to see it here."
+    );
     return;
   }
 
@@ -107,7 +124,12 @@ function updateDashboardHomework() {
   dashboardHomeworkList.innerHTML = "";
 
   if (homework.length === 0) {
-     dashboardHomeworkList.innerHTML = "<p>No homework due.</p>";
+     dashboardHomeworkList.innerHTML = emptyStateMarkup(
+       "✓",
+       "No homework due today",
+       "Your schedule is clear for now.",
+       true
+     );
      nextHomeworkDue.textContent = "No upcoming homework";
      todaysHomework.textContent = "None";
      return;
@@ -573,7 +595,11 @@ function displaySessions(searchText = "", selectedSubject = "all", sortOption = 
     });
   }
   if (sessions.length === 0) {
-    sessionList.innerHTML = "<p>📚 No Study Sessions yet.<br>Click Add sessions to log your first study sessions</p>";
+    sessionList.innerHTML = emptyStateMarkup(
+      "📝",
+      "No study sessions yet",
+      "Click “Add Session” to start your study log."
+    );
     return;
   }
 
@@ -641,6 +667,13 @@ function displaySessions(searchText = "", selectedSubject = "all", sortOption = 
     });
 
   });
+  if (sessionList.children.length === 0) {
+    sessionList.innerHTML = emptyStateMarkup(
+      "🔎",
+      "No matching sessions",
+      "Try a different search or clear one of the filters."
+    );
+  }
 }
 subjectFilter.addEventListener("change", function() {
   const searchText = searchInput.value.toLowerCase();
@@ -721,6 +754,25 @@ updateStreak();
 
 const navItems = document.querySelectorAll(".nav-item");
 const pages = document.querySelectorAll(".page-section");
+const sidebar = document.querySelector("#sidebar");
+const mobileMenuToggle = document.querySelector("#mobile-menu-toggle");
+const mobileNavOverlay = document.querySelector("#mobile-nav-overlay");
+
+function setMobileNav(open) {
+  sidebar.classList.toggle("mobile-open", open);
+  mobileNavOverlay.classList.toggle("open", open);
+  mobileMenuToggle.classList.toggle("is-open", open);
+  mobileMenuToggle.setAttribute("aria-expanded", String(open));
+  mobileMenuToggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+  document.body.classList.toggle("nav-open", open);
+}
+
+mobileMenuToggle.addEventListener("click", function() {
+  setMobileNav(!sidebar.classList.contains("mobile-open"));
+});
+mobileNavOverlay.addEventListener("click", function() {
+  setMobileNav(false);
+});
 
 navItems.forEach(function(item) {
 
@@ -742,6 +794,7 @@ navItems.forEach(function(item) {
     });
 
     item.classList.add("active");
+    setMobileNav(false);
 
   });
 
@@ -1120,14 +1173,6 @@ if (localStorage.getItem("bio")) {
    bioInput.value = localStorage.getItem("bio");
 }
 
-// Save Profile
-saveProfileButton.addEventListener("click", () => {
-  localStorage.setItem("username", usernameInput.value);
-  localStorage.setItem("role", roleInput.value);
-  localStorage.setItem("bio", bioInput.value);
-  alert("Profile saved!");
-});
-
 // UPDATE SIDEBAR PROFILE
 const sidebarName = document.getElementById("sidebar-name");
 const sidebarRole = document.getElementById("sidebar-role");
@@ -1142,15 +1187,17 @@ if (localStorage.getItem("role")) {
 if (localStorage.getItem("bio")) {
   sidebarBio.textContent = localStorage.getItem("bio");
 }
- saveProfileButton.addEventListener("click", () => {
-    sidebarName.textContent = usernameInput.value;
-    sidebarRole.textContent = roleInput.value;
-    sidebarBio.textContent = bioInput.value;
-    // Clear the boxes so they're ready for next time
-    usernameInput.value = "";
-    roleInput.value = "";
-    bioInput.value = "";
- });
+saveProfileButton.addEventListener("click", () => {
+  const name = usernameInput.value.trim() || "Nicole";
+  const role = roleInput.value.trim() || "Student";
+  const bio = bioInput.value.trim() || "I love studying!";
+  localStorage.setItem("username", name);
+  localStorage.setItem("role", role);
+  localStorage.setItem("bio", bio);
+  sidebarName.textContent = name;
+  sidebarRole.textContent = role;
+  sidebarBio.textContent = bio;
+});
 
 // TIMER SETTINGS
 
@@ -1234,7 +1281,11 @@ function displayHomework(searchText = "", filterOption = "all", sortOption = "so
   updateHomeworkProgress();
 
   if (homework.length === 0) {
-    homeworkList.innerHTML = "<p>No homework yet.</p>";
+    homeworkList.innerHTML = emptyStateMarkup(
+      "✓",
+      "No homework yet",
+      "Add an assignment to keep your study plan moving."
+    );
     return;
   }
 
@@ -1341,6 +1392,13 @@ function displayHomework(searchText = "", filterOption = "all", sortOption = "so
     homeworkCard.append(topRow, details, buttonRow);
     homeworkList.appendChild(homeworkCard);
   });
+  if (homeworkList.children.length === 0) {
+    homeworkList.innerHTML = emptyStateMarkup(
+      "🔎",
+      "No matching homework",
+      "Try a different search or change the selected filter."
+    );
+  }
 }
 
 function getHomeworkStatus(task) {
