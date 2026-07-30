@@ -96,10 +96,38 @@
           </div>
         </div>
 
+        <div class="card weekly-summary-card">
+          <div class="weekly-summary-header">
+            <h3>📈 Study This Week</h3>
+            <span id="dashboard-week-range">Sunday - Saturday</span>
+          </div>
+          <div class="weekly-summary-values">
+            <div>
+              <strong id="dashboard-weekly-minutes">0 min</strong>
+              <span>Study time</span>
+            </div>
+            <div>
+              <strong id="dashboard-weekly-sessions">0</strong>
+              <span>Sessions</span>
+            </div>
+          </div>
+        </div>
+
         <div class="card homework-preview-card">
           <div class="homework-preview-header">
             <h3>📋 Homework Due</h3>
             <button id="view-homework-button">View All</button>
+        </div>
+
+        <div class="homework-dashboard-summary">
+          <div class="homework-summary-row">
+            <span>Next Homework due</span>
+            <strong id="next-homework-due">No upcoming homework</strong>
+          </div>
+          <div class="homework-summary-row">
+            <span>Today's Homework</span>
+            <strong id="todays-homework">None</strong>
+          </div>
         </div>
 
         <div id="dashboard-homework-list">
@@ -345,6 +373,16 @@
         </div>
 
         <div class="stat-card">
+          <h3>🌟 Best Study Day</h3>
+          <p id="stats-best-study-day">No data</p>
+        </div>
+
+        <div class="stat-card">
+          <h3>📅 Total Days Studied</h3>
+          <p id="stats-total-days">0 Days</p>
+        </div>
+
+        <div class="stat-card">
           <h3>📈 Weekly Study Progress</h3>
 
           <div class="weekly-chart">
@@ -384,6 +422,19 @@
             </div>
         </div>
       </div>
+
+        <div class="stat-card subject-time-card">
+          <h3>🥧 Time Spent by Subject</h3>
+          <div class="subject-time-content">
+            <div
+              id="subject-time-pie"
+              class="subject-time-pie"
+              role="img"
+              aria-label="Time spent by subject chart">
+            </div>
+            <div id="subject-time-legend" class="subject-time-legend"></div>
+          </div>
+        </div>
     </section>
 
       <!-- Settings -->

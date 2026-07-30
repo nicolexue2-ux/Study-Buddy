@@ -428,6 +428,58 @@ body.dark-mode .profile-icon {
   border-radius: 8px;
   border: 1px solid var(--border-color);
 }
+.weekly-summary-card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.weekly-summary-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.weekly-summary-header h3 { margin: 0; color: var(--text-primary); }
+.weekly-summary-header span {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+.weekly-summary-values {
+  display: flex;
+  gap: 48px;
+}
+.weekly-summary-values div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.weekly-summary-values strong {
+  color: var(--primary-color);
+  font-size: 26px;
+}
+.weekly-summary-values span {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+.homework-dashboard-summary {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.homework-summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--chip-bg);
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+.homework-summary-row strong {
+  color: var(--text-primary);
+  text-align: right;
+}
 
 /* Timer */
 .timer-section { text-align: center; }
@@ -811,6 +863,47 @@ body.dark-mode .profile-icon {
   font-weight: 700;
   color: var(--text-primary);
   letter-spacing: -1px;
+}
+.subject-time-card {
+  grid-column: 1 / -1;
+}
+.subject-time-content {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  margin-top: 8px;
+}
+.subject-time-pie {
+  width: 170px;
+  height: 170px;
+  flex: 0 0 170px;
+  border-radius: 50%;
+  background: var(--chip-bg);
+  position: relative;
+}
+.subject-time-pie::after {
+  content: "";
+  position: absolute;
+  inset: 38px;
+  border-radius: 50%;
+  background: var(--surface-color);
+}
+.subject-time-legend {
+  display: grid;
+  gap: 10px;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+.subject-time-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.subject-time-legend-item i {
+  width: 10px;
+  height: 10px;
+  flex: 0 0 10px;
+  border-radius: 50%;
 }
 .favorite-card {
   grid-column: 1 / 3;

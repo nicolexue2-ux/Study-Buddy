@@ -108,9 +108,40 @@ function updateDashboardHomework() {
 
   if (homework.length === 0) {
      dashboardHomeworkList.innerHTML = "<p>No homework due.</p>";
+     nextHomeworkDue.textContent = "No upcoming homework";
+     todaysHomework.textContent = "None";
      return;
   }
-  homework.slice(0, 3).forEach(function(task) {
+
+  const todayString = getTodayString();
+  const incompleteHomework = homework.filter(function(task) {
+    return !task.completed;
+  });
+  const todayTasks = incompleteHomework.filter(function(task) {
+    return task.date === todayString;
+  });
+  const upcomingTask = incompleteHomework
+    .filter(function(task) {
+      return task.date >= todayString;
+    })
+    .sort(function(a, b) {
+      return a.date.localeCompare(b.date);
+    })[0];
+
+  nextHomeworkDue.textContent = upcomingTask
+    ? `${upcomingTask.title} · ${upcomingTask.date}`
+    : "No upcoming homework";
+  todaysHomework.textContent = todayTasks.length > 0
+    ? `${todayTasks.length} assignment${todayTasks.length === 1 ? "" : "s"}`
+    : "None";
+
+  homework
+    .slice()
+    .sort(function(a, b) {
+      return a.date.localeCompare(b.date);
+    })
+    .slice(0, 3)
+    .forEach(function(task) {
     const item = document.createElement("div");
     item.classList.add("homework-preview-item");
 
@@ -390,6 +421,15 @@ const statsTotalSessions = document.querySelector("#stats-total-sessions");
 const statsAverageSessions = document.querySelector("#stats-average-sessions");
 const statsLongestSessions = document.querySelector("#stats-longest-sessions");
 const statsFavoriteSubject = document.querySelector("#stats-favorite-subject");
+const statsBestStudyDay = document.querySelector("#stats-best-study-day");
+const statsTotalDays = document.querySelector("#stats-total-days");
+const subjectTimePie = document.querySelector("#subject-time-pie");
+const subjectTimeLegend = document.querySelector("#subject-time-legend");
+const dashboardWeeklyMinutes = document.querySelector("#dashboard-weekly-minutes");
+const dashboardWeeklySessions = document.querySelector("#dashboard-weekly-sessions");
+const dashboardWeekRange = document.querySelector("#dashboard-week-range");
+const nextHomeworkDue = document.querySelector("#next-homework-due");
+const todaysHomework = document.querySelector("#todays-homework");
 let totalMinutes = 0;
 progressFill.style.width = "0%";
 let totalStudyTime = 0;
@@ -632,6 +672,7 @@ function updateDashboard() {
   updateProgressBar();
   updateStatistics();
   updateWeeklyChart();
+  updateDashboardWeeklySummary();
   updateStreak();
   updateRecentSessions();
 }
@@ -751,21 +792,55 @@ function updateWeeklyChart() {
         bar.style.height = height + "px";
     });
 }
+
+function updateDashboardWeeklySummary() {
+  const weekStart = new Date();
+  weekStart.setHours(0, 0, 0, 0);
+  weekStart.setDate(weekStart.getDate() - weekStart.getDay());
+  const weekEnd = new Date(weekStart);
+  weekEnd.setDate(weekStart.getDate() + 6);
+  const weekStartString = getLocalDateString(weekStart);
+  const weekEndString = getLocalDateString(weekEnd);
+  let minutes = 0;
+  let weekSessions = 0;
+
+  sessions.forEach(function(session) {
+    if (session.date >= weekStartString && session.date <= weekEndString) {
+      minutes += Number(session.duration);
+      weekSessions += 1;
+    }
+  });
+
+  dashboardWeeklyMinutes.textContent = `${minutes} min`;
+  dashboardWeeklySessions.textContent = String(weekSessions);
+  dashboardWeekRange.textContent =
+    `${weekStart.toLocaleDateString("en-US", { month: "short", day: "numeric" })} - ` +
+    `${weekEnd.toLocaleDateString("en-US", { month: "short", day: "numeric" })}`;
+}
+
 /* Statistics */
 function updateStatistics() {
   let statsMinutes = 0;
   let longest = 0;
   const subjectCounts = {};
+  const subjectMinutes = {};
+  const dayMinutes = [0, 0, 0, 0, 0, 0, 0];
+  const studiedDates = new Set();
 
   sessions.forEach(function(session) {
     const duration = Number(session.duration);
     statsMinutes += duration;
+    studiedDates.add(session.date);
     if (duration > longest) {
       longest = duration;
     }
     if (session.subject) {
       subjectCounts[session.subject] = (subjectCounts[session.subject] || 0) + 1;
+      subjectMinutes[session.subject] = (subjectMinutes[session.subject] || 0) + duration;
     }
+    const dateParts = session.date.split("-").map(Number);
+    const day = new Date(dateParts[0], dateParts[1] - 1, dateParts[2]).getDay();
+    dayMinutes[day] += duration;
   });
 
   const count = sessions.length;
@@ -785,6 +860,46 @@ function updateStatistics() {
   statsAverageSessions.textContent = average + " Min";
   statsLongestSessions.textContent = longest + " Min";
   statsFavoriteSubject.textContent = favorite;
+  statsTotalDays.textContent = `${studiedDates.size} ${studiedDates.size === 1 ? "Day" : "Days"}`;
+
+  const bestDayMinutes = Math.max(...dayMinutes);
+  const dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  statsBestStudyDay.textContent = bestDayMinutes > 0
+    ? `${dayNames[dayMinutes.indexOf(bestDayMinutes)]} (${bestDayMinutes} min)`
+    : "No data";
+  updateSubjectTimePie(subjectMinutes, statsMinutes);
+}
+
+function updateSubjectTimePie(subjectMinutes, totalMinutes) {
+  const subjects = Object.keys(subjectMinutes);
+  subjectTimeLegend.innerHTML = "";
+
+  if (subjects.length === 0 || totalMinutes === 0) {
+    subjectTimePie.style.background = "var(--chip-bg)";
+    const empty = document.createElement("span");
+    empty.textContent = "No study data yet";
+    subjectTimeLegend.appendChild(empty);
+    return;
+  }
+
+  const colors = ["#7C5CFF", "#10B981", "#F97316", "#3B82F6", "#EC4899", "#EAB308"];
+  let start = 0;
+  const slices = [];
+  subjects.forEach(function(subject, index) {
+    const percentage = (subjectMinutes[subject] / totalMinutes) * 100;
+    slices.push(`${colors[index % colors.length]} ${start}% ${start + percentage}%`);
+    start += percentage;
+
+    const legendItem = document.createElement("div");
+    legendItem.classList.add("subject-time-legend-item");
+    const swatch = document.createElement("i");
+    swatch.style.backgroundColor = colors[index % colors.length];
+    const label = document.createElement("span");
+    label.textContent = `${subject}: ${subjectMinutes[subject]} min`;
+    legendItem.append(swatch, label);
+    subjectTimeLegend.appendChild(legendItem);
+  });
+  subjectTimePie.style.background = `conic-gradient(${slices.join(", ")})`;
 }
 
 /* dashboard quotes */
