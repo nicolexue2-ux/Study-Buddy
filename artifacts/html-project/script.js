@@ -770,8 +770,27 @@ const quotes = [
 ];
 
 const quoteDisplay = document.querySelector("#daily-quote");
-const randomIndex = Math.floor(Math.random() * quotes.length);
-quoteDisplay.textContent = quotes[randomIndex];
+const quoteDateKey = [
+  today.getFullYear(),
+  String(today.getMonth() + 1).padStart(2, "0"),
+  String(today.getDate()).padStart(2, "0")
+].join("-");
+const savedQuoteDate = localStorage.getItem("dailyQuoteDate");
+let dailyQuoteIndex = Number(localStorage.getItem("dailyQuoteIndex"));
+
+// Pick one quote for the whole day instead of changing on every refresh.
+if (
+  savedQuoteDate !== quoteDateKey ||
+  !Number.isInteger(dailyQuoteIndex) ||
+  dailyQuoteIndex < 0 ||
+  dailyQuoteIndex >= quotes.length
+) {
+  dailyQuoteIndex = Math.floor(Math.random() * quotes.length);
+  localStorage.setItem("dailyQuoteDate", quoteDateKey);
+  localStorage.setItem("dailyQuoteIndex", String(dailyQuoteIndex));
+}
+
+quoteDisplay.textContent = quotes[dailyQuoteIndex];
 
 // CALENDAR
 const monthYear = document.querySelector("#month-year");
