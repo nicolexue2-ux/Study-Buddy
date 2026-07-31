@@ -809,6 +809,7 @@ const pages = document.querySelectorAll(".page-section");
 const sidebar = document.querySelector("#sidebar");
 const mobileMenuToggle = document.querySelector("#mobile-menu-toggle");
 const mobileNavOverlay = document.querySelector("#mobile-nav-overlay");
+const profileSettingsButton = document.querySelector("#profile-settings-button");
 
 function setMobileNav(open) {
   sidebar.classList.toggle("mobile-open", open);
@@ -824,6 +825,13 @@ mobileMenuToggle.addEventListener("click", function() {
 });
 mobileNavOverlay.addEventListener("click", function() {
   setMobileNav(false);
+});
+
+profileSettingsButton.addEventListener("click", function() {
+  const settingsNavItem = document.querySelector('.nav-item[data-page="settings"]');
+  if (settingsNavItem) {
+    settingsNavItem.click();
+  }
 });
 
 navItems.forEach(function(item) {

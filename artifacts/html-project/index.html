@@ -33,14 +33,18 @@
         </ul>
       </nav>
 
-      <div class="profile-section">
+      <button
+        class="profile-section"
+        id="profile-settings-button"
+        type="button"
+        aria-label="Open profile settings">
         <div class="profile-icon">👤</div>
         <div class="profile-info">
           <h3 id="sidebar-name">Nicole</h3>
           <p id="sidebar-role">Student</p>
           <p id="sidebar-bio">I love studying!</p>
         </div>
-      </div>
+      </button>
     </aside>
 
     <!-- Main Content -->
@@ -370,46 +374,89 @@
 
       <!-- Statistics -->
       <section id="statistics" class="statistics-grid page-section">
-        <h2>Statistics</h2>
-        <div class="stat-card">
-          <h3>📚 Total Study Time</h3>
-          <p id="stats-total-time">0 Hours</p>
+        <div class="stats-page-header">
+          <div>
+            <p class="stats-eyebrow">Your learning journey</p>
+            <h2>Statistics</h2>
+            <p class="stats-description">See your study habits, progress, and favorite subjects at a glance.</p>
+          </div>
+          <div class="stats-header-icon" aria-hidden="true">📊</div>
         </div>
 
-        <div class="stat-card">
-          <h3>📝 Total Sessions</h3>
-          <p id="stats-total-sessions">0 Sessions</p>
+        <div class="stats-section-label">Study overview</div>
+        <div class="stats-overview-grid">
+          <div class="stat-card metric-card">
+            <div class="metric-icon metric-icon-purple">📚</div>
+            <div>
+              <h3>Total Study Time</h3>
+              <p id="stats-total-time">0 Hours</p>
+            </div>
+          </div>
+
+          <div class="stat-card metric-card">
+            <div class="metric-icon metric-icon-blue">📝</div>
+            <div>
+              <h3>Total Sessions</h3>
+              <p id="stats-total-sessions">0 Sessions</p>
+            </div>
+          </div>
+
+          <div class="stat-card metric-card">
+            <div class="metric-icon metric-icon-green">⏱️</div>
+            <div>
+              <h3>Average Session</h3>
+              <p id="stats-average-sessions">0 Min</p>
+            </div>
+          </div>
+
+          <div class="stat-card metric-card">
+            <div class="metric-icon metric-icon-orange">🏆</div>
+            <div>
+              <h3>Longest Session</h3>
+              <p id="stats-longest-sessions">0 Min</p>
+            </div>
+          </div>
         </div>
 
-        <div class="stat-card">
-          <h3>⏱️ Average Sessions</h3>
-          <p id="stats-average-sessions">0 Min</p>
+        <div class="stats-section-label">Highlights</div>
+        <div class="stats-highlights-grid">
+          <div class="stat-card favorite-card highlight-card">
+            <div>
+              <h3>📖 Favorite Subject</h3>
+              <p id="stats-favorite-subject">None</p>
+            </div>
+            <span class="highlight-caption">Most studied subject</span>
+          </div>
+
+          <div class="stat-card highlight-card">
+            <div class="highlight-icon">🌟</div>
+            <div>
+              <h3>Best Study Day</h3>
+              <p id="stats-best-study-day">No data</p>
+            </div>
+          </div>
+
+          <div class="stat-card highlight-card">
+            <div class="highlight-icon">📅</div>
+            <div>
+              <h3>Total Days Studied</h3>
+              <p id="stats-total-days">0 Days</p>
+            </div>
+          </div>
         </div>
 
-        <div class="stat-card">
-          <h3>🏆 Longest Sessions</h3>
-          <p id="stats-longest-sessions">0 Min</p>
-        </div>
+        <div class="stats-section-label">Progress trends</div>
+        <div class="stats-charts-grid">
+          <div class="stat-card weekly-progress-card chart-card">
+            <div class="chart-card-header">
+              <div>
+                <h3>📈 Weekly Study Progress</h3>
+                <p>Minutes studied from Sunday to Saturday</p>
+              </div>
+              <span class="chart-card-badge">This week</span>
+            </div>
 
-        <div class="stat-card favorite-card">
-          <h3>📖 Favorite Subject</h3>
-          <p id="stats-favorite-subject">None</p>
-        </div>
-
-        <div class="stat-card">
-          <h3>🌟 Best Study Day</h3>
-          <p id="stats-best-study-day">No data</p>
-        </div>
-
-        <div class="stat-card">
-          <h3>📅 Total Days Studied</h3>
-          <p id="stats-total-days">0 Days</p>
-        </div>
-
-        <div class="stat-card weekly-progress-card">
-          <h3>📈 Weekly Study Progress</h3>
-
-          <div class="weekly-chart">
+            <div class="weekly-chart">
             <div class="chart-bar">
               <div class="bar" id="bar0"></div>
               <span>Sun</span>
@@ -444,11 +491,16 @@
               <div class="bar" id="bar6"></div>
               <span>Sat</span>
             </div>
-        </div>
-      </div>
+            </div>
+          </div>
 
-        <div class="stat-card subject-time-card">
-          <h3>🥧 Time Spent by Subject</h3>
+          <div class="stat-card subject-time-card chart-card">
+            <div class="chart-card-header">
+              <div>
+                <h3>🥧 Time Spent by Subject</h3>
+                <p>Where your study time goes</p>
+              </div>
+            </div>
           <div class="subject-time-content">
             <div
               id="subject-time-pie"
@@ -457,6 +509,7 @@
               aria-label="Time spent by subject chart">
             </div>
             <div id="subject-time-legend" class="subject-time-legend"></div>
+          </div>
           </div>
         </div>
     </section>
