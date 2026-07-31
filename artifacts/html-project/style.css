@@ -982,6 +982,16 @@ body.dark-mode .profile-icon {
 }
 .favorite-card h3 { color: rgba(255,255,255,0.8); }
 .favorite-card p { color: white; }
+.weekly-progress-card .bar {
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 4px 12px rgba(50, 30, 140, 0.18);
+}
+.weekly-progress-card .bar:hover {
+  filter: brightness(1.08);
+}
+.weekly-progress-card .chart-bar span {
+  color: rgba(255, 255, 255, 0.82);
+}
 
 /* Calendar */
 .calendar-section.active { display: flex; flex-direction: column; gap: var(--section-gap); }
