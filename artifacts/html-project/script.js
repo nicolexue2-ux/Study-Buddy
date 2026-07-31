@@ -79,6 +79,41 @@ function formatStudyHours(minutes) {
   return `${(Number(minutes) / 60).toFixed(1)} Hours`;
 }
 
+function readStoredArray(key) {
+  const storedValue = localStorage.getItem(key);
+  if (!storedValue) return [];
+
+  try {
+    const parsedValue = JSON.parse(storedValue);
+    return Array.isArray(parsedValue)
+      ? parsedValue.filter(function(value) {
+          return value && typeof value === "object" && !Array.isArray(value);
+        })
+      : [];
+  } catch (error) {
+    console.warn(`Could not read saved ${key}; starting with an empty list.`, error);
+    localStorage.removeItem(key);
+    return [];
+  }
+}
+
+function textValue(value) {
+  return typeof value === "string" ? value : "";
+}
+
+function escapeHtml(value) {
+  return textValue(value).replace(/[&<>"']/g, function(character) {
+    const entities = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    };
+    return entities[character];
+  });
+}
+
 function updateRecentSessions() {
   const recentSessionsList = 
     document.querySelector("#recent-sessions-list");
@@ -97,15 +132,15 @@ function updateRecentSessions() {
   const recentSessions = sessions
     .slice()
     .sort(function(a, b) {
-      return new Date(b.date) - new Date(a.date);
+      return textValue(b.date).localeCompare(textValue(a.date));
     })
     .slice(0, 3);
   recentSessions.forEach(function(session) {
     const card = document.createElement("div");
     card.classList.add("recent-session-item");
     card.innerHTML = `
-    <strong>📚 ${session.subject}</strong>
-    <span>⏱️ ${session.duration} min · 📅 ${session.date}</span>
+    <strong>📚 ${escapeHtml(session.subject)}</strong>
+    <span>⏱️ ${session.duration} min · 📅 ${escapeHtml(session.date)}</span>
     `;
     recentSessionsList.appendChild(card);
   });
@@ -148,10 +183,10 @@ function updateDashboardHomework() {
   });
   const upcomingTask = incompleteHomework
     .filter(function(task) {
-      return task.date >= todayString;
+      return textValue(task.date) >= todayString;
     })
     .sort(function(a, b) {
-      return a.date.localeCompare(b.date);
+      return textValue(a.date).localeCompare(textValue(b.date));
     })[0];
 
   nextHomeworkDue.textContent = upcomingTask
@@ -173,10 +208,10 @@ function updateDashboardHomework() {
 
     const title = document.createElement("strong");
     title.textContent = 
-      `${task.completed ? "✅" : "⏳"} ${task.title}`;
+       `${task.completed ? "✅" : "⏳"} ${textValue(task.title)}`;
 
     const due = document.createElement("span");
-    due.textContent = `📅 ${task.date}`;
+     due.textContent = `📅 ${textValue(task.date)}`;
 
     item.append(title, due);
     dashboardHomeworkList.appendChild(item);
@@ -483,11 +518,16 @@ let totalMinutes = 0;
 progressFill.style.width = "0%";
 let totalStudyTime = 0;
 let totalSessions = 0;
-let sessions = [] 
-const savedSessions = localStorage.getItem("sessions");
-if (savedSessions) {
-  sessions = JSON.parse(savedSessions);
-}
+let sessions = readStoredArray("sessions").map(function(session, index) {
+  return {
+    ...session,
+    id: session.id ?? `${Date.now()}-${index}`,
+    subject: textValue(session.subject),
+    duration: Number(session.duration) || 0,
+    date: textValue(session.date),
+    notes: textValue(session.notes)
+  };
+});
 
 addSessionButton.addEventListener("click", function () {
   sessionForm.style.display ="block";
@@ -496,11 +536,11 @@ cancelSessionButton.addEventListener("click", function () {
   sessionForm.style.display = "none";
 });
 saveSessionButton.addEventListener("click", function () {
-  const subject = document.querySelector("#subject").value;
+  const subject = document.querySelector("#subject").value.trim();
   const durationInput = document.querySelector("#duration").value;
   const duration = Number(durationInput);
   const date = document.querySelector("#date").value;
-  const notes = document.querySelector("#notes").value;
+  const notes = document.querySelector("#notes").value.trim();
 
   if (subject === "" || durationInput === "" || date === "") {
     formMessage.textContent = "Please fill out all fields.";
@@ -515,10 +555,10 @@ saveSessionButton.addEventListener("click", function () {
   const sessionCard = document.createElement("div");
   sessionCard.classList.add("session-card");
   sessionCard.innerHTML = `
-    <h3>📚${subject}</h3>
+    <h3>📚${escapeHtml(subject)}</h3>
     <p>⏱️Duration: ${duration}</p>
-    <p>📅Date: ${date}</p>
-    <p>📝Notes: ${notes}</p>
+    <p>📅Date: ${escapeHtml(date)}</p>
+    <p>📝Notes: ${escapeHtml(notes)}</p>
     <button class="edit-button">✏️ Edit</button>
     <button class="delete-button">🗑️ Delete</button>
     `;
@@ -592,6 +632,11 @@ saveSessionButton.addEventListener("click", function () {
     editingSessionId = null;
     editingCard = null;
     editingOldDuration = 0;
+    displaySessions(
+      searchInput.value.toLowerCase(),
+      subjectFilter.value,
+      sortSessions.value
+    );
   }
 
   localStorage.setItem("sessions", JSON.stringify(sessions));
@@ -609,7 +654,7 @@ function sessionMatchesSubjectFilter(subject, selectedSubject) {
     return true;
   }
 
-  const normalizedSubject = subject.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  const normalizedSubject = textValue(subject).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
   const subjectCategories = {
     math: ["math", "algebra", "geometry", "calculus", "trigonometry", "statistics"],
     science: ["science", "biology", "chemistry", "physics", "earth science", "environmental"],
@@ -628,12 +673,12 @@ function displaySessions(searchText = "", selectedSubject = "all", sortOption = 
   let sortedSessions = [...sessions];
   if (sortOption === "newest") {
     sortedSessions.sort(function(a, b) {
-      return new Date(b.date) - new Date(a.date);
+      return textValue(b.date).localeCompare(textValue(a.date));
     });
   }
   if (sortOption === "oldest") {
     sortedSessions.sort(function(a, b) {
-    return new Date(a.date) - new Date(b.date);
+    return textValue(a.date).localeCompare(textValue(b.date));
     });
   }
   if (sortOption === "longest") {
@@ -657,8 +702,8 @@ function displaySessions(searchText = "", selectedSubject = "all", sortOption = 
 
   sortedSessions.forEach(function(session) {
     const matches =
-      session.subject.toLowerCase().includes(searchText) ||
-      session.notes.toLowerCase().includes(searchText);
+      textValue(session.subject).toLowerCase().includes(searchText) ||
+      textValue(session.notes).toLowerCase().includes(searchText);
     if (!matches) {
       return;
     }
@@ -673,10 +718,10 @@ function displaySessions(searchText = "", selectedSubject = "all", sortOption = 
     sessionCard.classList.add("session-card");
 
     sessionCard.innerHTML = `
-      <h3>📚 ${session.subject}</h3>
+      <h3>📚 ${escapeHtml(session.subject)}</h3>
       <p>⏱️ Duration: ${session.duration} minutes</p>
-      <p>📅 Date: ${session.date}</p>
-      <p>📝 Notes: ${session.notes}</p>
+      <p>📅 Date: ${escapeHtml(session.date)}</p>
+      <p>📝 Notes: ${escapeHtml(session.notes)}</p>
       <button class="edit-button">Edit</button>
       <button class="delete-button">Delete</button>
     `;
@@ -1383,7 +1428,16 @@ const homeworkList = document.querySelector("#homework-list");
 const homeworkProgressText = document.querySelector("#homework-progress-text");
 const homeworkProgressFill = document.querySelector("#homework-progress-fill");
 
-let homework = JSON.parse(localStorage.getItem("homework")) || [];
+let homework = readStoredArray("homework").map(function(task) {
+  return {
+    ...task,
+    title: textValue(task.title),
+    subject: textValue(task.subject),
+    date: textValue(task.date),
+    notes: textValue(task.notes),
+    completed: Boolean(task.completed)
+  };
+});
 
 // Give any old homework items an id (just like sessions have)
 homework.forEach(function(task, index) {
@@ -1430,21 +1484,21 @@ function displayHomework(searchText = "", filterOption = "all", sortOption = "so
   let sortedHomework = [...homework];
   if (sortOption === "soonest") {
     sortedHomework.sort(function(a, b) {
-      return new Date(a.date) - new Date(b.date);
+      return textValue(a.date).localeCompare(textValue(b.date));
     });
   }
   if (sortOption === "latest") {
     sortedHomework.sort(function(a, b) {
-      return new Date(b.date) - new Date(a.date);
+      return textValue(b.date).localeCompare(textValue(a.date));
     });
   }
 
   sortedHomework.forEach(function(task) {
     // Search by title, subject, or notes
     const matches =
-      task.title.toLowerCase().includes(searchText) ||
-      task.subject.toLowerCase().includes(searchText) ||
-      task.notes.toLowerCase().includes(searchText);
+      textValue(task.title).toLowerCase().includes(searchText) ||
+      textValue(task.subject).toLowerCase().includes(searchText) ||
+      textValue(task.notes).toLowerCase().includes(searchText);
     if (!matches) {
       return;
     }
@@ -1475,11 +1529,11 @@ function displayHomework(searchText = "", filterOption = "all", sortOption = "so
     });
 
     const title = document.createElement("h3");
-    title.textContent = task.title;
+    title.textContent = textValue(task.title);
 
     const subject = document.createElement("span");
     subject.classList.add("homework-subject");
-    subject.textContent = `📚 ${task.subject}`;
+    subject.textContent = `📚 ${textValue(task.subject)}`;
 
     topRow.append(checkbox, title, subject);
 
@@ -1488,10 +1542,10 @@ function displayHomework(searchText = "", filterOption = "all", sortOption = "so
     details.classList.add("homework-details");
 
     const dueDate = document.createElement("p");
-    dueDate.textContent = `📅 Due: ${task.date}`;
+    dueDate.textContent = `📅 Due: ${textValue(task.date)}`;
 
     const notes = document.createElement("p");
-    notes.textContent = `📝 ${task.notes}`;
+    notes.textContent = `📝 ${textValue(task.notes)}`;
 
     details.append(dueDate, notes);
 
@@ -1507,11 +1561,11 @@ function displayHomework(searchText = "", filterOption = "all", sortOption = "so
     editButton.textContent = "✏️ Edit";
     editButton.addEventListener("click", function() {
       editingHomeworkId = task.id;
-      homeworkTitle.value = task.title;
-      homeworkSubject.value = task.subject;
-      homeworkDate.value = task.date;
+      homeworkTitle.value = textValue(task.title);
+      homeworkSubject.value = textValue(task.subject);
+      homeworkDate.value = textValue(task.date);
       updateHomeworkDatePlaceholder();
-      homeworkNotes.value = task.notes;
+      homeworkNotes.value = textValue(task.notes);
       homeworkForm.style.display = "flex";
     });
 
@@ -1574,24 +1628,34 @@ function updateHomeworkProgress() {
 
 // Save Homework (new or edited)
 saveHomeworkButton.addEventListener("click", function() {
+  const title = homeworkTitle.value.trim();
+  const subject = homeworkSubject.value.trim();
+  const date = homeworkDate.value;
+  const notes = homeworkNotes.value.trim();
+
+  if (!title || !subject || !date) {
+    alert("Please enter an assignment title, subject, and due date.");
+    return;
+  }
+
   if (editingHomeworkId !== null) {
     // We are editing an existing homework
     homework.forEach(function(task) {
       if (task.id === editingHomeworkId) {
-        task.title = homeworkTitle.value;
-        task.subject = homeworkSubject.value;
-        task.date = homeworkDate.value;
-        task.notes = homeworkNotes.value;
+        task.title = title;
+        task.subject = subject;
+        task.date = date;
+        task.notes = notes;
       }
     });
     editingHomeworkId = null;
   } else {
     const newHomework = {
       id: Date.now(),
-      title: homeworkTitle.value, 
-      subject: homeworkSubject.value,
-      date: homeworkDate.value,
-      notes: homeworkNotes.value,
+      title,
+      subject,
+      date,
+      notes,
       completed: false
     };
     homework.push(newHomework);
