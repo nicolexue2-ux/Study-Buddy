@@ -75,6 +75,10 @@ function emptyStateMarkup(icon, title, message, compact = false) {
   `;
 }
 
+function formatStudyHours(minutes) {
+  return `${(Number(minutes) / 60).toFixed(1)} Hours`;
+}
+
 function updateRecentSessions() {
   const recentSessionsList = 
     document.querySelector("#recent-sessions-list");
@@ -524,7 +528,7 @@ saveSessionButton.addEventListener("click", function () {
     totalMinutes -= duration;
     totalStudyTime -= duration;
     sessionCount.textContent = `${totalSessions} Sessions`;
-    totalTimeDisplay.textContent = `${totalStudyTime / 60} Hours`;
+    totalTimeDisplay.textContent = formatStudyHours(totalStudyTime);
     sessions = sessions.filter(function(s) {
       return s.id !== newSession.id;
     });
@@ -704,8 +708,7 @@ function updateDashboard() {
     totalStudyTime += Number(session.duration);
   });
   sessionCount.textContent = `${totalSessions} Sessions`;
-  totalTimeDisplay.textContent = 
-    `${totalStudyTime / 60} Hours`;
+  totalTimeDisplay.textContent = formatStudyHours(totalStudyTime);
 
   totalMinutes = totalStudyTime;
   updateProgressBar();
