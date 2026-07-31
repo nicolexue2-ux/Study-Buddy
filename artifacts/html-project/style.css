@@ -727,7 +727,7 @@ body.dark-mode .profile-icon {
   background-color: var(--surface-color);
 }
 .session-form textarea, .homework-form textarea { height: 100px; resize: vertical; }
-.session-form label {
+.session-form label, .homework-date-label {
   display: block;
   margin-bottom: 6px;
   font-size: 14px;
