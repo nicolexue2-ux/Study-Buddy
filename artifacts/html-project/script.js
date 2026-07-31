@@ -543,12 +543,15 @@ saveSessionButton.addEventListener("click", function () {
   });
 
   if (editingSessionId === null) {
-    sessionList.innerHTML = "";
     sessions.push(newSession);
-    sessionList.appendChild(sessionCard);
     totalSessions++;
     totalStudyTime += duration;
     totalMinutes += duration;
+    displaySessions(
+      searchInput.value.toLowerCase(),
+      subjectFilter.value,
+      sortSessions.value
+    );
   } else {
     totalMinutes = totalMinutes - editingOldDuration + duration;
     totalStudyTime = totalStudyTime - editingOldDuration + duration;
