@@ -1255,6 +1255,12 @@ body.dark-mode .stat-icon.bg-emerald {
   margin-top: 20px;
   padding: 15px 0;
 }
+.weekly-chart-heading {
+  margin: 4px 0 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+}
 
 .chart-bar {
   display: flex;
@@ -1265,12 +1271,41 @@ body.dark-mode .stat-icon.bg-emerald {
 }
 
 .bar {
+  position: relative;
   width: 30px;
   height: 0;
-  background-color: #4A90E2;
+  background: linear-gradient(180deg, var(--primary-color), var(--primary-hover));
   border-radius: 8px 8px 0 0;
-  transition: height 0.4s ease;
+  transition: height 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease;
   min-height: 5px;
+  will-change: height;
+}
+.bar::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  z-index: 3;
+  min-width: max-content;
+  padding: 7px 9px;
+  border-radius: 9px;
+  background: var(--text-primary);
+  color: var(--surface-color);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 5px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.bar:hover {
+  filter: brightness(1.08);
+}
+.bar:hover::after,
+.bar:focus-visible::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
 }
 
 .chart-bar span {

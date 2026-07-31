@@ -533,14 +533,17 @@ saveSessionButton.addEventListener("click", function () {
     updateDashboard();
     renderCalendar();
     if (sessions.length === 0) {
-      sessionList.innerHTML = "<p>No Study Session yet.</p>";
+      sessionList.innerHTML = emptyStateMarkup(
+        "📝",
+        "No study sessions yet",
+        "Click “Add Session” to start your study log."
+      );
     }
     });
   });
 
   if (editingSessionId === null) {
-    const placeholder = sessionList.querySelector("p");
-    if (placeholder) placeholder.remove();
+    sessionList.innerHTML = "";
     sessions.push(newSession);
     sessionList.appendChild(sessionCard);
     totalSessions++;
@@ -837,12 +840,32 @@ function updateWeeklyChart() {
 
     const maxMinutes = Math.max(...totals, 1);
 
+    const dayNames = [
+      "Sunday",
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday"
+    ];
+
     totals.forEach(function(minutes, index) {
         const bar = document.querySelector("#bar" + index);
-
+        const formattedTime = minutes >= 60
+          ? `${(minutes / 60).toFixed(1)} hours`
+          : `${minutes} minutes`;
         const height = (minutes / maxMinutes) * 160;
 
         bar.style.height = height + "px";
+        bar.setAttribute(
+          "aria-label",
+          `${dayNames[index]}: ${formattedTime} studied`
+        );
+        bar.setAttribute(
+          "data-tooltip",
+          `${dayNames[index]} · ${formattedTime}`
+        );
     });
 }
 
