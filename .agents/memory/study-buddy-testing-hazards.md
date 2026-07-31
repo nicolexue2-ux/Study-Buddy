@@ -8,3 +8,4 @@ description: Recurring causes of false e2e test failures in this project
 
 **User edits can silently revert prior fixes.** The dark-mode localStorage key casing bug ("DarkMode" vs "darkMode") was fixed once and later reappeared after the user's own edits. When debugging, re-check previously fixed spots (localStorage key names, duplicate consts, unclosed HTML tags in Settings/profile markup) instead of assuming past fixes still hold.
 - Vite's production build warns about the intentional classic `<script src="script.js">`; the build still succeeds and the browser runs the script normally.
+- Static production builds need an explicit Vite asset emission for the root classic script; otherwise the rewrite serves `index.html` at `/script.js`, leaving the published UI visible but noninteractive.
