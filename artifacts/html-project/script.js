@@ -1299,17 +1299,6 @@ const roleInput = document.getElementById("role");
 const bioInput = document.getElementById("bio");
 const saveProfileButton = document.getElementById("save-profile");
 
-// Load Saved profile
-if (localStorage.getItem("username")) {
-  usernameInput.value = localStorage.getItem("username");
-}
-if (localStorage.getItem("role")) {
-  roleInput.value = localStorage.getItem("role");
-}
-if (localStorage.getItem("bio")) {
-   bioInput.value = localStorage.getItem("bio");
-}
-
 // UPDATE SIDEBAR PROFILE
 const sidebarName = document.getElementById("sidebar-name");
 const sidebarRole = document.getElementById("sidebar-role");
@@ -1334,6 +1323,9 @@ saveProfileButton.addEventListener("click", () => {
   sidebarName.textContent = name;
   sidebarRole.textContent = role;
   sidebarBio.textContent = bio;
+  usernameInput.value = "";
+  roleInput.value = "";
+  bioInput.value = "";
 });
 
 // TIMER SETTINGS
@@ -1342,17 +1334,15 @@ const defaultTimeInput = document.querySelector("#default-time");
 const breakTimeInput = document.querySelector("#break-time");
 const saveTimerSettings = document.querySelector("#save-timer-settings");
 
-if (localStorage.getItem("defaultTime")) {
-    defaultTimeInput.value = localStorage.getItem("defaultTime");
-}
-if (localStorage.getItem("breakTime")) {
-    breakTimeInput.value = localStorage.getItem("breakTime");
-}
-
 saveTimerSettings.addEventListener("click", function() {
     const newDefault = Number(defaultTimeInput.value);
+    const newBreak = Number(breakTimeInput.value);
     if (!newDefault || newDefault < 1 || newDefault > 600) {
-        alert("⚠️ Default study time must be between 1 and 600 minutes.");
+        alert("⚠️ Enter a study time between 1 and 600 minutes.");
+        return;
+    }
+    if (!newBreak || newBreak < 1 || newBreak > 120) {
+        alert("⚠️ Enter a break time between 1 and 120 minutes.");
         return;
     }
     localStorage.setItem("defaultTime", defaultTimeInput.value);

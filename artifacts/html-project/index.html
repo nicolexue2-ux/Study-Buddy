@@ -528,11 +528,11 @@
 
             <div>
               <label>Name</label>
-              <input type="text" value="Nicole" id="username">
+              <input type="text" id="username" placeholder="Enter your name">
               <label>Role</label>
-              <input type="text" value="Student" id="role">
+              <input type="text" id="role" placeholder="Enter your role">
               <label>Bio</label>
-              <input type="text" value="I love studying!" id="bio">
+              <input type="text" id="bio" placeholder="Write a short bio">
             </div>
           </div>
 
@@ -567,10 +567,20 @@
           <h3>⏱️ Timer Preferences</h3>
 
           <label>Default Study Time (minutes)</label>
-          <input type="number" value="50" id="default-time">
+          <input
+            type="number"
+            id="default-time"
+            min="1"
+            max="600"
+            placeholder="Study minutes (1–600)">
 
           <label>Default Break Time (minutes)</label>
-          <input type="number" value="10" id="break-time">
+          <input
+            type="number"
+            id="break-time"
+            min="1"
+            max="120"
+            placeholder="Break minutes (1–120)">
 
           <button class="start-button" id="save-timer-settings">
             Save Timer Settings
