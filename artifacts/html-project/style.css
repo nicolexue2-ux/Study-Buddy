@@ -1009,13 +1009,13 @@ body.dark-mode .profile-icon {
   gap: 20px;
 }
 .stats-overview-grid {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .stats-highlights-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .stats-charts-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: 1fr;
   align-items: stretch;
 }
 .stat-card {
@@ -1039,7 +1039,7 @@ body.dark-mode .profile-icon {
   letter-spacing: -1px;
 }
 .metric-card {
-  min-height: 132px;
+  min-height: 148px;
   flex-direction: row;
   align-items: center;
   justify-content: flex-start;
@@ -1049,10 +1049,25 @@ body.dark-mode .profile-icon {
 .highlight-card h3,
 .chart-card h3 {
   margin: 0 0 7px;
+  line-height: 1.25;
 }
 .metric-card p,
 .highlight-card p {
   margin: 0;
+}
+.metric-card,
+.highlight-card {
+  min-width: 0;
+}
+.metric-card > div:last-child,
+.highlight-card > div:last-child {
+  min-width: 0;
+}
+.metric-card h3,
+.highlight-card h3,
+.metric-card p,
+.highlight-card p {
+  overflow-wrap: anywhere;
 }
 .metric-icon,
 .highlight-icon {
@@ -1073,7 +1088,7 @@ body.dark-mode .metric-icon-blue { background: rgba(59, 130, 246, 0.2); }
 body.dark-mode .metric-icon-green { background: rgba(16, 185, 129, 0.2); }
 body.dark-mode .metric-icon-orange { background: rgba(249, 115, 22, 0.2); }
 .highlight-card {
-  min-height: 148px;
+  min-height: 156px;
   flex-direction: row;
   align-items: center;
   gap: 14px;
@@ -1091,7 +1106,7 @@ body.dark-mode .metric-icon-orange { background: rgba(249, 115, 22, 0.2); }
 }
 .chart-card {
   min-width: 0;
-  min-height: 320px;
+  min-height: 340px;
   justify-content: flex-start;
 }
 .chart-card-header {
@@ -1385,7 +1400,7 @@ body.dark-mode.theme-peach { --primary-color: #FB923C; --primary-hover: #FDBA74;
   .goal-card { grid-column: 1 / -1; }
   .stats-overview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stats-highlights-grid { grid-template-columns: 1fr 1fr; }
-  .stats-highlights-grid .favorite-card { grid-column: 1 / -1; }
+  .stats-highlights-grid .favorite-card { grid-column: auto; }
 }
 @media (max-width: 768px) {
   .sidebar { transform: translateX(-100%); }
