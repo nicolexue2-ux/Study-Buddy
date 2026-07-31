@@ -1358,6 +1358,7 @@ cancelHomeworkButton.addEventListener("click", function () {
 const homeworkTitle = document.querySelector("#homework-title");
 const homeworkSubject = document.querySelector("#homework-subject");
 const homeworkDate = document.querySelector("#homework-date");
+const homeworkDateField = document.querySelector(".homework-date-field");
 const homeworkNotes = document.querySelector("#homework-notes");
 const saveHomeworkButton = document.querySelector("#save-homework");
 const homeworkList = document.querySelector("#homework-list");
@@ -1376,6 +1377,14 @@ localStorage.setItem("homework", JSON.stringify(homework));
 renderCalendar();
 
 let editingHomeworkId = null;
+
+function updateHomeworkDatePlaceholder() {
+  homeworkDateField.classList.toggle("has-value", Boolean(homeworkDate.value));
+}
+
+homeworkDate.addEventListener("input", updateHomeworkDatePlaceholder);
+homeworkDate.addEventListener("change", updateHomeworkDatePlaceholder);
+updateHomeworkDatePlaceholder();
 
 const homeworkSearch = document.querySelector("#homework-search");
 const homeworkFilter = document.querySelector("#homework-filter");
@@ -1483,6 +1492,7 @@ function displayHomework(searchText = "", filterOption = "all", sortOption = "so
       homeworkTitle.value = task.title;
       homeworkSubject.value = task.subject;
       homeworkDate.value = task.date;
+      updateHomeworkDatePlaceholder();
       homeworkNotes.value = task.notes;
       homeworkForm.style.display = "flex";
     });
@@ -1580,6 +1590,7 @@ saveHomeworkButton.addEventListener("click", function() {
   homeworkTitle.value = "";
   homeworkSubject.value = "";
   homeworkDate.value = "";
+  updateHomeworkDatePlaceholder();
   homeworkNotes.value = "";
 
   document.querySelector("#homework-form").style.display = "none";

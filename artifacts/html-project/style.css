@@ -727,12 +727,29 @@ body.dark-mode .profile-icon {
   background-color: var(--surface-color);
 }
 .session-form textarea, .homework-form textarea { height: 100px; resize: vertical; }
-.session-form label, .homework-date-label {
+.session-form label {
   display: block;
   margin-bottom: 6px;
   font-size: 14px;
   font-weight: 600;
   color: var(--text-secondary);
+}
+.homework-date-field { position: relative; width: 100%; }
+.homework-date-field input { margin-bottom: 0; }
+.homework-date-label {
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  z-index: 1;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  font-size: 15px;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+.homework-date-field:focus-within .homework-date-label,
+.homework-date-field.has-value .homework-date-label {
+  opacity: 0;
 }
 #form-message { color: #ef4444; font-size: 14px; font-weight: 600; margin-bottom: 12px; }
 
