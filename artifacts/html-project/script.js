@@ -229,6 +229,7 @@ function setMode(mode) {
 let isBreak = false;
 let selectedMinutes = Number(localStorage.getItem("defaultTime")) || 50;
 let timeLeft = selectedMinutes * 60;
+let completedStudyMinutes = selectedMinutes;
 let timer;
 const timeOptions = document.querySelectorAll(".time-option[data-time]");
 timeOptions.forEach(function(button) {
@@ -379,6 +380,13 @@ startButton.addEventListener("click", function () {
         updateTimer();
       } else {
         completeMessage.textContent = "🎉 Session Complete! Take a break.";
+        completedStudyMinutes = selectedMinutes;
+        isBreak = true;
+        const breakTime = Number(localStorage.getItem("breakTime")) || 10;
+        selectedMinutes = breakTime;
+        timeLeft = breakTime * 60;
+        setMode("break");
+        updateTimer();
         sessionCompleteModal.classList.add("open");
       }
     }
@@ -393,7 +401,7 @@ modalYesButton.addEventListener("click", function () {
   sessionCompleteModal.classList.remove("open");
   document.querySelector('.nav-item[data-page="sessions"]').click();
   sessionForm.style.display = "block";
-  document.querySelector("#duration").value = selectedMinutes;
+  document.querySelector("#duration").value = completedStudyMinutes;
 });
 
 modalNoButton.addEventListener("click", function () {
