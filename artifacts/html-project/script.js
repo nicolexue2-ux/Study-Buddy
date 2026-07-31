@@ -604,6 +604,25 @@ saveSessionButton.addEventListener("click", function () {
   document.querySelector("#date").value = "";
   document.querySelector("#notes").value = "";
 });
+function sessionMatchesSubjectFilter(subject, selectedSubject) {
+  if (selectedSubject === "all") {
+    return true;
+  }
+
+  const normalizedSubject = subject.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  const subjectCategories = {
+    math: ["math", "algebra", "geometry", "calculus", "trigonometry", "statistics"],
+    science: ["science", "biology", "chemistry", "physics", "earth science", "environmental"],
+    history: ["history", "apush", "ap us", "world history", "us history", "civics", "government"],
+    english: ["english", "literature", "writing", "language arts", "ap lang", "ap lit"]
+  };
+
+  const categoryTerms = subjectCategories[selectedSubject] || [selectedSubject];
+  return categoryTerms.some(function(term) {
+    return normalizedSubject.includes(term);
+  });
+}
+
 function displaySessions(searchText = "", selectedSubject = "all", sortOption = "newest") {
   sessionList.innerHTML = "";
   let sortedSessions = [...sessions];
@@ -644,9 +663,10 @@ function displaySessions(searchText = "", selectedSubject = "all", sortOption = 
       return;
     }
 
-    const subjectMatches =
-      selectedSubject === "all" ||
-      session.subject.toLowerCase() === selectedSubject;
+    const subjectMatches = sessionMatchesSubjectFilter(
+      session.subject,
+      selectedSubject
+    );
     if (!subjectMatches) {
         return;
       }    const sessionCard = document.createElement("div");
