@@ -1581,10 +1581,32 @@ body.dark-mode .stat-icon.bg-emerald {
   }
   .sidebar {
     width: min(290px, 84vw);
+    height: 100dvh;
+    max-height: 100dvh;
+    padding: 24px 18px;
+    overflow: hidden;
     z-index: 30;
     transform: translateX(-105%);
     transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     box-shadow: 18px 0 40px rgba(30, 41, 59, 0.12);
+  }
+  .sidebar > h2 {
+    flex: 0 0 auto;
+    margin-bottom: 24px;
+  }
+  .sidebar .navigation {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+  .sidebar .nav-list {
+    padding-bottom: 12px;
+  }
+  .sidebar .profile-section {
+    flex: 0 0 auto;
+    margin-top: 12px;
+    padding-top: 16px;
   }
   .sidebar.mobile-open { transform: translateX(0); }
   .main-content {
