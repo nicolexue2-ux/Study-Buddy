@@ -1012,10 +1012,10 @@ body.dark-mode .profile-icon {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 .stats-highlights-grid {
-  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .stats-charts-grid {
-  grid-template-columns: 1.4fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: stretch;
 }
 .stat-card {
@@ -1073,10 +1073,13 @@ body.dark-mode .metric-icon-blue { background: rgba(59, 130, 246, 0.2); }
 body.dark-mode .metric-icon-green { background: rgba(16, 185, 129, 0.2); }
 body.dark-mode .metric-icon-orange { background: rgba(249, 115, 22, 0.2); }
 .highlight-card {
-  min-height: 132px;
+  min-height: 148px;
   flex-direction: row;
   align-items: center;
   gap: 14px;
+}
+.stats-highlights-grid .favorite-card {
+  grid-column: auto;
 }
 .highlight-card.favorite-card {
   justify-content: space-between;
@@ -1088,6 +1091,7 @@ body.dark-mode .metric-icon-orange { background: rgba(249, 115, 22, 0.2); }
 }
 .chart-card {
   min-width: 0;
+  min-height: 320px;
   justify-content: flex-start;
 }
 .chart-card-header {
