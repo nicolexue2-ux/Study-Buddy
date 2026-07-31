@@ -205,8 +205,7 @@ deleteNoBtn.addEventListener("click", function() {
 
 /* timer */
 const timerDisplay = document.querySelector(".timer-display");
-const startButton = document.querySelector(".start-button");
-const pauseButton = document.querySelector("#pause-button");
+const timerToggleButton = document.querySelector("#timer-toggle");
 const resetButton = document.querySelector("#reset-button");
 const breakButton = document.querySelector("#break-button");
 const completeMessage = document.querySelector(".complete-message")
@@ -231,6 +230,16 @@ let selectedMinutes = Number(localStorage.getItem("defaultTime")) || 50;
 let timeLeft = selectedMinutes * 60;
 let completedStudyMinutes = selectedMinutes;
 let timer;
+
+function updateTimerToggle() {
+  const isRunning = Boolean(timer);
+  timerToggleButton.textContent = isRunning ? "⏸ Pause" : "▶ Start";
+  timerToggleButton.setAttribute(
+    "aria-label",
+    isRunning ? "Pause timer" : "Start timer"
+  );
+}
+
 const timeOptions = document.querySelectorAll(".time-option[data-time]");
 timeOptions.forEach(function(button) {
   button.addEventListener("click", function() {
@@ -238,6 +247,7 @@ timeOptions.forEach(function(button) {
     selectedMinutes = minutes;
     clearInterval(timer);
     timer = null;
+    updateTimerToggle();
     isBreak = false;
     setMode("study");
     completeMessage.textContent = "";
@@ -261,6 +271,7 @@ setCustomTimeButton.addEventListener("click", function() {
   selectedMinutes = minutes;
   clearInterval(timer);
   timer = null;
+  updateTimerToggle();
   isBreak = false;
   setMode("study");
   timeLeft = selectedMinutes * 60;
@@ -278,6 +289,7 @@ const studyButton = document.querySelector("#study-button");
 studyButton.addEventListener("click", function() {
   clearInterval(timer);
   timer = null;
+  updateTimerToggle();
   isBreak = false;
   selectedMinutes = Number(localStorage.getItem("defaultTime")) || 50;
   timeLeft = selectedMinutes * 60;
@@ -293,6 +305,7 @@ studyButton.addEventListener("click", function() {
 breakButton.addEventListener("click", function() {
   clearInterval(timer);
   timer = null;
+  updateTimerToggle();
   isBreak = true;
   const breakTime = Number(localStorage.getItem("breakTime")) || 10;
   selectedMinutes = breakTime;
@@ -317,6 +330,7 @@ function setBreakLength(minutes) {
   if (isBreak) {
     clearInterval(timer);
     timer = null;
+    updateTimerToggle();
     selectedMinutes = minutes;
     timeLeft = minutes * 60;
     updateTimer();
@@ -357,8 +371,11 @@ breakOptions.forEach(function(button) {
   }
 });
 
-startButton.addEventListener("click", function () {
+timerToggleButton.addEventListener("click", function () {
   if (timer) {
+    clearInterval(timer);
+    timer = null;
+    updateTimerToggle();
     return;
   }
   timer = setInterval(function() {
@@ -368,6 +385,7 @@ startButton.addEventListener("click", function () {
     } else {
       clearInterval(timer);
       timer = null; 
+      updateTimerToggle();
 
       if (isBreak) {
         completeMessage.textContent = 
@@ -391,6 +409,7 @@ startButton.addEventListener("click", function () {
       }
     }
   }, 1000);
+  updateTimerToggle();
 });
 
 const sessionCompleteModal = document.querySelector("#session-complete-modal");
@@ -408,14 +427,10 @@ modalNoButton.addEventListener("click", function () {
   sessionCompleteModal.classList.remove("open");
 });
 
-pauseButton.addEventListener("click", function () {
-  clearInterval(timer);
-  timer = null;
-});
-
 resetButton.addEventListener("click", function () {
   clearInterval(timer);
   timer = null;
+  updateTimerToggle();
   timeLeft = selectedMinutes * 60;
   updateTimer();
 });
