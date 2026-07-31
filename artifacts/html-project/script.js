@@ -1107,19 +1107,43 @@ function renderCalendar() {
             dayBox.classList.add("today");
         }
 
-        // Highlight days that have study sessions
+        // Highlight days based on study sessions and homework due dates
         const sessionCount = sessions.filter(function(session) {
             return session.date === dateString;
         }).length;
-        if (sessionCount > 0) {
+        const homeworkCount = homework.filter(function(task) {
+            return task.date === dateString;
+        }).length;
+        const hasSessions = sessionCount > 0;
+        const hasHomework = homeworkCount > 0;
+
+        if (hasSessions || hasHomework) {
+            dayBox.classList.add("has-event");
+        }
+        if (hasSessions) {
             dayBox.classList.add("has-session");
-            dayBox.classList.add(
-              sessionCount === 1 ? "study-level-one" : "study-level-several"
-            );
+        }
+        if (hasSessions && hasHomework) {
+            dayBox.classList.add("has-session-and-homework");
+        } else if (hasSessions) {
+            dayBox.classList.add("has-session-only");
+        } else if (hasHomework) {
+            dayBox.classList.add("has-homework-only");
         }
         const countLabel = document.createElement("span");
         countLabel.classList.add("calendar-session-count");
-        countLabel.textContent = `${sessionCount} ${sessionCount === 1 ? "session" : "sessions"}`;
+        const eventLabels = [];
+        if (hasSessions) {
+            eventLabels.push(`${sessionCount} ${sessionCount === 1 ? "session" : "sessions"}`);
+        }
+        if (hasHomework) {
+            eventLabels.push(`${homeworkCount} homework`);
+        }
+        countLabel.textContent = eventLabels.length > 0 ? eventLabels.join(" · ") : "No events";
+        dayBox.setAttribute(
+          "aria-label",
+          `${dateString}: ${eventLabels.length > 0 ? eventLabels.join(" and ") : "No events"}`
+        );
         dayBox.appendChild(countLabel);
 
         // Show sessions when a day is clicked
@@ -1135,26 +1159,35 @@ function renderCalendar() {
     }
 }
 
-// Show study sessions for a clicked calendar day
+// Show study sessions and homework for a clicked calendar day
 const calendarSessions = document.querySelector("#calendar-sessions");
 function showSessionsForDate(dateString, day, month, year) {
     const daySessions = sessions.filter(function(session) {
         return session.date === dateString;
     });
+    const dayHomework = homework.filter(function(task) {
+        return task.date === dateString;
+    });
 
     calendarSessions.innerHTML = "";
 
-    if (daySessions.length === 0) {
+    if (daySessions.length === 0 && dayHomework.length === 0) {
         const emptyMessage = document.createElement("p");
-        emptyMessage.textContent = "No study sessions on this day.";
+        emptyMessage.textContent = "No study sessions or homework on this day.";
         calendarSessions.appendChild(emptyMessage);
         return;
     }
 
     const monthName = new Date(year, month, day).toLocaleString("default", { month: "long" });
     const heading = document.createElement("h3");
-    heading.textContent = `Study Sessions on ${monthName} ${day}, ${year}`;
+    heading.textContent = `Plans for ${monthName} ${day}, ${year}`;
     calendarSessions.appendChild(heading);
+
+    if (daySessions.length > 0) {
+      const sessionsHeading = document.createElement("h4");
+      sessionsHeading.textContent = "Study Sessions";
+      calendarSessions.appendChild(sessionsHeading);
+    }
 
     daySessions.forEach(function(session) {
         const card = document.createElement("div");
@@ -1174,6 +1207,32 @@ function showSessionsForDate(dateString, day, month, year) {
         card.appendChild(notes);
         calendarSessions.appendChild(card);
     });
+
+    if (dayHomework.length > 0) {
+      const homeworkHeading = document.createElement("h4");
+      homeworkHeading.textContent = "Homework";
+      calendarSessions.appendChild(homeworkHeading);
+    }
+
+    dayHomework.forEach(function(task) {
+        const card = document.createElement("div");
+        card.classList.add("session-card", "calendar-homework-card");
+
+        const title = document.createElement("h3");
+        title.textContent = `📋 ${task.title}`;
+
+        const subject = document.createElement("p");
+        subject.textContent = `📚 Subject: ${task.subject}`;
+
+        const status = document.createElement("p");
+        status.textContent = task.completed ? "✅ Completed" : "📝 To do";
+
+        const notes = document.createElement("p");
+        notes.textContent = `📝 Notes: ${task.notes}`;
+
+        card.append(title, subject, status, notes);
+        calendarSessions.appendChild(card);
+    });
 }
 // Calendar navigation arros
 previousMonth.addEventListener("click", function () {
@@ -1185,8 +1244,6 @@ nextMonth.addEventListener("click", function () {
     currentDate.setMonth(currentDate.getMonth() + 1);
     renderCalendar();
 });
-
-renderCalendar();
 
 // DARK MODE
 const darkModeToggle = document.querySelector("#dark-mode-toggle");
@@ -1316,6 +1373,7 @@ homework.forEach(function(task, index) {
   }
 });
 localStorage.setItem("homework", JSON.stringify(homework));
+renderCalendar();
 
 let editingHomeworkId = null;
 
@@ -1517,6 +1575,7 @@ saveHomeworkButton.addEventListener("click", function() {
 
   refreshHomework();
   updateDashboardHomework();
+  renderCalendar();
 
   homeworkTitle.value = "";
   homeworkSubject.value = "";
@@ -1537,6 +1596,7 @@ function deleteHomework(id) {
   );
   refreshHomework();
   updateDashboardHomework();
+  renderCalendar();
 }
 
 function completeHomework(id) {
@@ -1551,6 +1611,7 @@ function completeHomework(id) {
   ); 
   refreshHomework();
   updateDashboardHomework();
+  renderCalendar();
 }
 
 // Re-display homework using the current search / filter / sort choices

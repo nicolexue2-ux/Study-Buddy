@@ -1050,14 +1050,21 @@ body.dark-mode .profile-icon {
   line-height: 1;
 }
 .calendar-day.has-session { color: var(--primary-color); }
-.calendar-day.study-level-one {
+.calendar-day.has-session-only {
   background-color: color-mix(in srgb, var(--primary-color) 10%, var(--surface-color));
 }
-.calendar-day.study-level-several {
-  background-color: color-mix(in srgb, var(--primary-color) 22%, var(--surface-color));
+.calendar-day.has-homework-only {
+  color: #c2410c;
+  background-color: color-mix(in srgb, #f97316 14%, var(--surface-color));
 }
-.calendar-day.has-session .calendar-session-count { color: var(--primary-color); }
-.calendar-day.has-session::after {
+.calendar-day.has-session-and-homework {
+  color: #0f766e;
+  background-color: color-mix(in srgb, #14b8a6 16%, var(--surface-color));
+}
+.calendar-day.has-session-only .calendar-session-count { color: var(--primary-color); }
+.calendar-day.has-homework-only .calendar-session-count { color: #c2410c; }
+.calendar-day.has-session-and-homework .calendar-session-count { color: #0f766e; }
+.calendar-day.has-event::after {
   content: "";
   position: absolute;
   bottom: 10px; left: 50%;
@@ -1066,9 +1073,13 @@ body.dark-mode .profile-icon {
   border-radius: 50%;
   background-color: var(--primary-color);
 }
+.calendar-day.has-homework-only::after { background-color: #f97316; }
+.calendar-day.has-session-and-homework::after { background-color: #14b8a6; }
 .calendar-day.today { background-color: var(--primary-color); color: white; box-shadow: var(--shadow-sm); }
-.calendar-day.today.has-session::after { background-color: white; }
+.calendar-day.today.has-event::after { background-color: white; }
 .calendar-day.today .calendar-session-count { color: white; }
+.calendar-day.today.has-homework-only { background-color: #f97316; }
+.calendar-day.today.has-session-and-homework { background-color: #14b8a6; }
 .calendar-day.selected { outline: 2px solid var(--primary-color); outline-offset: 2px; }
 .calendar-legend {
   display: flex;
@@ -1089,9 +1100,12 @@ body.dark-mode .profile-icon {
   border-radius: 50%;
   background: var(--border-color);
 }
-.legend-dot.one-session { background: var(--primary-color); opacity: 0.45; }
-.legend-dot.several-sessions { background: var(--primary-color); }
+.legend-dot.sessions-only { background: var(--primary-color); }
+.legend-dot.homework-only { background: #f97316; }
+.legend-dot.sessions-and-homework { background: #14b8a6; }
 .calendar-sessions h3 { margin-top: 0; margin-bottom: 10px; }
+.calendar-sessions h4 { margin: 16px 0 10px; color: var(--text-secondary); }
+.calendar-homework-card { border-left: 3px solid #f97316; }
 
 /* Settings */
 .settings-section { max-width: 800px; }
@@ -1460,7 +1474,7 @@ body.dark-mode .stat-icon.bg-emerald {
   .calendar-day { min-height: 56px; padding: 7px 2px; }
   .calendar-day-number { font-size: 14px; }
   .calendar-session-count { font-size: 8px; }
-  .calendar-day.has-session::after {
+   .calendar-day.has-event::after {
     bottom: 5px;
     width: 4px;
     height: 4px;
