@@ -5,3 +5,4 @@
 - [Study Buddy subjects](study-buddy-subjects.md) — use the user's own class list for study-session filters instead of broad subject categories.
 - [Study Buddy planner](study-buddy-planner.md) — study plans use subject, assignment/test, test date, and total hours with locally saved daily schedules.
 - [Study Buddy cloud sync](study-buddy-cloud-sync.md) — Clerk UI must be registered through clerkUICtor; authenticated progress uses browser cookies and one user-scoped record.
+- [Study Buddy onboarding](study-buddy-onboarding.md) — first-time users must save a name before the app shell unlocks; logout clears browser state but preserves cloud progress.
