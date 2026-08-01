@@ -46,10 +46,19 @@ body {
   background-color: var(--bg-color);
   color: var(--text-primary);
   line-height: 1.5;
-  overflow-x: hidden;
+  overflow-x: clip;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
-body.nav-open { overflow: hidden; }
+/* The mobile navigation uses its own overlay; keep the document scrollable
+   after the drawer closes or after auth transitions into the app. */
+body.nav-open {
+  overflow: hidden;
+  touch-action: none;
+}
+body:not(.nav-open) {
+  overflow-y: auto;
+  touch-action: auto;
+}
 
 .auth-gate {
   position: fixed;
@@ -57,13 +66,17 @@ body.nav-open { overflow: hidden; }
   z-index: 1000;
   display: grid;
   place-items: center;
+  overflow-y: auto;
   min-height: 100dvh;
-  padding: 24px;
+  padding: 32px 24px 48px;
   background:
     radial-gradient(circle at 15% 15%, rgba(231, 220, 255, 0.75), transparent 32%),
     linear-gradient(135deg, #f6f4ff 0%, #fafafa 55%, #f8f4ff 100%);
 }
-.auth-gate[hidden] { display: none; }
+.auth-gate[hidden] {
+  display: none !important;
+  pointer-events: none;
+}
 .auth-loading {
   display: grid;
   justify-items: center;

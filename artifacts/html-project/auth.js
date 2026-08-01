@@ -135,6 +135,8 @@ function installProgressSync() {
 }
 
 function showSignedInApp() {
+  document.body.classList.remove("nav-open");
+  document.documentElement.classList.remove("nav-open");
   document.body.classList.add("auth-ready");
   authGate.hidden = true;
 }
@@ -300,6 +302,8 @@ function mountAuthScreen(clerk) {
 }
 
 async function boot() {
+  document.body.classList.remove("nav-open");
+  document.documentElement.classList.remove("nav-open");
   if (!publishableKey) {
     setGateMessage("Sign in unavailable", "The authentication service is not configured yet.");
     return;

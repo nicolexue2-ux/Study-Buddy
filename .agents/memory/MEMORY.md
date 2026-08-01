@@ -6,3 +6,4 @@
 - [Study Buddy planner](study-buddy-planner.md) — study plans use subject, assignment/test, test date, and total hours with locally saved daily schedules.
 - [Study Buddy cloud sync](study-buddy-cloud-sync.md) — Clerk UI must be registered through clerkUICtor; authenticated progress uses browser cookies and one user-scoped record.
 - [Study Buddy onboarding](study-buddy-onboarding.md) — first-time users must save a name before the app shell unlocks; logout clears browser state but preserves cloud progress.
+- [Study Buddy scrolling](study-buddy-scrolling.md) — keep document scrolling available; only lock it while the mobile navigation drawer is actively open.

@@ -1341,12 +1341,15 @@ const mobileNavOverlay = document.querySelector("#mobile-nav-overlay");
 const profileSettingsButton = document.querySelector("#profile-settings-button");
 
 function setMobileNav(open) {
+  const isMobile = window.matchMedia("(max-width: 768px)").matches;
+  open = Boolean(open && isMobile);
   sidebar.classList.toggle("mobile-open", open);
   mobileNavOverlay.classList.toggle("open", open);
   mobileMenuToggle.classList.toggle("is-open", open);
   mobileMenuToggle.setAttribute("aria-expanded", String(open));
   mobileMenuToggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
   document.body.classList.toggle("nav-open", open);
+  document.documentElement.classList.toggle("nav-open", open);
 }
 
 mobileMenuToggle.addEventListener("click", function() {
