@@ -2263,10 +2263,9 @@ const plannerTestDate = document.querySelector("#planner-test-date");
 const plannerTotalHours = document.querySelector("#planner-total-hours");
 const plannerFormMessage = document.querySelector("#planner-form-message");
 const plannerOutput = document.querySelector("#planner-output");
-const plannerPlanTitle = document.querySelector("#planner-plan-title");
-const plannerSummary = document.querySelector("#planner-summary");
-const plannerTimeline = document.querySelector("#planner-timeline");
+const plannerPlansList = document.querySelector("#planner-plans-list");
 const clearStudyPlanButton = document.querySelector("#clear-study-plan");
+let plannerPlans = [];
 
 function getPlannerDateString(date) {
   return getLocalDateString(date);
@@ -2343,51 +2342,135 @@ function getPlannerFocus(index, totalDays) {
   return "Learn & build your notes";
 }
 
+function saveStudyPlans() {
+  localStorage.setItem("studyPlans", JSON.stringify(plannerPlans));
+  localStorage.removeItem("studyPlan");
+}
+
+function createPlannerPlanId() {
+  return `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+}
+
+function normalizePlannerPlan(plan) {
+  if (!plan || typeof plan !== "object" || !Array.isArray(plan.days) || plan.days.length === 0) {
+    return null;
+  }
+
+  return {
+    ...plan,
+    id: textValue(plan.id) || createPlannerPlanId(),
+    days: plan.days.map(function(day) {
+      return {
+        ...day,
+        completed: Boolean(day.completed)
+      };
+    })
+  };
+}
+
 function renderStudyPlan(plan) {
-  plannerOutput.hidden = false;
-  plannerPlanTitle.textContent = `${plan.subject}: ${plan.assignment}`;
-  plannerSummary.innerHTML = `
-    <div><strong>${plan.totalHours} hrs</strong><span>Total study time</span></div>
-    <div><strong>${plan.days.length}</strong><span>Study days</span></div>
-    <div><strong>${formatPlannerDate(plan.testDate, true)}</strong><span>Test date</span></div>
-  `;
-  plannerTimeline.innerHTML = "";
+  const planCard = document.createElement("article");
+  planCard.className = "planner-saved-plan";
+
+  const planHeader = document.createElement("div");
+  planHeader.className = "planner-saved-plan-header";
+
+  const planTitle = document.createElement("h3");
+  planTitle.textContent = `${textValue(plan.subject)}: ${textValue(plan.assignment)}`;
+  planHeader.appendChild(planTitle);
+  planCard.appendChild(planHeader);
+
+  const summary = document.createElement("div");
+  summary.className = "planner-summary";
+  [
+    [`${plan.totalHours} hrs`, "Total study time"],
+    [`${plan.days.length}`, "Study days"],
+    [formatPlannerDate(plan.testDate, true), "Test date"]
+  ].forEach(function(item) {
+    const summaryItem = document.createElement("div");
+    const value = document.createElement("strong");
+    const label = document.createElement("span");
+    value.textContent = item[0];
+    label.textContent = item[1];
+    summaryItem.append(value, label);
+    summary.appendChild(summaryItem);
+  });
+  planCard.appendChild(summary);
+
+  const timeline = document.createElement("div");
+  timeline.className = "planner-timeline";
 
   plan.days.forEach(function(day, index) {
     const dayCard = document.createElement("article");
     const hasStudyTime = day.hours > 0;
-    dayCard.className = `planner-day${hasStudyTime ? "" : " planner-rest-day"}`;
-    dayCard.innerHTML = `
-      <div class="planner-day-date">
-        <span>Day ${index + 1}</span>
-        <strong>${formatPlannerDate(day.date)}</strong>
-      </div>
-      <div class="planner-day-focus">
-        <strong>${hasStudyTime ? getPlannerFocus(index, plan.days.length) : "Rest day"}</strong>
-        <span>${hasStudyTime ? `Study ${day.hours} ${day.hours === 1 ? "hour" : "hours"}` : "Take a break or do a light review"}</span>
-      </div>
-      <div class="planner-day-hours">${hasStudyTime ? `${day.hours}h` : "—"}</div>
-    `;
-    plannerTimeline.appendChild(dayCard);
+    dayCard.className = `planner-day${hasStudyTime ? "" : " planner-rest-day"}${day.completed ? " planner-day-completed" : ""}`;
+
+    const dayCheckLabel = document.createElement("label");
+    dayCheckLabel.className = "planner-day-check";
+    const dayCheckbox = document.createElement("input");
+    dayCheckbox.type = "checkbox";
+    dayCheckbox.checked = day.completed;
+    dayCheckbox.setAttribute("aria-label", `Mark day ${index + 1} complete`);
+    const dayCheckText = document.createElement("span");
+    dayCheckText.textContent = "Done";
+    dayCheckLabel.append(dayCheckbox, dayCheckText);
+
+    const dateBlock = document.createElement("div");
+    dateBlock.className = "planner-day-date";
+    const dayNumber = document.createElement("span");
+    dayNumber.textContent = `Day ${index + 1}`;
+    const date = document.createElement("strong");
+    date.textContent = formatPlannerDate(day.date);
+    dateBlock.append(dayNumber, date);
+
+    const focusBlock = document.createElement("div");
+    focusBlock.className = "planner-day-focus";
+    const focus = document.createElement("strong");
+    focus.textContent = hasStudyTime ? getPlannerFocus(index, plan.days.length) : "Rest day";
+    const focusDescription = document.createElement("span");
+    focusDescription.textContent = hasStudyTime
+      ? `Study ${day.hours} ${day.hours === 1 ? "hour" : "hours"}`
+      : "Take a break or do a light review";
+    focusBlock.append(focus, focusDescription);
+
+    const hours = document.createElement("div");
+    hours.className = "planner-day-hours";
+    hours.textContent = hasStudyTime ? `${day.hours}h` : "—";
+
+    dayCheckbox.addEventListener("change", function() {
+      day.completed = dayCheckbox.checked;
+      dayCard.classList.toggle("planner-day-completed", day.completed);
+      saveStudyPlans();
+    });
+
+    dayCard.append(dayCheckLabel, dateBlock, focusBlock, hours);
+    timeline.appendChild(dayCard);
+  });
+
+  planCard.appendChild(timeline);
+  return planCard;
+}
+
+function renderStudyPlans() {
+  plannerOutput.hidden = plannerPlans.length === 0;
+  plannerPlansList.innerHTML = "";
+  plannerPlans.forEach(function(plan) {
+    plannerPlansList.appendChild(renderStudyPlan(plan));
   });
 }
 
-function loadSavedStudyPlan() {
+function loadSavedStudyPlans() {
   try {
-    const savedPlan = JSON.parse(localStorage.getItem("studyPlan") || "null");
-    if (
-      savedPlan &&
-      typeof savedPlan === "object" &&
-      Array.isArray(savedPlan.days) &&
-      savedPlan.days.length > 0
-    ) {
-      plannerSubject.value = textValue(savedPlan.subject);
-      plannerAssignment.value = textValue(savedPlan.assignment);
-      plannerTestDate.value = textValue(savedPlan.testDate);
-      plannerTotalHours.value = savedPlan.totalHours;
-      renderStudyPlan(savedPlan);
+    const savedPlans = JSON.parse(localStorage.getItem("studyPlans") || "null");
+    const legacyPlan = JSON.parse(localStorage.getItem("studyPlan") || "null");
+    const plansToLoad = Array.isArray(savedPlans) ? savedPlans : (legacyPlan ? [legacyPlan] : []);
+    plannerPlans = plansToLoad.map(normalizePlannerPlan).filter(Boolean);
+    if (plannerPlans.length > 0) {
+      saveStudyPlans();
+      renderStudyPlans();
     }
   } catch (error) {
+    localStorage.removeItem("studyPlans");
     localStorage.removeItem("studyPlan");
   }
 }
@@ -2421,32 +2504,40 @@ studyPlannerForm.addEventListener("submit", function(event) {
   const days = getPlannerDays(testDate);
   const allocations = allocatePlannerHours(totalHours, days.length);
   const plan = {
+    id: createPlannerPlanId(),
     subject,
     assignment,
     testDate,
     totalHours: Number(totalHours.toFixed(2)),
     days: days.map(function(date, index) {
-      return { date, hours: allocations[index] };
+      return { date, hours: allocations[index], completed: false };
     })
   };
 
-  localStorage.setItem("studyPlan", JSON.stringify(plan));
-  renderStudyPlan(plan);
+  plannerPlans.unshift(plan);
+  saveStudyPlans();
+  renderStudyPlans();
+  studyPlannerForm.reset();
+  plannerTestDate.min = plannerToday;
+  plannerFormMessage.textContent = "";
 });
 
 clearStudyPlanButton.addEventListener("click", function() {
+  plannerPlans = [];
+  plannerPlansList.innerHTML = "";
   localStorage.removeItem("studyPlan");
+  localStorage.removeItem("studyPlans");
   plannerOutput.hidden = true;
   studyPlannerForm.reset();
   plannerTestDate.min = plannerToday;
   plannerFormMessage.textContent = "";
 });
 
+loadSavedStudyPlans();
 refreshHomework();
 updateDashboardHomework();
 checkReminders();
 window.setInterval(checkReminders, 30000);
-loadSavedStudyPlan();
 
 /* Color Theme */
 const colorSwatches = document.querySelectorAll(".color-swatch");

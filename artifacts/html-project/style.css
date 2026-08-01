@@ -1187,6 +1187,23 @@ body.dark-mode .achievement-item.unlocked .achievement-icon {
   flex: 0 0 auto;
   width: auto;
 }
+.planner-plans-list {
+  display: grid;
+  gap: 24px;
+}
+.planner-saved-plan {
+  display: grid;
+  gap: 18px;
+  padding: 20px;
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
+  background: var(--surface-color);
+}
+.planner-saved-plan-header h3 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 18px;
+}
 .planner-summary {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1214,13 +1231,42 @@ body.dark-mode .achievement-item.unlocked .achievement-icon {
 }
 .planner-day {
   display: grid;
-  grid-template-columns: 140px minmax(0, 1fr) 64px;
+  grid-template-columns: auto 140px minmax(0, 1fr) 64px;
   align-items: center;
   gap: 18px;
   padding: 15px 16px;
   border: 1px solid var(--border-color);
   border-radius: 16px;
   background: var(--bg-color);
+}
+.planner-day-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.planner-day-check input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--primary-color);
+  cursor: pointer;
+}
+.planner-day-completed {
+  border-color: var(--primary-color);
+  background: var(--chip-bg);
+}
+.planner-day-completed .planner-day-date strong,
+.planner-day-completed .planner-day-focus strong {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+.planner-day-completed .planner-day-hours {
+  color: var(--text-muted);
 }
 .planner-day-date {
   display: grid;
@@ -2113,15 +2159,23 @@ body.dark-mode .stat-icon.bg-emerald {
     width: 100%;
   }
   .planner-day {
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: auto minmax(0, 1fr) auto;
     gap: 12px;
+  }
+  .planner-day-check {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .planner-day-date {
+    grid-column: 2;
+    grid-row: 1;
   }
   .planner-day-focus {
     grid-column: 1 / -1;
     grid-row: 2;
   }
   .planner-day-hours {
-    grid-column: 2;
+    grid-column: 3;
     grid-row: 1;
   }
   .homework-top { align-items: flex-start; flex-wrap: wrap; gap: 10px; }
