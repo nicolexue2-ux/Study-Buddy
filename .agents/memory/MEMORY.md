@@ -7,3 +7,4 @@
 - [Study Buddy cloud sync](study-buddy-cloud-sync.md) — Clerk UI must be registered through clerkUICtor; authenticated progress uses browser cookies and one user-scoped record.
 - [Study Buddy onboarding](study-buddy-onboarding.md) — first-time users must save a name before the app shell unlocks; logout clears browser state but preserves cloud progress.
 - [Study Buddy scrolling](study-buddy-scrolling.md) — keep document scrolling available; only lock it while the mobile navigation drawer is actively open.
+- [Study Buddy publishing](study-buddy-publishing.md) — a publish can fail after successful builds/image push; verify readiness before changing source code.
