@@ -1236,19 +1236,24 @@ body.dark-mode .achievement-item.unlocked .achievement-icon {
   display: flex;
   flex-direction: column;
   gap: var(--section-gap);
+  width: 100%;
+  max-width: 100%;
 }
 .planner-page-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
+  padding: 4px 2px;
 }
 .planner-page-header h2 {
   margin: 0 0 6px;
+  font-size: clamp(24px, 3vw, 32px);
 }
 .planner-page-header p:last-child {
   margin: 0;
   color: var(--text-secondary);
+  max-width: 620px;
 }
 .planner-header-icon {
   display: grid;
@@ -1257,14 +1262,18 @@ body.dark-mode .achievement-item.unlocked .achievement-icon {
   height: 72px;
   flex: 0 0 72px;
   border-radius: 24px;
-  background: var(--chip-bg);
+  background: linear-gradient(135deg, #fbcfe8, #e9d5ff);
+  box-shadow: var(--shadow-sm);
   font-size: 34px;
+}
+body.dark-mode .planner-header-icon {
+  background: linear-gradient(135deg, #831843, #581c87);
 }
 .planner-form-card h3,
 .planner-output-card h3 {
   margin: 0;
   color: var(--text-primary);
-  font-size: 20px;
+  font-size: 21px;
 }
 .planner-form-card,
 .planner-form,
@@ -1276,6 +1285,7 @@ body.dark-mode .achievement-item.unlocked .achievement-icon {
 }
 .planner-form-card {
   animation: none !important;
+  width: 100%;
 }
 #planner-subject {
   display: block;
@@ -1292,11 +1302,13 @@ body.dark-mode .achievement-item.unlocked .achievement-icon {
   margin: 8px 0 24px;
   color: var(--text-secondary);
   font-size: 14px;
+  max-width: 720px;
 }
 .planner-form {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
+  align-items: end;
 }
 .planner-field {
   display: grid;
@@ -1317,11 +1329,19 @@ body.dark-mode .achievement-item.unlocked .achievement-icon {
   background: var(--bg-color);
   color: var(--text-primary);
   font: inherit;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.planner-field input:focus,
+.planner-field textarea:focus {
+  border-color: var(--primary-color);
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(124, 92, 255, 0.12);
 }
 .planner-form .start-button {
   grid-column: 1 / -1;
   width: 100%;
   margin-top: 2px;
+  min-height: 48px;
 }
 .planner-form-message {
   grid-column: 1 / -1;
@@ -1333,6 +1353,9 @@ body.dark-mode .achievement-item.unlocked .achievement-icon {
 }
 .planner-output-card[hidden] {
   display: none;
+}
+.planner-output-card {
+  width: 100%;
 }
 .planner-output-header {
   display: flex;
@@ -1352,10 +1375,11 @@ body.dark-mode .achievement-item.unlocked .achievement-icon {
 .planner-saved-plan {
   display: grid;
   gap: 18px;
-  padding: 20px;
+  padding: clamp(16px, 2vw, 22px);
   border: 1px solid var(--border-color);
-  border-radius: 18px;
+  border-radius: var(--card-radius);
   background: var(--surface-color);
+  box-shadow: var(--shadow-sm);
 }
 .planner-saved-plan-header h3 {
   flex: 1;
@@ -1514,6 +1538,7 @@ body.dark-mode .achievement-item.unlocked .achievement-icon {
   color: var(--primary-color);
   font-size: 18px;
   font-weight: 800;
+  white-space: nowrap;
 }
 .planner-rest-day {
   opacity: 0.7;
@@ -1521,6 +1546,138 @@ body.dark-mode .achievement-item.unlocked .achievement-icon {
 }
 .planner-rest-day .planner-day-hours {
   color: var(--text-muted);
+}
+
+@media (min-width: 900px) {
+  .planner-form-card {
+    padding: 28px 30px;
+  }
+  .planner-output-card {
+    padding: 28px 30px;
+  }
+}
+
+@media (max-width: 600px) {
+  .planner-section.active {
+    gap: 20px;
+  }
+  .planner-page-header {
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .planner-page-header h2 {
+    font-size: 25px;
+  }
+  .planner-page-header p:last-child {
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .planner-header-icon {
+    width: 54px;
+    height: 54px;
+    flex-basis: 54px;
+    border-radius: 18px;
+    font-size: 26px;
+  }
+  .planner-form-card,
+  .planner-output-card {
+    padding: 20px 16px;
+    border-radius: 20px;
+  }
+  .planner-form-card h3,
+  .planner-output-card h3 {
+    font-size: 19px;
+  }
+  .planner-help {
+    margin-bottom: 20px;
+    font-size: 13px;
+  }
+  .planner-form {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .planner-field {
+    gap: 6px;
+  }
+  .planner-field input,
+  .planner-field textarea {
+    height: 46px;
+    padding: 0 13px;
+    font-size: 14px;
+  }
+  .planner-form .start-button {
+    grid-column: 1;
+    margin-top: 2px;
+  }
+  .planner-output-header {
+    margin-bottom: 16px;
+  }
+  .planner-plans-list {
+    gap: 16px;
+  }
+  .planner-saved-plan {
+    gap: 14px;
+    padding: 15px;
+    border-radius: 18px;
+  }
+  .planner-saved-plan-header {
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .planner-saved-plan-header h3 {
+    font-size: 16px;
+    line-height: 1.35;
+  }
+  .planner-clear-plan {
+    padding: 8px 10px;
+  }
+  .planner-summary {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+    margin-bottom: 16px;
+  }
+  .planner-summary > div {
+    min-width: 0;
+    padding: 10px 8px;
+  }
+  .planner-summary strong {
+    font-size: 17px;
+  }
+  .planner-summary span {
+    font-size: 10px;
+    line-height: 1.25;
+  }
+  .planner-day {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 10px;
+    padding: 12px;
+  }
+  .planner-day-check {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .planner-day-date {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+  }
+  .planner-day-focus {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    padding-left: 28px;
+  }
+  .planner-day-hours {
+    grid-column: 3;
+    grid-row: 1;
+    font-size: 16px;
+  }
+  .planner-day-date strong,
+  .planner-day-focus strong {
+    font-size: 13px;
+  }
+  .planner-day-focus span {
+    font-size: 12px;
+  }
 }
 
 .homework-item.completed { border-left-color: var(--border-color); opacity: 0.6; }
@@ -2483,5 +2640,38 @@ body.dark-mode .stat-icon.bg-emerald {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* Keep the planner's compact phone layout after the shared mobile rules. */
+@media (max-width: 600px) {
+  .planner-section.active {
+    width: 100%;
+    gap: 20px;
+  }
+  .planner-summary {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .planner-summary > div {
+    min-width: 0;
+  }
+  .planner-day {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+  .planner-day-check {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .planner-day-date {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .planner-day-focus {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .planner-day-hours {
+    grid-column: 3;
+    grid-row: 1;
   }
 }
