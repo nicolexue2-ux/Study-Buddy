@@ -400,7 +400,8 @@
           <form id="study-planner-form" class="planner-form">
             <div class="planner-field">
               <label for="planner-subject">Subject</label>
-              <input type="text" id="planner-subject" list="subject-options" placeholder="e.g. AP Biology" required>
+              <input type="text" id="planner-subject" list="planner-subject-options" autocomplete="off" placeholder="e.g. AP Biology" required>
+              <datalist id="planner-subject-options"></datalist>
             </div>
             <div class="planner-field">
               <label for="planner-assignment">Assignment or test</label>
