@@ -51,6 +51,46 @@ body {
 }
 body.nav-open { overflow: hidden; }
 
+.auth-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(231, 220, 255, 0.75), transparent 32%),
+    linear-gradient(135deg, #f6f4ff 0%, #fafafa 55%, #f8f4ff 100%);
+}
+.auth-gate[hidden] { display: none; }
+.auth-loading {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  color: #1e293b;
+  text-align: center;
+}
+.auth-loading h1 { font-size: 32px; }
+.auth-loading p { color: #64748b; }
+.auth-brand-mark {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #e9d5ff, #ddd6fe);
+  box-shadow: 0 14px 30px rgba(124, 92, 255, 0.18);
+  font-size: 38px;
+}
+.clerk-auth-card {
+  width: min(440px, 100%);
+}
+.auth-sign-out-button {
+  width: 100%;
+  margin-top: 14px;
+}
+
 button, input, select, textarea {
   font-family: inherit;
   color: var(--text-primary);

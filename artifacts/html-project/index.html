@@ -8,6 +8,13 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
+    <div id="auth-gate" class="auth-gate" aria-live="polite">
+      <div class="auth-loading">
+        <div class="auth-brand-mark" aria-hidden="true">📖</div>
+        <h1>Study Buddy</h1>
+        <p>Loading your study space…</p>
+      </div>
+    </div>
     <button
       class="mobile-menu-toggle"
       id="mobile-menu-toggle"
@@ -595,6 +602,9 @@
           </div>
 
           <button class="start-button" id="save-profile">Save Profile</button>
+          <button class="secondary-button auth-sign-out-button" id="sign-out" type="button">
+            Sign Out
+          </button>
         </div>
         
         <div class="settings-card">
@@ -739,6 +749,6 @@
         </div>
       </div>
     </div>
-    <script src="script.js"></script>
+    <script type="module" src="auth.js"></script>
   </body>
 </html>
