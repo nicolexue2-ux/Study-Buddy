@@ -895,6 +895,135 @@ let sessions = readStoredArray("sessions").map(function(session, index) {
   };
 });
 
+function readStoredSubjects() {
+  try {
+    const savedSubjects = JSON.parse(localStorage.getItem("studySubjects") || "null");
+    if (Array.isArray(savedSubjects)) {
+      return savedSubjects
+        .filter(function(subject) {
+          return typeof subject === "string" && subject.trim();
+        })
+        .map(function(subject) {
+          return subject.trim();
+        });
+    }
+  } catch (error) {
+    console.warn("Could not read saved subjects; rebuilding the subject list.", error);
+  }
+
+  return [...new Set(
+    sessions
+      .map(function(session) {
+        return textValue(session.subject).trim();
+      })
+      .filter(Boolean)
+  )];
+}
+
+let subjects = readStoredSubjects();
+localStorage.setItem("studySubjects", JSON.stringify(subjects));
+const subjectInput = document.querySelector("#subject");
+const subjectOptions = document.querySelector("#subject-options");
+const newSubjectInput = document.querySelector("#new-subject");
+const addSubjectButton = document.querySelector("#add-subject");
+const subjectsList = document.querySelector("#subjects-list");
+const subjectsMessage = document.querySelector("#subjects-message");
+
+function normalizeSubject(subject) {
+  return textValue(subject).trim().toLocaleLowerCase();
+}
+
+function renderSubjectControls() {
+  subjectFilter.innerHTML = '<option value="all">All Subjects</option>';
+  subjectOptions.innerHTML = "";
+  subjectsList.innerHTML = "";
+
+  subjects
+    .slice()
+    .sort(function(a, b) {
+      return a.localeCompare(b);
+    })
+    .forEach(function(subject) {
+      const filterOption = document.createElement("option");
+      filterOption.value = subject;
+      filterOption.textContent = subject;
+      subjectFilter.appendChild(filterOption);
+
+      const datalistOption = document.createElement("option");
+      datalistOption.value = subject;
+      subjectOptions.appendChild(datalistOption);
+
+      const subjectItem = document.createElement("div");
+      subjectItem.className = "subject-list-item";
+      subjectItem.innerHTML = `
+        <span>${escapeHtml(subject)}</span>
+        <button type="button" class="remove-subject" aria-label="Remove ${escapeHtml(subject)}" data-subject="${escapeHtml(subject)}">Remove</button>
+      `;
+      subjectsList.appendChild(subjectItem);
+    });
+
+  if (subjects.length === 0) {
+    subjectsList.innerHTML = `
+      <div class="subjects-empty">
+        No subjects yet. Add your classes above to create your filter list.
+      </div>
+    `;
+  }
+}
+
+function saveSubjects() {
+  localStorage.setItem("studySubjects", JSON.stringify(subjects));
+  renderSubjectControls();
+}
+
+renderSubjectControls();
+
+addSubjectButton.addEventListener("click", function() {
+  const subject = newSubjectInput.value.trim();
+  if (!subject) {
+    subjectsMessage.textContent = "Enter a subject name first.";
+    return;
+  }
+  if (subjects.some(function(savedSubject) {
+    return normalizeSubject(savedSubject) === normalizeSubject(subject);
+  })) {
+    subjectsMessage.textContent = "That subject is already on your list.";
+    return;
+  }
+
+  subjects.push(subject);
+  saveSubjects();
+  newSubjectInput.value = "";
+  subjectsMessage.textContent = `${subject} was added to your subject list.`;
+});
+
+newSubjectInput.addEventListener("keydown", function(event) {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    addSubjectButton.click();
+  }
+});
+
+subjectsList.addEventListener("click", function(event) {
+  const removeButton = event.target.closest(".remove-subject");
+  if (!removeButton) return;
+
+  const subjectToRemove = removeButton.dataset.subject;
+  subjects = subjects.filter(function(subject) {
+    return normalizeSubject(subject) !== normalizeSubject(subjectToRemove);
+  });
+  if (normalizeSubject(subjectFilter.value) === normalizeSubject(subjectToRemove)) {
+    subjectFilter.value = "all";
+  }
+  saveSubjects();
+  subjectsMessage.textContent = `${subjectToRemove} was removed from your subject list.`;
+  displaySessions(
+    searchInput.value.toLowerCase(),
+    subjectFilter.value,
+    sortSessions.value
+  );
+});
+
 addSessionButton.addEventListener("click", function () {
   sessionForm.style.display ="block";
 });
@@ -1019,19 +1148,7 @@ function sessionMatchesSubjectFilter(subject, selectedSubject) {
   if (selectedSubject === "all") {
     return true;
   }
-
-  const normalizedSubject = textValue(subject).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
-  const subjectCategories = {
-    math: ["math", "algebra", "geometry", "calculus", "trigonometry", "statistics"],
-    science: ["science", "biology", "chemistry", "physics", "earth science", "environmental"],
-    history: ["history", "apush", "ap us", "world history", "us history", "civics", "government"],
-    english: ["english", "literature", "writing", "language arts", "ap lang", "ap lit"]
-  };
-
-  const categoryTerms = subjectCategories[selectedSubject] || [selectedSubject];
-  return categoryTerms.some(function(term) {
-    return normalizedSubject.includes(term);
-  });
+  return normalizeSubject(subject) === normalizeSubject(selectedSubject);
 }
 
 function displaySessions(searchText = "", selectedSubject = "all", sortOption = "newest") {

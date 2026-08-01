@@ -1515,6 +1515,57 @@ body.dark-mode .metric-icon-orange { background: rgba(249, 115, 22, 0.2); }
   font-size: 13px;
   font-weight: 600;
 }
+.subject-add-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.subject-add-row input {
+  margin-bottom: 0;
+}
+.subject-add-row .start-button {
+  flex: 0 0 auto;
+  width: auto;
+  white-space: nowrap;
+}
+.subjects-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+.subject-list-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 11px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  background: var(--bg-color);
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 600;
+}
+.remove-subject {
+  flex: 0 0 auto;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+}
+.remove-subject:hover {
+  color: #ef4444;
+}
+.subjects-empty {
+  padding: 14px;
+  border: 1px dashed var(--border-color);
+  border-radius: 14px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.45;
+}
 .profile-settings { display: flex; gap: 32px; align-items: center; margin-bottom: 24px;}
 .profile-icon.large { width: 88px; height: 88px; font-size: 40px; }
 /* Color theme palettes — each swaps the accent variables */

@@ -2,3 +2,4 @@
 - [Study Buddy design direction](study-buddy-design.md) — user chose "Soft & Airy" pastel style; all new UI must match it and keep script.js selectors intact.
 - [Study Buddy reminders](study-buddy-reminders.md) — reminders use browser notifications while the app is open; timer completion sound uses Web Audio.
 - [Study Buddy achievements](study-buddy-achievements.md) — show only earned rewards; newly unlocked cards pop in and persist.
+- [Study Buddy subjects](study-buddy-subjects.md) — use the user's own class list for study-session filters instead of broad subject categories.

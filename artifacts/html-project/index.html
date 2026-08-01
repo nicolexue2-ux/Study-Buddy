@@ -238,7 +238,8 @@
         </div>
         <div class="session-form" id="session-form">
           <p id="form-message"></p>
-          <input id="subject" type="text" placeholder="Subject" />
+          <input id="subject" type="text" list="subject-options" placeholder="Subject" />
+          <datalist id="subject-options"></datalist>
           <input id="duration" type="number" placeholder="Duration (minutes)" />
           <label for="date">Date</label>
           <input id="date" type="date" />
@@ -253,10 +254,6 @@
         <div class="filter-bar">
           <select id="subject-filter">
             <option value="all">All Subjects</option>
-            <option value="math">Math</option>
-            <option value="science">Science</option>
-            <option value="history">History</option>
-            <option value="english">English</option>
           </select>
           <select id="sort-sessions">
             <option value="newest">Newest First</option>
@@ -572,6 +569,23 @@
             <button class="color-swatch swatch-mint" data-theme="mint" title="Mint"></button>
             <button class="color-swatch swatch-peach" data-theme="peach" title="Peach"></button>
           </div>
+        </div>
+
+        <div class="settings-card subjects-settings-card">
+          <h3>📚 Subjects</h3>
+          <p class="settings-help">
+            Add your own classes to personalize the Study Sessions filter.
+          </p>
+          <div class="subject-add-row">
+            <input
+              type="text"
+              id="new-subject"
+              maxlength="60"
+              placeholder="e.g. AP Biology">
+            <button class="start-button" id="add-subject" type="button">Add Subject</button>
+          </div>
+          <p id="subjects-message" class="settings-message" role="status"></p>
+          <div id="subjects-list" class="subjects-list"></div>
         </div>
 
         <div class="settings-card">
