@@ -1204,6 +1204,52 @@ body.dark-mode .achievement-item.unlocked .achievement-icon {
   color: var(--text-primary);
   font-size: 18px;
 }
+.planner-plan-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.planner-plan-toggle:hover h3,
+.planner-plan-toggle:focus-visible h3 {
+  color: var(--primary-color);
+}
+.planner-plan-toggle:focus-visible {
+  outline: 3px solid rgba(124, 92, 255, 0.25);
+  outline-offset: 6px;
+  border-radius: 8px;
+}
+.planner-plan-toggle-icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  border-radius: 50%;
+  background: var(--chip-bg);
+  color: var(--primary-color);
+  font-size: 22px;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+.planner-plan-expanded .planner-plan-toggle-icon {
+  transform: rotate(180deg);
+}
+.planner-plan-details[hidden] {
+  display: none;
+}
+.planner-plan-details {
+  display: grid;
+  gap: 0;
+}
 .planner-summary {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

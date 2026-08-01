@@ -2368,17 +2368,39 @@ function normalizePlannerPlan(plan) {
   };
 }
 
-function renderStudyPlan(plan) {
+function renderStudyPlan(plan, isCompact = false) {
   const planCard = document.createElement("article");
   planCard.className = "planner-saved-plan";
 
   const planHeader = document.createElement("div");
   planHeader.className = "planner-saved-plan-header";
 
+  const titleText = `${textValue(plan.subject)}: ${textValue(plan.assignment)}`;
   const planTitle = document.createElement("h3");
-  planTitle.textContent = `${textValue(plan.subject)}: ${textValue(plan.assignment)}`;
-  planHeader.appendChild(planTitle);
+
+  if (isCompact) {
+    const toggleButton = document.createElement("button");
+    toggleButton.type = "button";
+    toggleButton.className = "planner-plan-toggle";
+    toggleButton.setAttribute("aria-expanded", "false");
+    toggleButton.setAttribute("aria-label", `Expand study plan for ${titleText}`);
+    planTitle.textContent = titleText;
+
+    const toggleIcon = document.createElement("span");
+    toggleIcon.className = "planner-plan-toggle-icon";
+    toggleIcon.setAttribute("aria-hidden", "true");
+    toggleIcon.textContent = "⌄";
+    toggleButton.append(planTitle, toggleIcon);
+    planHeader.appendChild(toggleButton);
+  } else {
+    planTitle.textContent = titleText;
+    planHeader.appendChild(planTitle);
+  }
   planCard.appendChild(planHeader);
+
+  const planDetails = document.createElement("div");
+  planDetails.className = "planner-plan-details";
+  planDetails.hidden = isCompact;
 
   const summary = document.createElement("div");
   summary.className = "planner-summary";
@@ -2395,7 +2417,7 @@ function renderStudyPlan(plan) {
     summaryItem.append(value, label);
     summary.appendChild(summaryItem);
   });
-  planCard.appendChild(summary);
+  planDetails.appendChild(summary);
 
   const timeline = document.createElement("div");
   timeline.className = "planner-timeline";
@@ -2447,15 +2469,29 @@ function renderStudyPlan(plan) {
     timeline.appendChild(dayCard);
   });
 
-  planCard.appendChild(timeline);
+  planDetails.appendChild(timeline);
+  planCard.appendChild(planDetails);
+
+  if (isCompact) {
+    const toggleButton = planHeader.querySelector(".planner-plan-toggle");
+    toggleButton.addEventListener("click", function() {
+      const expanded = !toggleButton.getAttribute("aria-expanded") || toggleButton.getAttribute("aria-expanded") === "false";
+      toggleButton.setAttribute("aria-expanded", String(expanded));
+      toggleButton.setAttribute("aria-label", `${expanded ? "Collapse" : "Expand"} study plan for ${titleText}`);
+      planDetails.hidden = !expanded;
+      planCard.classList.toggle("planner-plan-expanded", expanded);
+    });
+  }
+
   return planCard;
 }
 
 function renderStudyPlans() {
   plannerOutput.hidden = plannerPlans.length === 0;
   plannerPlansList.innerHTML = "";
+  const isCompact = plannerPlans.length > 1;
   plannerPlans.forEach(function(plan) {
-    plannerPlansList.appendChild(renderStudyPlan(plan));
+    plannerPlansList.appendChild(renderStudyPlan(plan, isCompact));
   });
 }
 
