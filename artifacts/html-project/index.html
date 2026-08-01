@@ -126,6 +126,17 @@
           </div>
         </div>
 
+        <div class="card achievements-card">
+          <div class="achievements-header">
+            <div>
+              <p class="stats-eyebrow">Keep going</p>
+              <h3>🏆 Achievements</h3>
+            </div>
+            <span id="achievement-count">0 / 5 unlocked</span>
+          </div>
+          <div id="achievements-list" class="achievements-list"></div>
+        </div>
+
         <div class="card homework-preview-card">
           <div class="homework-preview-header">
             <h3>📋 Homework Due</h3>
@@ -641,6 +652,8 @@
         </div>
       </section>
     </main>
+
+    <div id="achievement-message" class="achievement-message" role="status" aria-live="polite"></div>
 
     <div class="modal-overlay" id="session-complete-modal">
       <div class="modal-box">

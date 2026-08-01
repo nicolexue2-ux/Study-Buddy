@@ -28,6 +28,184 @@ const saveGoalBtn = document.querySelector("#save-goal-btn");
 const goalDisplay = document.querySelector("#goal-display");
 const goalMessage = document.querySelector("#goal-message");
 const streakCount = document.querySelector("#streak-count");
+const achievementsList = document.querySelector("#achievements-list");
+const achievementCount = document.querySelector("#achievement-count");
+
+const achievementDefinitions = [
+  {
+    id: "first-session",
+    icon: "🌱",
+    title: "First Step",
+    description: "Complete your first study session.",
+    progress: function() {
+      return sessions.length >= 1 ? "Unlocked" : "Log 1 session";
+    },
+    isEarned: function() {
+      return sessions.length >= 1;
+    }
+  },
+  {
+    id: "seven-day-streak",
+    icon: "🔥",
+    title: "On a Roll",
+    description: "Study on seven consecutive days.",
+    progress: function() {
+      return `${Math.min(getLongestStudyStreak(), 7)} / 7 days`;
+    },
+    isEarned: function() {
+      return getLongestStudyStreak() >= 7;
+    }
+  },
+  {
+    id: "ten-hours",
+    icon: "⏱️",
+    title: "Deep Focus",
+    description: "Reach 10 total hours of study time.",
+    progress: function() {
+      return `${Math.min(Math.round(getTotalStudyMinutes()), 600)} / 600 min`;
+    },
+    isEarned: function() {
+      return getTotalStudyMinutes() >= 600;
+    }
+  },
+  {
+    id: "daily-goal",
+    icon: "🎯",
+    title: "Goal Getter",
+    description: "Reach your daily study goal.",
+    progress: function() {
+      const goal = Number(localStorage.getItem("studyGoal"));
+      if (!goal) return "Set a daily goal";
+      return `${Math.min(Math.round(getTodayStudyMinutes()), goal * 60)} / ${goal * 60} min`;
+    },
+    isEarned: function() {
+      const goal = Number(localStorage.getItem("studyGoal"));
+      return goal > 0 && getTodayStudyMinutes() >= goal * 60;
+    }
+  },
+  {
+    id: "one-hundred-sessions",
+    icon: "💯",
+    title: "Century Club",
+    description: "Complete 100 study sessions.",
+    progress: function() {
+      return `${Math.min(sessions.length, 100)} / 100 sessions`;
+    },
+    isEarned: function() {
+      return sessions.length >= 100;
+    }
+  }
+];
+
+function getTotalStudyMinutes() {
+  return sessions.reduce(function(total, session) {
+    return total + Number(session.duration || 0);
+  }, 0);
+}
+
+function getTodayStudyMinutes() {
+  const todayString = getTodayString();
+  return sessions
+    .filter(function(session) {
+      return session.date === todayString;
+    })
+    .reduce(function(total, session) {
+      return total + Number(session.duration || 0);
+    }, 0);
+}
+
+function getLongestStudyStreak() {
+  const dates = [...new Set(
+    sessions
+      .map(function(session) {
+        return session.date;
+      })
+      .filter(Boolean)
+  )].sort();
+
+  let longest = 0;
+  let current = 0;
+  let previousDate = null;
+  dates.forEach(function(dateString) {
+    const dateParts = dateString.split("-").map(Number);
+    const date = new Date(dateParts[0], dateParts[1] - 1, dateParts[2]);
+    if (previousDate) {
+      const daysBetween = Math.round(
+        (date - previousDate) / (24 * 60 * 60 * 1000)
+      );
+      current = daysBetween === 1 ? current + 1 : 1;
+    } else {
+      current = 1;
+    }
+    previousDate = date;
+    longest = Math.max(longest, current);
+  });
+  return longest;
+}
+
+function getSavedAchievements() {
+  try {
+    const saved = JSON.parse(localStorage.getItem("achievements") || "{}");
+    return saved && typeof saved === "object" ? saved : {};
+  } catch (error) {
+    return {};
+  }
+}
+
+function updateAchievements() {
+  if (!achievementsList || !achievementCount) return;
+
+  const savedAchievements = getSavedAchievements();
+  const newlyUnlocked = [];
+  achievementDefinitions.forEach(function(achievement) {
+    if (!savedAchievements[achievement.id] && achievement.isEarned()) {
+      savedAchievements[achievement.id] = {
+        unlockedAt: getTodayString()
+      };
+      newlyUnlocked.push(achievement);
+    }
+  });
+  localStorage.setItem("achievements", JSON.stringify(savedAchievements));
+
+  const unlockedCount = achievementDefinitions.filter(function(achievement) {
+    return Boolean(savedAchievements[achievement.id]);
+  }).length;
+  achievementCount.textContent = `${unlockedCount} / ${achievementDefinitions.length} unlocked`;
+  achievementsList.innerHTML = "";
+
+  achievementDefinitions.forEach(function(achievement) {
+    const isUnlocked = Boolean(savedAchievements[achievement.id]);
+    const card = document.createElement("article");
+    card.className = `achievement-item${isUnlocked ? " unlocked" : " locked"}`;
+    card.innerHTML = `
+      <div class="achievement-icon" aria-hidden="true">${achievement.icon}</div>
+      <div class="achievement-copy">
+        <strong>${achievement.title}</strong>
+        <span>${achievement.description}</span>
+        <small>${achievement.progress()}</small>
+      </div>
+      <span class="achievement-status" aria-label="${isUnlocked ? "Unlocked" : "Locked"}">
+        ${isUnlocked ? "✓" : "🔒"}
+      </span>
+    `;
+    achievementsList.appendChild(card);
+  });
+
+  newlyUnlocked.forEach(function(achievement) {
+    showAchievementMessage(`🏆 Achievement unlocked: ${achievement.title}`);
+  });
+}
+
+function showAchievementMessage(message) {
+  const messageElement = document.querySelector("#achievement-message");
+  if (!messageElement) return;
+  messageElement.textContent = message;
+  messageElement.classList.add("visible");
+  window.clearTimeout(showAchievementMessage.timeout);
+  showAchievementMessage.timeout = window.setTimeout(function() {
+    messageElement.classList.remove("visible");
+  }, 5000);
+}
 
 setGoalBtn.addEventListener("click", () => {
   goalForm.classList.remove("hidden");
@@ -978,6 +1156,7 @@ function updateDashboard() {
   updateWeeklyChart();
   updateDashboardWeeklySummary();
   updateStreak();
+  updateAchievements();
   updateRecentSessions();
 }
 
