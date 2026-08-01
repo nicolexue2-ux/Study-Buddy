@@ -28,6 +28,7 @@
           <li class="nav-item" data-page="sessions">Study Sessions</li>
           <li class="nav-item" data-page="calendar">Calendar</li>
           <li class="nav-item" data-page="homework">Homework/To Do List</li>
+          <li class="nav-item" data-page="study-planner">📖 Study Planner</li>
           <li class="nav-item" data-page="statistics">Statistics</li>
           <li class="nav-item" data-page="settings">Settings</li>
         </ul>
@@ -377,6 +378,57 @@
           </div>
 
           <div id="homework-list"></div>
+        </div>
+      </section>
+
+      <!-- Study Planner -->
+      <section id="study-planner" class="planner-section page-section">
+        <div class="planner-page-header">
+          <div>
+            <p class="stats-eyebrow">Plan with purpose</p>
+            <h2>📖 Study Planner</h2>
+            <p>Build a focused study schedule for your next assignment or test.</p>
+          </div>
+          <div class="planner-header-icon" aria-hidden="true">🗓️</div>
+        </div>
+
+        <div class="card planner-form-card">
+          <h3>Create a study plan</h3>
+          <p class="planner-help">
+            Tell us what you are studying, when it is due, and how much time you want to spend.
+          </p>
+          <form id="study-planner-form" class="planner-form">
+            <div class="planner-field">
+              <label for="planner-subject">Subject</label>
+              <input type="text" id="planner-subject" list="subject-options" placeholder="e.g. AP Biology" required>
+            </div>
+            <div class="planner-field">
+              <label for="planner-assignment">Assignment or test</label>
+              <input type="text" id="planner-assignment" placeholder="e.g. Cell Biology Test" required>
+            </div>
+            <div class="planner-field">
+              <label for="planner-test-date">Test date</label>
+              <input type="date" id="planner-test-date" required>
+            </div>
+            <div class="planner-field">
+              <label for="planner-total-hours">Total study hours wanted</label>
+              <input type="number" id="planner-total-hours" min="0.25" max="500" step="0.25" placeholder="e.g. 8" required>
+            </div>
+            <p id="planner-form-message" class="planner-form-message" role="alert"></p>
+            <button class="start-button" type="submit">Generate Study Plan</button>
+          </form>
+        </div>
+
+        <div class="card planner-output-card" id="planner-output" hidden>
+          <div class="planner-output-header">
+            <div>
+              <p class="stats-eyebrow">Your personalized plan</p>
+              <h3 id="planner-plan-title"></h3>
+            </div>
+            <button class="secondary-button" id="clear-study-plan" type="button">Clear Plan</button>
+          </div>
+          <div class="planner-summary" id="planner-summary"></div>
+          <div class="planner-timeline" id="planner-timeline"></div>
         </div>
       </section>
 

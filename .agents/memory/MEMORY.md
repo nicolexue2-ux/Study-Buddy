@@ -3,3 +3,4 @@
 - [Study Buddy reminders](study-buddy-reminders.md) — reminders use browser notifications while the app is open; timer completion sound uses Web Audio.
 - [Study Buddy achievements](study-buddy-achievements.md) — show only earned rewards; newly unlocked cards pop in and persist.
 - [Study Buddy subjects](study-buddy-subjects.md) — use the user's own class list for study-session filters instead of broad subject categories.
+- [Study Buddy planner](study-buddy-planner.md) — study plans use subject, assignment/test, test date, and total hours with locally saved daily schedules.
