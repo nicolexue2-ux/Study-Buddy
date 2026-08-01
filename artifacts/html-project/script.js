@@ -2264,7 +2264,6 @@ const plannerTotalHours = document.querySelector("#planner-total-hours");
 const plannerFormMessage = document.querySelector("#planner-form-message");
 const plannerOutput = document.querySelector("#planner-output");
 const plannerPlansList = document.querySelector("#planner-plans-list");
-const clearStudyPlanButton = document.querySelector("#clear-study-plan");
 let plannerPlans = [];
 
 function getPlannerDateString(date) {
@@ -2377,6 +2376,18 @@ function renderStudyPlan(plan, isCompact = false) {
 
   const titleText = `${textValue(plan.subject)}: ${textValue(plan.assignment)}`;
   const planTitle = document.createElement("h3");
+  const clearPlanButton = document.createElement("button");
+  clearPlanButton.type = "button";
+  clearPlanButton.className = "secondary-button planner-clear-plan";
+  clearPlanButton.textContent = "Clear Plan";
+  clearPlanButton.setAttribute("aria-label", `Clear study plan for ${titleText}`);
+  clearPlanButton.addEventListener("click", function() {
+    plannerPlans = plannerPlans.filter(function(savedPlan) {
+      return savedPlan.id !== plan.id;
+    });
+    saveStudyPlans();
+    renderStudyPlans();
+  });
 
   if (isCompact) {
     const toggleButton = document.createElement("button");
@@ -2391,10 +2402,10 @@ function renderStudyPlan(plan, isCompact = false) {
     toggleIcon.setAttribute("aria-hidden", "true");
     toggleIcon.textContent = "⌄";
     toggleButton.append(planTitle, toggleIcon);
-    planHeader.appendChild(toggleButton);
+    planHeader.append(toggleButton, clearPlanButton);
   } else {
     planTitle.textContent = titleText;
-    planHeader.appendChild(planTitle);
+    planHeader.append(planTitle, clearPlanButton);
   }
   planCard.appendChild(planHeader);
 
@@ -2553,17 +2564,6 @@ studyPlannerForm.addEventListener("submit", function(event) {
   plannerPlans.unshift(plan);
   saveStudyPlans();
   renderStudyPlans();
-  studyPlannerForm.reset();
-  plannerTestDate.min = plannerToday;
-  plannerFormMessage.textContent = "";
-});
-
-clearStudyPlanButton.addEventListener("click", function() {
-  plannerPlans = [];
-  plannerPlansList.innerHTML = "";
-  localStorage.removeItem("studyPlan");
-  localStorage.removeItem("studyPlans");
-  plannerOutput.hidden = true;
   studyPlannerForm.reset();
   plannerTestDate.min = plannerToday;
   plannerFormMessage.textContent = "";
