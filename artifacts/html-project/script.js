@@ -924,7 +924,6 @@ let subjects = readStoredSubjects();
 localStorage.setItem("studySubjects", JSON.stringify(subjects));
 const subjectInput = document.querySelector("#subject");
 const subjectOptions = document.querySelector("#subject-options");
-const plannerSubjectOptions = document.querySelector("#planner-subject-options");
 const newSubjectInput = document.querySelector("#new-subject");
 const addSubjectButton = document.querySelector("#add-subject");
 const subjectsList = document.querySelector("#subjects-list");
@@ -937,7 +936,6 @@ function normalizeSubject(subject) {
 function renderSubjectControls() {
   subjectFilter.innerHTML = '<option value="all">All Subjects</option>';
   subjectOptions.innerHTML = "";
-  plannerSubjectOptions.innerHTML = "";
   subjectsList.innerHTML = "";
 
   subjects
@@ -954,9 +952,6 @@ function renderSubjectControls() {
       const datalistOption = document.createElement("option");
       datalistOption.value = subject;
       subjectOptions.appendChild(datalistOption);
-      const plannerDatalistOption = document.createElement("option");
-      plannerDatalistOption.value = subject;
-      plannerSubjectOptions.appendChild(plannerDatalistOption);
 
       const subjectItem = document.createElement("div");
       subjectItem.className = "subject-list-item";
