@@ -114,6 +114,178 @@ function escapeHtml(value) {
   });
 }
 
+let timerSoundEnabled = localStorage.getItem("timerSoundEnabled") !== "false";
+let reminderSettings = getNotificationSettings();
+let audioContext = null;
+
+function playTimerCompletionSound() {
+  if (!timerSoundEnabled) return;
+
+  try {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContext) return;
+    audioContext = audioContext || new AudioContext();
+    if (audioContext.state === "suspended") {
+      audioContext.resume();
+    }
+
+    const now = audioContext.currentTime;
+    [0, 0.18].forEach(function(offset, index) {
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      oscillator.type = "sine";
+      oscillator.frequency.value = index === 0 ? 660 : 880;
+      gain.gain.setValueAtTime(0.0001, now + offset);
+      gain.gain.exponentialRampToValueAtTime(0.18, now + offset + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + offset + 0.16);
+      oscillator.connect(gain);
+      gain.connect(audioContext.destination);
+      oscillator.start(now + offset);
+      oscillator.stop(now + offset + 0.18);
+    });
+  } catch (error) {
+    console.warn("Timer sound could not be played.", error);
+  }
+}
+
+function getNotificationSettings() {
+  try {
+    const saved = JSON.parse(localStorage.getItem("notificationSettings") || "{}");
+    return {
+      homeworkLeadHours: [1, 3, 24].includes(Number(saved.homeworkLeadHours))
+        ? Number(saved.homeworkLeadHours)
+        : 24,
+      dailyTime: /^\d{2}:\d{2}$/.test(saved.dailyTime) ? saved.dailyTime : "18:00",
+      goalTime: /^\d{2}:\d{2}$/.test(saved.goalTime) ? saved.goalTime : "20:00"
+    };
+  } catch (error) {
+    return { homeworkLeadHours: 24, dailyTime: "18:00", goalTime: "20:00" };
+  }
+}
+
+function updateNotificationStatus() {
+  const status = document.querySelector("#notification-status");
+  const enableButton = document.querySelector("#enable-notifications");
+  if (!status || !enableButton) return;
+
+  if (!("Notification" in window)) {
+    status.textContent = "Not supported in this browser";
+    enableButton.disabled = true;
+    enableButton.textContent = "Unavailable";
+    return;
+  }
+
+  if (Notification.permission === "granted") {
+    status.textContent = "Enabled";
+    enableButton.textContent = "Enabled";
+    enableButton.disabled = true;
+  } else if (Notification.permission === "denied") {
+    status.textContent = "Blocked — allow notifications in browser settings";
+    enableButton.textContent = "Blocked";
+    enableButton.disabled = true;
+  } else {
+    status.textContent = "Not enabled";
+    enableButton.textContent = "Enable";
+    enableButton.disabled = false;
+  }
+}
+
+function sendNotification(title, body, tag) {
+  if (!("Notification" in window) || Notification.permission !== "granted") {
+    return false;
+  }
+
+  const notification = new Notification(title, {
+    body: body,
+    icon: "favicon.svg",
+    tag: tag
+  });
+  notification.onclick = function() {
+    window.focus();
+    notification.close();
+  };
+  return true;
+}
+
+function getReminderDateKey() {
+  const now = new Date();
+  return getLocalDateString(now);
+}
+
+function getTimeToday(timeValue) {
+  const [hours, minutes] = timeValue.split(":").map(Number);
+  const date = new Date();
+  date.setHours(hours, minutes, 0, 0);
+  return date;
+}
+
+function checkReminders() {
+  if (!("Notification" in window) || Notification.permission !== "granted") return;
+
+  const now = new Date();
+  const todayKey = getReminderDateKey();
+  const todayMinutes = sessions
+    .filter(function(session) {
+      return session.date === todayKey;
+    })
+    .reduce(function(total, session) {
+      return total + Number(session.duration || 0);
+    }, 0);
+
+  const dailyReminderKey = `dailyStudyReminder:${todayKey}`;
+  if (
+    todayMinutes === 0 &&
+    now >= getTimeToday(reminderSettings.dailyTime) &&
+    !localStorage.getItem(dailyReminderKey)
+  ) {
+    if (sendNotification(
+      "Study Buddy reminder",
+      "Take a focused study break and make progress today.",
+      dailyReminderKey
+    )) {
+      localStorage.setItem(dailyReminderKey, "sent");
+    }
+  }
+
+  const goalReminderKey = `goalReminder:${todayKey}`;
+  const hasGoal = Boolean(localStorage.getItem("studyGoal"));
+  if (
+    hasGoal &&
+    todayMinutes < goalHours * 60 &&
+    now >= getTimeToday(reminderSettings.goalTime) &&
+    !localStorage.getItem(goalReminderKey)
+  ) {
+    if (sendNotification(
+      "Your study goal is waiting",
+      `You have studied ${Math.round(todayMinutes)} of ${goalHours * 60} minutes today.`,
+      goalReminderKey
+    )) {
+      localStorage.setItem(goalReminderKey, "sent");
+    }
+  }
+
+  homework.forEach(function(task) {
+    if (task.completed || !task.date || !task.id) return;
+    const dateParts = task.date.split("-").map(Number);
+    const dueAt = new Date(dateParts[0], dateParts[1] - 1, dateParts[2]);
+    const reminderAt = new Date(
+      dueAt.getTime() - reminderSettings.homeworkLeadHours * 60 * 60 * 1000
+    );
+    const reminderKey =
+      `homeworkReminder:${task.id}:${task.date}:${reminderSettings.homeworkLeadHours}`;
+
+    if (now >= reminderAt && now < dueAt && !localStorage.getItem(reminderKey)) {
+      if (sendNotification(
+        "Homework reminder",
+        `${textValue(task.title)} is due ${task.date}.`,
+        reminderKey
+      )) {
+        localStorage.setItem(reminderKey, "sent");
+      }
+    }
+  });
+}
+
 function updateRecentSessions() {
   const recentSessionsList = 
     document.querySelector("#recent-sessions-list");
@@ -423,6 +595,7 @@ timerToggleButton.addEventListener("click", function () {
       updateTimerToggle();
 
       if (isBreak) {
+        playTimerCompletionSound();
         completeMessage.textContent = 
           "🎉 Break Finished! Ready to study again?";
         isBreak = false;
@@ -432,6 +605,7 @@ timerToggleButton.addEventListener("click", function () {
         timeLeft = selectedMinutes * 60;
         updateTimer();
       } else {
+        playTimerCompletionSound();
         completeMessage.textContent = "🎉 Session Complete! Take a break.";
         completedStudyMinutes = selectedMinutes;
         isBreak = true;
@@ -1404,6 +1578,57 @@ saveTimerSettings.addEventListener("click", function() {
     alert("Timer settings saved!");
 });
 
+// NOTIFICATIONS & REMINDERS
+const notificationStatus = document.querySelector("#notification-status");
+const enableNotificationsButton = document.querySelector("#enable-notifications");
+const homeworkReminderLead = document.querySelector("#homework-reminder-lead");
+const dailyReminderTime = document.querySelector("#daily-reminder-time");
+const goalReminderTime = document.querySelector("#goal-reminder-time");
+const timerSoundToggle = document.querySelector("#timer-sound-toggle");
+const saveNotificationSettingsButton = document.querySelector("#save-notification-settings");
+const notificationSettingsMessage = document.querySelector("#notification-settings-message");
+
+homeworkReminderLead.value = String(reminderSettings.homeworkLeadHours);
+dailyReminderTime.value = reminderSettings.dailyTime;
+goalReminderTime.value = reminderSettings.goalTime;
+timerSoundToggle.checked = timerSoundEnabled;
+updateNotificationStatus();
+
+enableNotificationsButton.addEventListener("click", async function() {
+  if (!("Notification" in window)) {
+    updateNotificationStatus();
+    return;
+  }
+
+  try {
+    await Notification.requestPermission();
+    updateNotificationStatus();
+    if (Notification.permission === "granted") {
+      sendNotification(
+        "Study Buddy notifications enabled",
+        "You’ll receive reminders while the app is open.",
+        "notifications-enabled"
+      );
+    }
+  } catch (error) {
+    notificationStatus.textContent = "Permission request was unavailable";
+  }
+});
+
+saveNotificationSettingsButton.addEventListener("click", function() {
+  reminderSettings = {
+    homeworkLeadHours: Number(homeworkReminderLead.value),
+    dailyTime: dailyReminderTime.value || "18:00",
+    goalTime: goalReminderTime.value || "20:00"
+  };
+  timerSoundEnabled = timerSoundToggle.checked;
+  localStorage.setItem("notificationSettings", JSON.stringify(reminderSettings));
+  localStorage.setItem("timerSoundEnabled", String(timerSoundEnabled));
+  notificationSettingsMessage.textContent =
+    "Notification settings saved. Reminders run while the app is open.";
+  checkReminders();
+});
+
 /* Homework age */
 const addHomeworkButton = document.querySelector("#add-homework-button");
 const homeworkForm = document.querySelector("#homework-form");
@@ -1722,6 +1947,8 @@ homeworkSort.addEventListener("change", refreshHomework);
 
 refreshHomework();
 updateDashboardHomework();
+checkReminders();
+window.setInterval(checkReminders, 30000);
 
 /* Color Theme */
 const colorSwatches = document.querySelectorAll(".color-swatch");

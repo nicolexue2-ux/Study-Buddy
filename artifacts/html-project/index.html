@@ -587,6 +587,52 @@
             </button>
         </div>
 
+        <div class="settings-card notifications-card">
+          <h3>🔔 Notifications &amp; Reminders</h3>
+          <p class="settings-help">
+            Stay on track with reminders while Study Buddy is open.
+          </p>
+
+          <div class="setting-row">
+            <div>
+              <p>Browser Notifications</p>
+              <span id="notification-status" class="setting-hint">Not enabled</span>
+            </div>
+            <button class="secondary-button settings-inline-button" id="enable-notifications" type="button">
+              Enable
+            </button>
+          </div>
+
+          <label for="homework-reminder-lead">Homework reminder</label>
+          <select id="homework-reminder-lead" class="settings-select">
+            <option value="24">1 day before</option>
+            <option value="3">3 hours before</option>
+            <option value="1">1 hour before</option>
+          </select>
+
+          <label for="daily-reminder-time">Daily study reminder</label>
+          <input type="time" id="daily-reminder-time" value="18:00">
+
+          <label for="goal-reminder-time">Goal reminder</label>
+          <input type="time" id="goal-reminder-time" value="20:00">
+
+          <div class="setting-row">
+            <div>
+              <p>Timer completion sound</p>
+              <span class="setting-hint">Play a chime when Study or Break ends</span>
+            </div>
+            <label class="switch" aria-label="Enable timer completion sound">
+              <input type="checkbox" id="timer-sound-toggle" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <button class="start-button" id="save-notification-settings" type="button">
+            Save Notification Settings
+          </button>
+          <p id="notification-settings-message" class="settings-message" role="status"></p>
+        </div>
+
         <div class="settings-card">
           <h3>ℹ️ About</h3>
           <p>Study Buddy v1.0</p>
