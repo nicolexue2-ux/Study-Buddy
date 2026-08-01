@@ -170,23 +170,37 @@ function updateAchievements() {
   const unlockedCount = achievementDefinitions.filter(function(achievement) {
     return Boolean(savedAchievements[achievement.id]);
   }).length;
-  achievementCount.textContent = `${unlockedCount} / ${achievementDefinitions.length} unlocked`;
+  achievementCount.textContent = `${unlockedCount} earned`;
   achievementsList.innerHTML = "";
 
-  achievementDefinitions.forEach(function(achievement) {
-    const isUnlocked = Boolean(savedAchievements[achievement.id]);
+  const unlockedAchievements = achievementDefinitions.filter(function(achievement) {
+    return Boolean(savedAchievements[achievement.id]);
+  });
+
+  if (unlockedAchievements.length === 0) {
+    achievementsList.innerHTML = `
+      <div class="achievements-empty">
+        <span class="achievements-empty-icon" aria-hidden="true">✨</span>
+        <strong>No achievements earned yet</strong>
+        <span>Your rewards will appear here as you study.</span>
+      </div>
+    `;
+  }
+
+  unlockedAchievements.forEach(function(achievement) {
+    const isNewlyUnlocked = newlyUnlocked.some(function(newAchievement) {
+      return newAchievement.id === achievement.id;
+    });
     const card = document.createElement("article");
-    card.className = `achievement-item${isUnlocked ? " unlocked" : " locked"}`;
+    card.className = `achievement-item unlocked${isNewlyUnlocked ? " newly-unlocked" : ""}`;
     card.innerHTML = `
       <div class="achievement-icon" aria-hidden="true">${achievement.icon}</div>
       <div class="achievement-copy">
         <strong>${achievement.title}</strong>
         <span>${achievement.description}</span>
-        <small>${achievement.progress()}</small>
+        <small>Earned ${savedAchievements[achievement.id].unlockedAt}</small>
       </div>
-      <span class="achievement-status" aria-label="${isUnlocked ? "Unlocked" : "Locked"}">
-        ${isUnlocked ? "✓" : "🔒"}
-      </span>
+      <span class="achievement-status" aria-label="Earned">✓</span>
     `;
     achievementsList.appendChild(card);
   });
