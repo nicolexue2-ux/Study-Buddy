@@ -36,6 +36,7 @@ let syncTimer = null;
 let progressSyncInstalled = false;
 let appStarted = false;
 let mountedAuthNode = null;
+let mountedAuthMode = null;
 let authStateInFlight = false;
 
 function setGateMessage(title, message) {
@@ -139,6 +140,7 @@ function showSignedInApp() {
   document.documentElement.classList.remove("nav-open");
   document.body.classList.add("auth-ready");
   authGate.hidden = true;
+  mountedAuthMode = null;
 }
 
 function showProfileSetup(clerk) {
@@ -272,6 +274,7 @@ function mountAuthScreen(clerk) {
   authGate.innerHTML = '<div class="clerk-auth-card" id="clerk-auth-card"></div>';
   mountedAuthNode = document.querySelector("#clerk-auth-card");
   const showingSignUp = window.location.hash.includes("sign-up");
+  mountedAuthMode = showingSignUp ? "sign-up" : "sign-in";
   const authProps = {
     routing: "hash",
     signInUrl: `${window.location.origin}${basePath}/#sign-in`,
@@ -332,7 +335,10 @@ async function boot() {
   const handleAuthState = async function() {
     if (authStateInFlight) return;
     if (!clerk.isSignedIn) {
-      mountAuthScreen(clerk);
+      const authMode = window.location.hash.includes("sign-up") ? "sign-up" : "sign-in";
+      if (!mountedAuthNode || mountedAuthMode !== authMode) {
+        mountAuthScreen(clerk);
+      }
       return;
     }
 
@@ -367,7 +373,12 @@ async function boot() {
     void handleAuthState();
   });
   window.addEventListener("hashchange", function() {
-    if (!clerk.isSignedIn) mountAuthScreen(clerk);
+    if (!clerk.isSignedIn) {
+      const authMode = window.location.hash.includes("sign-up") ? "sign-up" : "sign-in";
+      if (!mountedAuthNode || mountedAuthMode !== authMode) {
+        mountAuthScreen(clerk);
+      }
+    }
   });
   await handleAuthState();
 }
